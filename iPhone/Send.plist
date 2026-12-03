@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>NSBluetoothAlwaysUsageDescription</key><string>YummyOrange uses Bluetooth to send what you share to your Mac.</string>
+<key>NSLocalNetworkUsageDescription</key><string>Sends what you share to your Mac over Wi-Fi.</string>
+<key>NSBonjourServices</key><array><string>_yummyorange._tcp</string></array>
+<key>CFBundleIcons</key><dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconFiles</key><array><string>SendIcon60x60</string></array></dict></dict>
+<key>NSExtension</key><dict>
+  <key>NSExtensionPointIdentifier</key><string>com.apple.services</string>
+  <key>NSExtensionPrincipalClass</key><string>SendAction</string>
+  <key>NSExtensionAttributes</key><dict><key>NSExtensionActivationRule</key><dict>
+    <key>NSExtensionActivationSupportsMovieWithMaxCount</key><integer>200</integer>
+    <key>NSExtensionActivationSupportsImageWithMaxCount</key><integer>200</integer>
+    <key>NSExtensionActivationSupportsFileWithMaxCount</key><integer>200</integer>
+  </dict></dict>
+</dict>
+</dict></plist>
