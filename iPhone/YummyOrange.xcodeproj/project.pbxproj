@@ -1,16 +1,15 @@
 // !$*UTF8*$!
 { archiveVersion = 1; classes = {}; objectVersion = 77; objects = {
-A1 = {isa = PBXProject; buildConfigurationList = A2; compatibilityVersion = "Xcode 16.0"; mainGroup = A3; productRefGroup = A4; targets = (P1, S1, T1, U1, M1); };
+A1 = {isa = PBXProject; buildConfigurationList = A2; compatibilityVersion = "Xcode 16.0"; mainGroup = A3; productRefGroup = A4; targets = (P1, S1, T1, U1); };
 A2 = {isa = XCConfigurationList; buildConfigurations = (A6); defaultConfigurationName = Release; };
 A6 = {isa = XCBuildConfiguration; name = Release; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 16.0; TARGETED_DEVICE_FAMILY = 1; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-O"; MARKETING_VERSION = 1.0.1; CURRENT_PROJECT_VERSION = 4; GENERATE_INFOPLIST_FILE = YES; CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = 37P86CG9SS; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; }; };
-A3 = {isa = PBXGroup; children = (B1, B2, B7, B9, BU, BM, A4); sourceTree = "<group>"; };
-A4 = {isa = PBXGroup; children = (P2, S2, T2, U2, M2); name = Products; sourceTree = "<group>"; };
+A3 = {isa = PBXGroup; children = (B1, B2, B7, B9, BU, A4); sourceTree = "<group>"; };
+A4 = {isa = PBXGroup; children = (P2, S2, T2, U2); name = Products; sourceTree = "<group>"; };
 B1 = {isa = PBXFileSystemSynchronizedRootGroup; path = App; sourceTree = "<group>"; };
 B2 = {isa = PBXFileSystemSynchronizedRootGroup; path = Sync; sourceTree = "<group>"; };
 B7 = {isa = PBXFileSystemSynchronizedRootGroup; path = Share; sourceTree = "<group>"; };
 B9 = {isa = PBXFileSystemSynchronizedRootGroup; path = Send; sourceTree = "<group>"; };
 BU = {isa = PBXFileSystemSynchronizedRootGroup; path = Shots; sourceTree = "<group>"; };
-BM = {isa = PBXFileSystemSynchronizedRootGroup; path = Mac; sourceTree = "<group>"; };
 
 P1 = {isa = PBXNativeTarget; name = YummyOrange; productName = YummyOrange; productReference = P2; productType = "com.apple.product-type.application"; buildConfigurationList = P3; buildPhases = (P4, P5, P7, S8); dependencies = (SA, TA); fileSystemSynchronizedGroups = (B1, B2); };
 P2 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = YummyOrange.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -51,11 +50,4 @@ U5 = {isa = PBXFrameworksBuildPhase; files = (); };
 U6 = {isa = XCBuildConfiguration; name = Release; buildSettings = { PRODUCT_NAME = Shots; PRODUCT_MODULE_NAME = Shots; PRODUCT_BUNDLE_IDENTIFIER = com.yummyorange.ios.shots; TEST_TARGET_NAME = YummyOrange; GENERATE_INFOPLIST_FILE = YES; }; };
 U9 = {isa = PBXContainerItemProxy; containerPortal = A1; proxyType = 1; remoteGlobalIDString = P1; remoteInfo = YummyOrange; };
 UA = {isa = PBXTargetDependency; target = P1; targetProxy = U9; };
-
-M1 = {isa = PBXNativeTarget; name = MacTest; productName = MacTest; productReference = M2; productType = "com.apple.product-type.application"; buildConfigurationList = M3; buildPhases = (M4, M5); dependencies = (); fileSystemSynchronizedGroups = (BM, B2); };
-M2 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = "YummyOrange Sync Test.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-M3 = {isa = XCConfigurationList; buildConfigurations = (M6); defaultConfigurationName = Release; };
-M4 = {isa = PBXSourcesBuildPhase; files = (); };
-M5 = {isa = PBXFrameworksBuildPhase; files = (); };
-M6 = {isa = XCBuildConfiguration; name = Release; buildSettings = { SDKROOT = macosx; MACOSX_DEPLOYMENT_TARGET = 14.0; PRODUCT_NAME = "YummyOrange Sync Test"; PRODUCT_MODULE_NAME = MacTest; PRODUCT_BUNDLE_IDENTIFIER = com.yummyorange.mactest; INFOPLIST_FILE = Mac.plist; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity"; CODE_SIGN_ENTITLEMENTS = Mac.entitlements; ENABLE_HARDENED_RUNTIME = YES; }; };
 }; rootObject = A1; }

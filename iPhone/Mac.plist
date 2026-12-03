@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0"><dict>
-<key>NSBonjourServices</key><array><string>_yummyorange._tcp</string></array>
-<key>NSBluetoothAlwaysUsageDescription</key><string>Tells your iPhone the moment you copy something.</string>
-<key>NSLocalNetworkUsageDescription</key><string>Sends copies to your iPhone over Wi-Fi.</string>
-</dict></plist>
