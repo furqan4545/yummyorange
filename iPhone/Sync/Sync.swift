@@ -45,8 +45,10 @@ protocol Board: AnyObject {
     var skipped: [(name: String, why: String)] { get }
     /// The clipboard's change number and the kinds of things on it, read without touching what is on it.
     var shape: String { get }
+    /// The kinds of things on it, without Universal Clipboard's mark, also read without touching what is on it. Empty: not told.
+    var kinds: String { get }
 }
-extension Board { var remote: Bool { false }; var readable: Bool { true }; var skipped: [(name: String, why: String)] { [] }; var shape: String { "" } }
+extension Board { var remote: Bool { false }; var readable: Bool { true }; var skipped: [(name: String, why: String)] { [] }; var shape: String { "" }; var kinds: String { "" } }
 
 /// Watches one clipboard, sends what is copied by the nearest route that answers, and fills in what arrives. Newest wins. Main thread.
 final class Sync: ObservableObject {
@@ -77,6 +79,29 @@ final class Sync: ObservableObject {
     /// the clipboard doesn't read back exactly as written, so its fingerprint alone made it look new after a restart.)
     private var handled = "" { didSet { defaults.set(handled, forKey: "handled") } }
     private var handledCount = -1
+    /// The clipboard as this app last dealt with it (read it, filled it, or left Universal Clipboard's copy alone): its change number,
+    /// the kinds of things on it, and the change number at which iOS hid it (the phone locked). Locking and unlocking move the change
+    /// number with nothing copied, and opening the clipboard to find that out is what makes iOS say "YummyOrange pasted from …"
+    /// (from the Mac, when Universal Clipboard's copy is what's on it). So the same clipboard showing again isn't opened: the same
+    /// change number, or the very next one after it was hidden, with the same kinds on it. Kept per boot: change numbers start again.
+    private struct Known: Codable { var boot: Int, count: Int, kinds: String, hid: Int? }
+    private var known: Known? { didSet { defaults.set(try? JSONEncoder().encode(known), forKey: "known") } }
+    private static let boot: Int = {
+        var t = timeval(), n = MemoryLayout<timeval>.size
+        return sysctlbyname("kern.boottime", &t, &n, nil, 0) == 0 ? t.tv_sec : 0
+    }()
+    /// This clipboard, as it is now, is the one dealt with.
+    private func know() { let k = board.kinds; known = k.isEmpty ? nil : Known(boot: Self.boot, count: board.count, kinds: k, hid: nil) }
+    /// The same clipboard as the one dealt with, showing again: nothing to read.
+    private func same(_ n: Int) -> Bool {
+        guard let s = known, n != echoCount, board.any, board.kinds == s.kinds else { return false }
+        return n == s.count || s.hid.map { n == $0 &+ 1 } == true
+    }
+    /// Hidden by the lock at change number `n`: noted only if what was there just before is the clipboard dealt with
+    /// (so a copy made just before the lock, and not read yet, is still read once the phone is unlocked).
+    private func hide(_ n: Int) { if !missed, var s = known, lastCount == s.count || lastCount == s.hid { s.hid = n; known = s } }
+    /// iPhone only: the phone is locked (iOS hides the clipboard meanwhile). Told by the app.
+    var locked = false
     func opened() { tried = false }
     @Published var on: Bool { didSet { defaults.set(on, forKey: "on"); on ? start(launch: false) : stop() } }
     let me: String, other: String, board: Board, near: Near, cloud: Cloud?, defaults: UserDefaults, folder: URL
@@ -96,7 +121,7 @@ final class Sync: ObservableObject {
     /// so it lists every one (texts as texts, not one block). `write` puts all of them on this clipboard together; that isn't
     /// read back as one more copy. Kept files are cloned, never moved: they stay in the app.
     func echo(each things: [Again], write: () -> Void) {
-        write(); lastCount = board.count; hidden = false; missed = false
+        write(); lastCount = board.count; hidden = false; missed = false; know()
         let n = board.count
         // What the clipboard holds now, so a lock and unlock don't make it look like a new copy.
         board.read { [weak self] p in guard let self, let p, !p.isEmpty, self.board.count == n else { return }; self.boardSum = Copy(origin: self.me, date: Date(), pieces: p).sum }
@@ -180,6 +205,7 @@ final class Sync: ObservableObject {
         outbox = Dictionary((defaults.data(forKey: "outbox").flatMap { try? JSONDecoder().decode([Copy].self, from: $0) } ?? []).map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         lastFilled = defaults.string(forKey: "filled").flatMap(UUID.init(uuidString:))
         handled = defaults.string(forKey: "handled") ?? ""
+        known = defaults.data(forKey: "known").flatMap { try? JSONDecoder().decode(Known.self, from: $0) }.flatMap { $0.boot == Self.boot && Self.boot != 0 ? $0 : nil }
         echoes = (defaults.stringArray(forKey: "echoes") ?? []).compactMap(UUID.init(uuidString:))
         // A day-old file goes, unless something still needs it: an undelivered copy, an upload, the copy waiting for the clipboard, the one on it.
         let heldID = defaults.data(forKey: "held").flatMap { try? JSONDecoder().decode(Copy.self, from: $0) }?.id
@@ -344,9 +370,17 @@ final class Sync: ObservableObject {
         // Caught up with this clipboard: remember how it looks, for the next launch.
         if !busy, n == lastCount, n != handledCount, board.readable { handledCount = n; let s = board.shape; if s != handled { handled = s } }
         guard !busy, n != lastCount else { return }
+        // Locked: iOS hides the clipboard and moves its change number. Nothing is copied here meanwhile, so nothing to read.
+        if locked, !board.any { hide(n); lastCount = n; hidden = true; return }
         guard board.readable else { missed = true; return }
         // Usually the very copy that is on its way here: leave it, and let ours replace it.
-        if board.remote { lastCount = n; launchRead = nil; return say("Universal Clipboard copy, left alone") }
+        if board.remote { lastCount = n; launchRead = nil; know(); return say("Universal Clipboard copy, left alone") }
+        // Unlocked, or opened after a lock: the clipboard dealt with before is showing again. Opening it would only make iOS
+        // say "YummyOrange pasted from …", so it isn't opened.
+        if same(n) {
+            lastCount = n; hidden = false; missed = false; launchRead = nil; retryAt = .distantPast; known!.count = n; known!.hid = nil
+            return say("the same clipboard is showing again: not read")
+        }
         // This app's own write: reading it back never asks, so it's read even while Paste from Other Apps may be Ask.
         let echo = n == echoCount
         if asks, !allowed, !echo { guard !tried else { return }; tried = true }
@@ -361,6 +395,7 @@ final class Sync: ObservableObject {
             if self.asks, size > 0, !ours, !echo { if took < 0.5 { self.allowed = true; self.slow = 0 } else if size < 200_000 { self.slow += 1; if self.slow > 1 { self.allowed = false } } }
             if took > 0.2 { self.say(String(format: "read took %.2f s, allowed %@", took, "\(self.allowed)")) }
             guard self.on, self.board.count == n else { return }     // changed while reading: the next look takes the newer one
+            if self.board.any { self.know() } else if self.locked { self.hide(n) }
             self.lastCount = n
             // Emptied, or hidden by iOS while the phone is locked: not a copy, so it must not drop what waits.
             let skipped = self.board.skipped; if !skipped.isEmpty { self.notSent(skipped) }
@@ -547,7 +582,7 @@ final class Sync: ObservableObject {
     private func drop() { if let h = held { hold(nil); finish(h.0, .older, h.2); reply(h.0, .older, h.2, late: true) } }
     /// What waits for a clipboard that can't be filled yet also survives the app being closed.
     private func hold(_ h: (Copy, Data, Way)?) { held = h; defaults.set(h.flatMap { try? JSONEncoder().encode($0.0) }, forKey: "held"); defaults.set(h == nil ? nil : noticed, forKey: "heldNoticed"); defaults.set(h == nil ? nil : noticedCount, forKey: "heldCount") }
-    private func fill(_ c: Copy, _ d: Data) -> Bool { let ok = board.write(c, d, file(c)); if ok { lastCount = board.count; lastFilled = c.id; launchRead = nil; filled(c); if check { let h = board.holds(c, d); DispatchQueue.main.async { self.say("\(h ? "verified" : "MISMATCH") \(c.id.short)") } } }; return ok }
+    private func fill(_ c: Copy, _ d: Data) -> Bool { let ok = board.write(c, d, file(c)); if ok { lastCount = board.count; lastFilled = c.id; launchRead = nil; know(); filled(c); if check { let h = board.holds(c, d); DispatchQueue.main.async { self.say("\(h ? "verified" : "MISMATCH") \(c.id.short)") } } }; return ok }
     /// Remembers what is really on the clipboard now; the system may hand it back in other forms than it got.
     private func filled(_ c: Copy) {
         boardSum = c.sum; hidden = false; guard asks, c.size < 20_000_000 else { return }
@@ -555,7 +590,7 @@ final class Sync: ObservableObject {
     }
     private func reply(_ c: Copy, _ e: End, _ way: Way, late: Bool) { if !near.answer(c.id, e, way) || way == .icloud { cloud?.answer(c.id, e, way) } }
     /// Puts an earlier copy back on this clipboard, which sends it again.
-    func again(_ r: Row) { if let d = try? Data(contentsOf: file(r.copy), options: .alwaysMapped) { lastSum = ""; if board.write(r.copy, d, file(r.copy)) { lastCount = board.count; lastFilled = r.id; if let p = r.copy.pieces(d) { copied(p) } } } }
+    func again(_ r: Row) { if let d = try? Data(contentsOf: file(r.copy), options: .alwaysMapped) { lastSum = ""; if board.write(r.copy, d, file(r.copy)) { lastCount = board.count; lastFilled = r.id; know(); if let p = r.copy.pieces(d) { copied(p) } } } }
 
     /// A copy as files other apps can open: one per thing copied (three photos: three files), named as they came.
     /// A copy of one thing is its own file; several are cut out of the block once, into a folder beside it. Empty: its file is gone.

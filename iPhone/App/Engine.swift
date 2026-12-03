@@ -12,6 +12,7 @@ final class PhoneBoard: Board {
     var any: Bool { pb.numberOfItems > 0 }
     var remote: Bool { (pb.types(forItemSet: nil) ?? []).contains { $0.contains("com.apple.is-remote-clipboard") } }
     var shape: String { "\(pb.changeCount) " + (pb.types(forItemSet: nil) ?? []).map { $0.joined(separator: ",") }.joined(separator: "|") }
+    var kinds: String { (pb.types(forItemSet: nil) ?? []).map { $0.filter { !Picker.secret.contains($0) }.joined(separator: ",") }.filter { !$0.isEmpty }.joined(separator: "|") }
     /// iOS shows the clipboard to an app in front, or one whose small window is showing; asking at other times only marks the copy as seen.
     var readable: Bool { UIApplication.shared.applicationState == .active || LittleWindow.shared.showing }
     func read(_ done: @escaping ([Piece]?) -> Void) {
@@ -149,7 +150,7 @@ enum Done {
 final class Delegate: NSObject, UIApplicationDelegate {
     private var beat: Timer?
     func application(_ a: UIApplication, didFinishLaunchingWithOptions o: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
-        sync.asks = true; sync.check = true
+        sync.asks = true; sync.check = true; sync.locked = !a.isProtectedDataAvailable
         // Started the way a launch should be: what was copied while the app was closed is read once (switching sync on here
         // instead skipped that look, so a copy made while YummyOrange was closed never went to the Mac).
         if Setup.done, !sync.on { sync.on = true } else { sync.resume() }
@@ -177,6 +178,7 @@ final class Delegate: NSObject, UIApplicationDelegate {
                 sync.say("phone \(t), battery \(Int(UIDevice.current.batteryLevel * 100))%")
                 if t == "active" { sync.opened(); Shelf.take().forEach(sync.shared); takeHanded(); if !Pairing.settled { Pairing.settle(log: { sync.say($0) }) } }
                 if t == "background", !LittleWindow.shared.showing { Shelf.unbeat() }
+                if t == "locked" { sync.locked = true } else if t == "unlocked" { sync.locked = false }
                 if t == "unlocked" || t == "active" { sync.tryNow(); (sync.near as? PhoneNear)?.woke(); sync.cloud?.nudge() }
             }
         }
