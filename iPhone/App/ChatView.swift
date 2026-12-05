@@ -16,6 +16,9 @@ struct ChatView: View {
     @State private var selecting = false
     @State private var chosen: Set<UUID> = []
     @State private var landed = false
+    /// Allow Paste, come up by itself right after iOS's first paste question.
+    @State private var allowing = false
+    @Environment(\.scenePhase) private var phase
     @Environment(\.accessibilityReduceMotion) private var calm
     private var spring: Animation { calm ? .easeOut(duration: 0.18) : .spring(response: 0.34, dampingFraction: 0.86) }
 
@@ -58,6 +61,38 @@ struct ChatView: View {
         .sheet(isPresented: $settings) { SettingsView(sync: sync) }
         .sheet(isPresented: $guide) { NavigationStack { HowToUse().toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { guide = false } } } }.tint(Color("BrandText")) }
         .sheet(isPresented: $picking) { PhotoPicker { pick($0) }.ignoresSafeArea() }
+        .sheet(isPresented: $allowing) {
+            NavigationStack {
+                AllowPasteView(sync: sync).toolbar {
+                    if sync.allowed { ToolbarItem(placement: .confirmationAction) { Button("Done") { allowing = false } } }
+                    else { ToolbarItem(placement: .cancellationAction) { Button("Not Now") { allowing = false } } }
+                }
+            }
+            .tint(Color("BrandText"))
+        }
+        .onAppear { nudge() }
+        .onChange(of: sync.pasteAsked) { _ in nudge() }
+        .onChange(of: sync.allowed) { ok in if ok { Setup.nudged = false } else { nudge() } }
+        .onChange(of: phase) { p in if p == .active { nudge() } }
+        .onChange(of: settings) { open in if !open { nudge() } }
+        .onChange(of: guide) { open in if !open { nudge() } }
+    }
+
+    /// iOS has just put its paste question for the first time (or again, after paste looked allowed): Allow Paste comes up by
+    /// itself, once, so the question doesn't keep coming back with every copy while nothing says how to stop it.
+    private func nudge() {
+        guard sync.asks, sync.pasteAsked, !sync.allowed, !Setup.nudged else { return }
+        // A moment after coming to the front (the floating window is still being put away then, and a sheet shown in that
+        // moment never appears). Not over a photo or video that is open, nor another sheet: next time instead.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+            guard sync.pasteAsked, !sync.allowed, !Setup.nudged, !allowing else { return }
+            let front = UIApplication.shared.applicationState == .active
+            let covered = (UIApplication.shared.connectedScenes.first as? UIWindowScene)?.keyWindow?.rootViewController?.presentedViewController != nil
+            guard front, !settings, !guide, !picking, !covered else {
+                return sync.say("allow paste: later (\(front ? "in front" : "away")\(settings ? ", gear open" : "")\(guide ? ", guide open" : "")\(picking ? ", picking" : "")\(covered ? ", something open" : ""))")
+            }
+            Setup.nudged = true; allowing = true; sync.say("allow paste: came up by itself, iOS asked")
+        }
     }
 
     /// Puts the app away to the Home Screen; the floating window then comes up by itself, as when the person swipes up.
@@ -74,7 +109,7 @@ struct ChatView: View {
         ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(spacing: 6) {
-                    if history.items.isEmpty { Tips().padding(.top, 4) }
+                    if history.items.isEmpty { EmptyChat() }
                     ForEach(Array(history.items.enumerated()), id: \.element.id) { k, i in
                         if k == 0 || i.date.timeIntervalSince(history.items[k - 1].date) > 15 * 60 {
                             Text(stamp(i.date)).font(.caption.weight(.medium)).foregroundStyle(.secondary).padding(.top, 10).padding(.bottom, 2)
@@ -219,6 +254,18 @@ struct ChatView: View {
             if missing > 0 { sync.notSent([(name: "\(missing) from Photos", why: "Photos couldn’t hand them over")]) }
             try? FileManager.default.removeItem(at: dir)
         }
+    }
+}
+
+/// The chat before anything was copied: what to do, in one line. Before, sample bubbles and screenshots stood here, looking
+/// like real copies that couldn't be copied; the Guide (?) keeps the ways to send.
+private struct EmptyChat: View {
+    var body: some View {
+        VStack(spacing: 12) {
+            Image(systemName: "doc.on.clipboard").font(.system(size: 40, weight: .light)).foregroundStyle(.tertiary).accessibilityHidden(true)
+            Text("Copy on your iPhone or your Mac.\nIt shows up here.").font(.body).foregroundStyle(.secondary).multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity).padding(.top, 150).padding(.horizontal, 24)
     }
 }
 

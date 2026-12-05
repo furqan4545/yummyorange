@@ -11,7 +11,7 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section("Mac") {
+                Section {
                     HStack(spacing: 12) {
                         Image(systemName: "laptopcomputer").font(.title3).foregroundStyle(.secondary)
                         VStack(alignment: .leading, spacing: 2) {
@@ -21,6 +21,11 @@ struct SettingsView: View {
                         Spacer()
                         MacPill.Route(sync: sync)
                     }
+                    if let why, why.inSettings {
+                        Button("Open Settings") { LittleWindow.shared.holdForSettings(); UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!) }
+                    }
+                } header: { Text("Mac") } footer: {
+                    if let why { Text(why.text) }
                 }
                 Section {
                     NavigationLink { AllowPasteView(sync: sync) } label: {
@@ -55,7 +60,25 @@ struct SettingsView: View {
         .presentationDetents([.large])
     }
     private var account: String {
-        switch sync.accountNote { case "Same on Both": "Same Apple Account"; case "Different Accounts": "A different Apple Account"; case "Not Signed In": "iCloud is off"; default: "Nearby" }
+        switch sync.accountNote { case "Same on Both": "Same Apple Account"; case "Different Accounts": "A different Apple Account"; case "Not Signed In": "iCloud is off"; default: sync.reach.1 ? "Nearby" : "Not connected" }
+    }
+    /// Why the Mac isn't linked, the most useful first. `inSettings`: the fix is on this app's page in iPhone Settings.
+    private var why: (text: String, inSettings: Bool)? {
+        guard sync.on, !sync.reach.1 else { return nil }
+        let near = sync.near as? PhoneNear
+        if sync.cloud == nil { return ("This copy of YummyOrange can’t use iCloud, so it can’t pair with your Mac.", false) }
+        if sync.cloudNote == "Not Signed In" { return ("Sign in to iCloud in Settings, with the same Apple Account as your Mac.", false) }
+        // Never paired through iCloud: nothing nearby can match until it has (and a Mac seen meanwhile always has another
+        // code). Paired before: the key in hand still works nearby without iCloud, so what blocks nearby comes first.
+        if !Pairing.settled, case .failed(let w) = Pairing.check { return ("Can’t reach iCloud to pair with your Mac: \(w). Trying again.", false) }
+        if !Pairing.settled, Pairing.check == .notYet { return ("Pairing with your Mac through iCloud…", false) }
+        if near?.bluetooth == "Not Allowed" { return ("Allow Bluetooth for YummyOrange in Settings, so your Mac can find this iPhone.", true) }
+        if near?.localNetworkDenied == true { return ("Allow Local Network for YummyOrange in Settings, so it can reach your Mac over Wi-Fi.", true) }
+        if sync.accountNote == "Different Accounts" { return ("Your Mac uses another Apple Account. Sign both in to the same one.", false) }
+        if near?.otherMac == true { return ("A Mac on this Wi-Fi has YummyOrange with a different Apple Account. If it’s yours, sign both in to the same one.", false) }
+        if near?.bluetooth == "Off" { return ("Bluetooth is off. Turn it on, or join the same Wi-Fi as your Mac.", false) }
+        if case .failed(let w) = Pairing.check { return ("Can’t reach iCloud: \(w). Trying again.", false) }
+        return ("Open YummyOrange on your Mac and turn on Sync with iPhone in its Settings. It needs the same Apple Account as this iPhone.", false)
     }
 }
 

@@ -8,6 +8,8 @@ import SwiftUI
             Group {
                 if UserDefaults.standard.bool(forKey: "copySignGallery") { CopySignGallery() }
                 else if let d = UserDefaults.standard.string(forKey: "demoStoryboard") { DemoStoryboard(name: d) }
+                // Tests only (launch argument -guideNow YES): the Guide as the ? button opens it.
+                else if UserDefaults.standard.bool(forKey: "guideNow") { NavigationStack { HowToUse() } }
                 else if ready {
                     ZStack {
                         // The floating window's picture lives here, under the chat: iOS lifts it out when the person leaves the app.
@@ -23,6 +25,10 @@ import SwiftUI
                 History.shared.follow(sync)
                 // Tests only (launch argument -openSettingsNow YES): straight to this app's page in Settings, as Allow Paste does.
                 if UserDefaults.standard.bool(forKey: "openSettingsNow") { DispatchQueue.main.asyncAfter(deadline: .now() + 1) { UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!) } }
+                // Tests only (launch argument -rowTest own|detect|none): what puts Paste from Other Apps on this app's page.
+                if let t = UserDefaults.standard.string(forKey: "rowTest") { RowTest.run(t) }
+                // Tests only (launch argument -writeOwn YES): this app's own copy on the clipboard, as when a Mac copy came in.
+                if UserDefaults.standard.bool(forKey: "writeOwn") { sync.echo { UIPasteboard.general.string = "Written by YummyOrange" } }
             }
             .onOpenURL { _ in }
         }
@@ -51,5 +57,29 @@ struct CopySignGallery: View {
         }
         .padding(.top, 80)
         .frame(maxHeight: .infinity, alignment: .top)
+    }
+}
+
+/// Tests only: on a freshly installed app (iOS has never asked it about paste), do one thing with the clipboard, then open this
+/// app's page in Settings, where the test looks for Paste from Other Apps. own: read back a copy this app wrote itself (iOS
+/// never asks about that). detect: only ask what kind of thing is there (iOS never asks about that either). none: nothing.
+enum RowTest {
+    static func run(_ t: String) {
+        let pb = UIPasteboard.general
+        if t == "own" { pb.string = "YummyOrange row test" }
+        DispatchQueue.global().asyncAfter(deadline: .now() + 0.5) {
+            let began = Date(); var what = "nothing read"
+            if t == "own" { what = "read own: \(pb.string ?? "nil")" }
+            if t == "detect" {
+                let g = DispatchGroup(); g.enter()
+                pb.detectPatterns(for: [.probableWebURL, .number, .probableWebSearch]) { r in what = "detect: \(r)"; g.leave() }
+                g.wait()
+            }
+            let took = Date().timeIntervalSince(began)
+            DispatchQueue.main.async {
+                sync.say(String(format: "row test %@: %@ in %.2f s", t, what, took))
+                UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!)
+            }
+        }
     }
 }

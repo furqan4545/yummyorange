@@ -87,6 +87,7 @@ import UniformTypeIdentifiers
 enum Haptic {
     static func light() { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
     static func done() { UINotificationFeedbackGenerator().notificationOccurred(.success) }
+    static func warning() { UINotificationFeedbackGenerator().notificationOccurred(.warning) }
 }
 
 /// A short note at the bottom after an action: "Copied", "Saved to Photos", or "Deleted" with Undo.

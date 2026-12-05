@@ -70,10 +70,20 @@ final class LittleWindow: NSObject, AVPictureInPictureControllerDelegate, AVPict
         watch = p.observe(\.isPictureInPicturePossible, options: [.initial, .new]) { [weak self] p, _ in let ok = p.isPictureInPicturePossible; DispatchQueue.main.async { self?.changed("window possible \(ok)"); if ok { p.invalidatePlaybackState() } } }
         // Like a video app: opening YummyOrange (its icon, the window's back button, the app switcher) puts the window away,
         // since the app itself is on screen; leaving the app brings it back by itself.
-        if coming == nil { coming = NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in self?.putAway() } }
+        if coming == nil { coming = NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
+            guard let self else { return }
+            self.putAway(); if self.held { self.held = false; self.pip?.canStartPictureInPictureAutomaticallyFromInline = true }
+        } }
         // iOS 16 doesn't always open it by itself when the person leaves.
-        if #unavailable(iOS 17), leaving == nil { leaving = NotificationCenter.default.addObserver(forName: UIApplication.willResignActiveNotification, object: nil, queue: .main) { [weak self] _ in guard let self, !self.showing, self.timer != nil else { return }; self.open() } }
+        if #unavailable(iOS 17), leaving == nil { leaving = NotificationCenter.default.addObserver(forName: UIApplication.willResignActiveNotification, object: nil, queue: .main) { [weak self] _ in guard let self, !self.showing, !self.held, self.timer != nil else { return }; self.open() } }
     }
+    /// The app is sending the person to its own page in Settings for a moment (Open Settings): the window stays shut for that
+    /// trip, so it doesn't cover the setting they went to change, and opens by itself again the next time they leave the app.
+    func holdForSettings() {
+        guard let p = pip, timer != nil else { return }
+        held = true; p.canStartPictureInPictureAutomaticallyFromInline = false; changed("window: held while in Settings")
+    }
+    private var held = false
     func open() { if pip?.isPictureInPicturePossible != true { changed("window not possible") }; pip?.startPictureInPicture() }
     /// The app is in front: the window goes. It stays ready to come back by itself when the person leaves.
     func putAway() {

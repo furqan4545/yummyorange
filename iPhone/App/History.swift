@@ -176,13 +176,17 @@ struct Item: Codable, Identifiable, Equatable {
         for i in items where i.date < cut { try? FileManager.default.removeItem(at: folder.appending(path: i.id.uuidString)) }
         items.removeAll { $0.date < cut }; save()
     }
-    /// Bytes kept on this iPhone.
+    /// Bytes kept on this iPhone: the copies' own files, each in its folder. The list of them beside those folders isn't
+    /// counted: with nothing kept it is still one disk block, and Settings said "4 KB" right after Delete History.
     func bytes() async -> Int64 {
         let f = folder
         return await Task.detached(priority: .utility) {
             var n: Int64 = 0
-            let e = FileManager.default.enumerator(at: f, includingPropertiesForKeys: [.totalFileAllocatedSizeKey])
-            while let u = e?.nextObject() as? URL { n += Int64((try? u.resourceValues(forKeys: [.totalFileAllocatedSizeKey]).totalFileAllocatedSize) ?? 0) }
+            guard let e = FileManager.default.enumerator(at: f, includingPropertiesForKeys: [.totalFileAllocatedSizeKey]) else { return 0 }
+            while let u = e.nextObject() as? URL {
+                guard e.level > 1 else { continue }
+                n += Int64((try? u.resourceValues(forKeys: [.totalFileAllocatedSizeKey]).totalFileAllocatedSize) ?? 0)
+            }
             return n
         }.value
     }

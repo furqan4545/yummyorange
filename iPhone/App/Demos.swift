@@ -71,7 +71,7 @@ struct PasteWalkthrough: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(allowed ? "Paste from Other Apps is set to Allow." : "In Settings, tap Paste from Other Apps, then tap Allow.")
+        .accessibilityLabel(allowed ? "Paste from Other Apps is set to Allow." : "In Settings, tap Paste from Other Apps, then choose Allow.")
     }
 
     private func screens(_ t: Double) -> some View {
@@ -122,7 +122,7 @@ struct PasteWalkthrough: View {
         let second = t >= 1.6 && t < 5.7
         return VStack(alignment: .leading, spacing: 12) {
             step(1, "Tap **Paste from Other Apps**", lit: !second)
-            step(2, "Tap **Allow**", lit: second)
+            step(2, "Choose **Allow**", lit: second)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -136,10 +136,19 @@ struct PasteWalkthrough: View {
     }
 }
 
-/// Allow Paste, from Settings and the Guide: why, the moving picture, and the way there.
+/// Allow Paste, from Settings, the Guide, and by itself right after iOS first asks: why, the moving picture, and the way there.
+/// Open Settings is always there (before, it hid until iOS had asked once, which left a screen with no way forward).
 struct AllowPasteView: View {
     @ObservedObject var sync: Sync
     @Environment(\.scenePhase) private var phase
+    @Environment(\.accessibilityReduceMotion) private var calm
+    /// Open Settings found nothing iOS could ask about yet (an empty clipboard, or only this app's own copy): the moment iOS
+    /// asks, Settings opens by itself, as the tap meant.
+    @State private var waiting = false
+    /// iOS asked while the app was away (the floating window read the copy): Settings opens as soon as the app is back.
+    @State private var follow = false
+    @State private var away = false
+    private static let later = "iPhone asks about paste only when this app reads a copy from another app. Copy the photo, and Settings opens right after."
     var body: some View {
         ScrollView {
             VStack(spacing: 24) {
@@ -150,18 +159,55 @@ struct AllowPasteView: View {
                     .font(.subheadline).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
                 PasteWalkthrough(allowed: sync.allowed)
                 if !sync.allowed {
-                    Button { UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!) } label: {
-                        Text("Open Settings").font(.headline).foregroundStyle(.white).frame(maxWidth: .infinity, minHeight: 52).background(Color("Brand"), in: Capsule())
+                    // Nothing iOS could ask about yet: the way on is setup's photo, copied (iOS asks about it), so that's the button.
+                    let photo = waiting && !sync.pasteAsked
+                    Button(action: photo ? copyPhoto : tapped) {
+                        Text(photo ? "Copy Photo" : "Open Settings").font(.headline).foregroundStyle(.white).frame(maxWidth: .infinity, minHeight: 52).background(Color("Brand"), in: Capsule())
                     }
                     .buttonStyle(Pressable())
+                    if photo {
+                        Text(Self.later).font(.subheadline).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
+                            .transition(.opacity)
+                    }
                 }
             }
             .padding(24)
         }
         .background(Color(.systemGroupedBackground))
         .navigationTitle("Allow Paste").navigationBarTitleDisplayMode(.inline)
-        // Back from Settings: one quick look tells whether paste is allowed now.
-        .onChange(of: phase) { if $0 == .active { sync.probe() } }
+        // Looking at it already: no need for it to come up by itself as well.
+        .onAppear { if sync.pasteAsked, !sync.allowed { Setup.nudged = true } }
+        .onChange(of: sync.pasteAsked) { asked in
+            guard asked, !sync.allowed else { return }
+            Setup.nudged = true
+            guard waiting else { return }
+            waiting = false
+            if phase == .active { Setup.openSettings() } else { follow = true }
+        }
+        // Back from Settings: one quick look tells whether paste is allowed now (not after iOS's paste question: asked again).
+        .onChange(of: phase) { p in
+            if p == .background { away = true }
+            guard p == .active else { return }
+            if follow { follow = false; away = false; if !sync.allowed { Setup.openSettings() }; return }
+            if away { sync.probe(trust: Setup.backFromSettings()) }; away = false
+        }
+    }
+    /// Setup's photo, copied inside the app: reading it makes iOS ask, and Settings opens (above) as soon as it has.
+    private func copyPhoto() {
+        PhotoToCopy.shared.show { copied in if copied { sync.askPaste { r in if r == .allowed { Haptic.done() } } } }
+    }
+    /// Once iOS has asked here, straight to Settings. Before that, it reads what another app copied, so iOS asks now; then
+    /// Settings, where Paste from Other Apps is from then on. Nothing iOS could ask about: Settings opens once it asks.
+    private func tapped() {
+        sync.askPaste { r in
+            switch r {
+            case .asked: Setup.openSettings()
+            case .allowed: Haptic.done()
+            case .empty:
+                withAnimation(calm ? nil : .easeOut(duration: 0.25)) { waiting = true }
+                UIAccessibility.post(notification: .announcement, argument: Self.later)
+            }
+        }
     }
 }
 
@@ -367,11 +413,75 @@ struct OpenCloseDemo: View {
     }
 }
 
+// MARK: - The floating window
+
+/// The Guide's first picture: the floating window over the Home Screen is slid to the edge and let go, and it tucks away the way
+/// iOS does it (off the screen, a tab left at the edge); then the tab is pulled and the window comes back.
+/// Seconds: finger on 0.2–0.4, press 0.42, slide to the edge 0.55–1.2, let go (it slides off, the tab shows 1.35–1.6),
+/// tucked 1.6–3.3, finger on the tab 3.25–3.45, pulled 3.65–4.15 (the window follows it home), finger off 4.2–4.45, rest.
+struct TuckWindowDemo: View {
+    var at: Double? = nil
+    static let size = CGSize(width: 196, height: 360)
+    private static let home = CGPoint(x: 98, y: 232), window = CGSize(width: 148, height: 37)
+    var body: some View {
+        Loop(length: 6.4, rest: 1.0, at: at) { t in
+            let w = Self.size.width, h = Self.size.height, home = Self.home
+            let drag = Ease.step(t, 0.55, 1.2), fly = Ease.settle(t, 1.2, response: 0.34)
+            let pull = Ease.step(t, 3.65, 4.15), back = Ease.settle(t, 3.7, response: 0.42)
+            let off = w + Self.window.width / 2 + 8, edge: CGFloat = 168
+            let x = t < 3.65 ? Ease.mix(Ease.mix(home.x, edge, drag), off, fly) : Ease.mix(off, home.x, back)
+            let tab = Ease.step(t, 1.35, 1.6) * (1 - Ease.step(t, 3.7, 3.9))
+            ZStack(alignment: .topLeading) {
+                HomeScreen()
+                Image(uiImage: WindowArt.strip).resizable().frame(width: Self.window.width, height: Self.window.height)
+                    .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                    .shadow(color: .black.opacity(0.25), radius: 8, y: 3)
+                    .position(x: x, y: home.y)
+                // iOS's tab for a tucked-away window: half of it past the edge, so only its rounded side shows.
+                RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Color.black.opacity(0.34))
+                    .frame(width: 36, height: 54)
+                    .overlay(alignment: .leading) { Image(systemName: "chevron.left").font(.system(size: 11, weight: .bold)).foregroundStyle(.white).padding(.leading, 4) }
+                    .position(x: w, y: home.y).opacity(tab)
+                let first = Ease.step(t, 0.2, 0.4) * (1 - Ease.step(t, 1.25, 1.45))
+                let second = Ease.step(t, 3.25, 3.45) * (1 - Ease.step(t, 4.2, 4.45))
+                Finger(pressed: max(Ease.pulse(t, 0.42, 0.52, 1.18, 1.28), Ease.pulse(t, 3.5, 3.6, 4.15, 4.25)))
+                    .position(t < 2.5 ? CGPoint(x: Ease.mix(home.x + 26, edge + 26, drag), y: home.y) : CGPoint(x: Ease.mix(w - 9, 130, pull), y: home.y))
+                    .opacity(max(first, second))
+            }
+            .frame(width: w, height: h)
+            .clipShape(RoundedRectangle(cornerRadius: 38, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 38, style: .continuous).stroke(Color.primary, lineWidth: 6))
+            .shadow(color: .black.opacity(0.12), radius: 14, y: 6)
+        }
+        .frame(width: Self.size.width, height: Self.size.height)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Slide the floating window to the edge of the screen and it tucks away, leaving a tab. Pull the tab to bring it back.")
+    }
+    /// A Home Screen, drawn: the wallpaper of the setup picture, the Dynamic Island, a grid of apps and the Dock.
+    private struct HomeScreen: View {
+        var body: some View {
+            ZStack(alignment: .top) {
+                LinearGradient(colors: [Color(red: 0.49, green: 0.55, blue: 0.77), Color(red: 0.78, green: 0.58, blue: 0.72), Color(red: 0.94, green: 0.72, blue: 0.6)], startPoint: .top, endPoint: .bottom)
+                VStack(spacing: 0) {
+                    Capsule().fill(.black).frame(width: 58, height: 17).padding(.top, 10)
+                    LazyVGrid(columns: Array(repeating: GridItem(.fixed(32), spacing: 12), count: 4), spacing: 16) {
+                        ForEach(0..<12, id: \.self) { _ in RoundedRectangle(cornerRadius: 8, style: .continuous).fill(.white.opacity(0.5)).frame(width: 32, height: 32) }
+                    }
+                    .padding(.top, 34)
+                    Spacer()
+                    HStack(spacing: 12) { ForEach(0..<4, id: \.self) { _ in RoundedRectangle(cornerRadius: 8, style: .continuous).fill(.white.opacity(0.55)).frame(width: 32, height: 32) } }
+                        .padding(9).background(.white.opacity(0.22), in: RoundedRectangle(cornerRadius: 20, style: .continuous)).padding(.bottom, 12)
+                }
+            }
+        }
+    }
+}
+
 /// Tests only (launch argument -demoStoryboard <name>): one demo drawn at fixed moments, side by side, to check every step.
 struct DemoStoryboard: View {
     let name: String
     private var moments: [Double] {
-        switch name { case "paste": stride(from: 0.0, to: 6.4, by: 0.4).map { $0 }; case "select": stride(from: 0.0, to: 5.4, by: 0.36).map { $0 }; default: stride(from: 0.0, to: 4.8, by: 0.3).map { $0 } }
+        switch name { case "paste", "tuck": stride(from: 0.0, to: 6.4, by: 0.4).map { $0 }; case "select": stride(from: 0.0, to: 5.4, by: 0.36).map { $0 }; default: stride(from: 0.0, to: 4.8, by: 0.3).map { $0 } }
     }
     var body: some View {
         LazyVGrid(columns: Array(repeating: GridItem(.fixed(name == "paste" ? 136 : 104), spacing: 6), count: name == "paste" ? 3 : 4), spacing: 8) {
@@ -391,6 +501,7 @@ struct DemoStoryboard: View {
         case "hold": HoldMenuDemo(at: t).scaleEffect(104 / 300).frame(width: 104, height: 118)
         case "select": SelectDemo(at: t).scaleEffect(104 / 300).frame(width: 104, height: 118)
         case "open": OpenCloseDemo(at: t).scaleEffect(104 / 300).frame(width: 104, height: 118)
+        case "tuck": TuckWindowDemo(at: t).scaleEffect(118 / 360).frame(width: 64, height: 118)
         default: SwipeCopyDemo(at: t).scaleEffect(104 / 300).frame(width: 104, height: 118)
         }
     }

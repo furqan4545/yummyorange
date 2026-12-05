@@ -7,6 +7,10 @@ final class PhoneNear: Near, CBPeripheralManagerDelegate {
     private var pm: CBPeripheralManager?, upC: CBMutableCharacteristic?, subs: [CBCentral] = [], out: [Data] = [], join = Joiner()
     private var browser: NWBrowser?, line: NWConnection?, lineUp = false, place: NWEndpoint?, retry: Timer?, publishing = false, asking: [UUID: UUID] = [:]
     private(set) var bluetooth = "Off"
+    /// iOS keeps the Wi-Fi browser from looking: Local Network is off for YummyOrange in Settings.
+    private(set) var localNetworkDenied = false
+    /// A Mac on this Wi-Fi runs YummyOrange under another pair key: likely this person's, on another Apple Account.
+    private(set) var otherMac = false
     #if targetEnvironment(simulator)
     private let simulator = true
     #else
@@ -21,15 +25,36 @@ final class PhoneNear: Near, CBPeripheralManagerDelegate {
     override func stop() {
         if let psm { pm?.unpublishL2CAPChannel(CBL2CAPPSM(psm)) }; psm = nil; publishing = false; pipe?.close()
         pm?.stopAdvertising(); pm?.removeAllServices(); pm = nil; upC = nil; subs = []; out = []
-        browser?.cancel(); browser = nil; retry?.invalidate(); retry = nil; drop(); super.stop()
+        browser?.cancel(); browser = nil; retry?.invalidate(); retry = nil; otherMac = false; localNetworkDenied = false; drop(); super.stop()
     }
 
     // MARK: Wi-Fi
     private func browse() {
         guard browser == nil else { return }
         let b = NWBrowser(for: .bonjour(type: Near.bonjour, domain: nil), using: .tcp)
-        b.browseResultsChangedHandler = { [weak self] r, _ in DispatchQueue.main.async { self?.place = r.first(where: Near.ours)?.endpoint; self?.connect() } }
-        b.stateUpdateHandler = { [weak self] s in if case .failed = s { DispatchQueue.main.async { self?.browser = nil; self?.browse() } } }
+        b.browseResultsChangedHandler = { [weak self] r, _ in
+            DispatchQueue.main.async {
+                guard let self else { return }
+                self.place = r.first(where: Near.ours)?.endpoint
+                let other = r.contains { !Near.ours($0) }
+                if other != self.otherMac { self.otherMac = other; self.sync.objectWillChange.send() }
+                self.connect()
+            }
+        }
+        b.stateUpdateHandler = { [weak self] s in
+            DispatchQueue.main.async {
+                guard let self else { return }
+                // Local Network denied shows as a DNS policy error (kDNSServiceErr_PolicyDenied) while the browser waits or fails.
+                var denied = self.localNetworkDenied
+                switch s {
+                case .ready: denied = false
+                case .waiting(let e), .failed(let e): if case .dns(let code) = e { denied = code == -65570 }
+                default: break
+                }
+                if denied != self.localNetworkDenied { self.localNetworkDenied = denied; self.sync.say("local network \(denied ? "not allowed" : "allowed")"); self.sync.objectWillChange.send() }
+                if case .failed = s { self.browser = nil; self.browse() }
+            }
+        }
         b.start(queue: net); browser = b
     }
     private func connect() {

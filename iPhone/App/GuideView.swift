@@ -3,7 +3,7 @@ import SwiftUI
 /// A moving picture a guide card plays instead of a screenshot.
 enum Demo { case paste, swipe, hold, select, open }
 
-/// The ways to send and to use the chat, each with a real screenshot or a moving picture: in the empty chat, and the Guide.
+/// The ways to send and to use the chat, each with a real screenshot or a moving picture: the Guide.
 struct Tip: Identifiable {
     let id: String, title: String, line: String, steps: [String]
     var demo: Demo? = nil
@@ -14,11 +14,11 @@ struct Tip: Identifiable {
     static func named(_ id: String) -> Tip { all.first { $0.id == id }! }
     /// The Guide's sections, in order.
     static let sections: [(title: String, ids: [String])] = [
-        ("Set Up", ["paste", "window"]), ("In the Chat", ["swipe", "hold", "select", "open"]),
+        ("Set Up", ["paste"]), ("In the Chat", ["swipe", "hold", "select", "open"]),
         ("Send from iPhone", ["text", "copy", "video", "many"]), ("From Your Mac", ["mac"]),
     ]
     static let all: [Tip] = [
-        Tip(id: "paste", title: "Allow Paste", line: "So iPhone doesn’t ask each time", steps: ["Tap Open Settings", "Tap Paste from Other Apps", "Tap Allow"], demo: .paste),
+        Tip(id: "paste", title: "Allow Paste", line: "So iPhone doesn’t ask each time", steps: ["Tap Open Settings", "Tap Paste from Other Apps", "Choose Allow"], demo: .paste),
         Tip(id: "swipe", title: "Copy from the Chat", line: "Swipe a bubble left", steps: ["Swipe a bubble to the left", "Let go: it’s on this iPhone and your Mac"], demo: .swipe),
         Tip(id: "hold", title: "More for a Bubble", line: "Hold it: Copy, Save, Delete", steps: ["Touch and hold a bubble", "Tap Copy, Save to Photos or Delete"], demo: .hold),
         Tip(id: "select", title: "Copy Several", line: "Select, tick them, Copy", steps: ["Tap Select", "Tick the bubbles you want", "Tap Copy"], demo: .select),
@@ -30,38 +30,6 @@ struct Tip: Identifiable {
         Tip(id: "mac", title: "From Your Mac", line: "⌘C on the Mac. It’s here.", steps: ["Copy on your Mac with ⌘C", "Paste here, or find it in the chat"]),
         Tip(id: "window", title: "Floating Window", line: "Keep it open", steps: ["Leave the app: the window comes along", "Slide it to the edge to tuck it away"]),
     ]
-    /// The four the empty chat shows.
-    static let first = all.filter { ["text", "copy", "video", "mac"].contains($0.id) }
-}
-
-/// The empty chat, right after setup: the ways to send, as the first messages of the chat (real screenshots, tap marked).
-/// Gone once something has been sent; Gear › How to Use keeps them.
-struct Tips: View {
-    @State private var showing: Tip?
-    var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("YummyOrange").font(.caption.weight(.medium)).foregroundStyle(.secondary).frame(maxWidth: .infinity).padding(.vertical, 8)
-            bubble("Copy anything on this iPhone. It’s on your Mac in a blink.")
-            shot(Tip.named("copy")); bubble("Photos: Share › Copy Photo")
-            shot(Tip.named("video")); bubble("Videos: Share › YummyOrange")
-            bubble("And ⌘C on your Mac shows up here.")
-            bubble("Later, swipe any bubble left to copy it again.")
-        }
-        .padding(.trailing, 56)
-        .sheet(item: $showing) { t in NavigationStack { TipCard(tip: t).toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { showing = nil } } } }.tint(Color("BrandText")) }
-    }
-    private func bubble(_ s: String) -> some View {
-        Text(s).font(.body).padding(.horizontal, 14).padding(.vertical, 9)
-            .background(Color(.systemGray5), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-    }
-    private func shot(_ t: Tip) -> some View {
-        Button { showing = t } label: {
-            Image(t.image).resizable().scaledToFill().frame(width: 220, height: 200).clipped()
-                .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Color(.separator), lineWidth: 0.5))
-        }
-        .buttonStyle(Pressable()).accessibilityLabel(Text("\(t.title): \(t.line)"))
-    }
 }
 
 struct TipRow: View {
@@ -101,6 +69,19 @@ struct HowToUse: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 10) {
+                // First thing on opening: how to tuck the floating window away, playing by itself.
+                VStack(spacing: 14) {
+                    TuckWindowDemo()
+                    VStack(spacing: 4) {
+                        Text("Tuck It Away").font(.headline)
+                        Text("Slide the floating window to the edge. Pull its tab to bring it back.")
+                            .font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+                .frame(maxWidth: .infinity).padding(.top, 20).padding(.bottom, 18).padding(.horizontal, 16)
+                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                .padding(.bottom, 12)
                 ForEach(Tip.sections, id: \.title) { section in
                     Text(section.title).font(.footnote.weight(.semibold)).foregroundStyle(.secondary).textCase(.uppercase)
                         .padding(.horizontal, 8).padding(.top, section.title == Tip.sections[0].title ? 0 : 14)

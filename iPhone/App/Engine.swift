@@ -15,17 +15,21 @@ final class PhoneBoard: Board {
     var kinds: String { (pb.types(forItemSet: nil) ?? []).map { $0.filter { !Picker.secret.contains($0) }.joined(separator: ",") }.filter { !$0.isEmpty }.joined(separator: "|") }
     /// iOS shows the clipboard to an app in front, or one whose small window is showing; asking at other times only marks the copy as seen.
     var readable: Bool { UIApplication.shared.applicationState == .active || LittleWindow.shared.showing }
+    /// How long the last read's first look at the copy took (see Board.gate). Main thread.
+    private(set) var gate = 0.0
     func read(_ done: @escaping ([Piece]?) -> Void) {
         let task = UIApplication.shared.beginBackgroundTask(withName: "read")
-        queue.async { [pb] in
-            let all = (pb.types(forItemSet: nil) ?? []).prefix(Picker.most); var out: [Piece]? = []
+        queue.async { [self, pb] in
+            let all = (pb.types(forItemSet: nil) ?? []).prefix(Picker.most); var out: [Piece]? = [], first = 0.0
             let marks = Set(all.flatMap { $0 }).intersection(Picker.secret); if !marks.isEmpty { DispatchQueue.main.async { sync.say("marked \(marks.sorted())") } }
             if marks.isEmpty {
-                let names = pb.itemProviders.map(\.suggestedName)
+                // The first look at the copy itself: when iOS asks a person about pasting, it waits for the answer here.
+                let t = Date(); let names = pb.itemProviders.map(\.suggestedName); first = Date().timeIntervalSince(t)
                 for (i, types) in all.enumerated() { out! += Self.item(pb, i, types, i < names.count ? names[i] : nil) }
-                if out!.isEmpty { out = nil }
             }
-            DispatchQueue.main.async { done(out); UIApplication.shared.endBackgroundTask(task) }
+            // Nothing readable (or only a Universal Clipboard copy, which isn't opened): nil, never an empty list.
+            if out?.isEmpty ?? true { out = nil }
+            DispatchQueue.main.async { self.gate = first; done(out); UIApplication.shared.endBackgroundTask(task) }
         }
     }
     private static func item(_ pb: UIPasteboard, _ i: Int, _ types: [String], _ name: String?) -> [Piece] {
@@ -147,20 +151,43 @@ enum Done {
         LittleWindow.shared.show(what, r.copy.date.formatted(date: .omitted, time: .shortened), symbol: r.copy.symbol, tone: .idle)
     }
 }
+/// Agrees the pair key with iCloud: at launch, on an Apple Account change, and on every return to the app until it has in
+/// this run. After a failure, again every 30 seconds while the app is in front or its floating window is open.
+enum Pair {
+    private static var retrying = false
+    static func settle() {
+        guard Pairing.useCloud else { return }
+        Pairing.settle(log: { sync.say($0) }) { ok in
+            guard !ok, !retrying else { return }
+            retrying = true
+            DispatchQueue.main.asyncAfter(deadline: .now() + 30) {
+                retrying = false
+                if !Pairing.confirmed, UIApplication.shared.applicationState == .active || LittleWindow.shared.showing { settle() }
+            }
+        }
+    }
+}
+
 final class Delegate: NSObject, UIApplicationDelegate {
     private var beat: Timer?
     func application(_ a: UIApplication, didFinishLaunchingWithOptions o: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        // Tests only (launch argument -freshSetup YES): setup as on a phone it was just installed on (a test simulator keeps
+        // what earlier runs saved, and the app is opened again without arguments, the way a person does).
+        if UserDefaults.standard.bool(forKey: "freshSetup") { for k in ["setupDone", "setupPage", "setupAskedPaste", "checkPaste", "allowed", "on", "pasteAsked", "pasteSentAt", "pasteNudged"] { UserDefaults.standard.removeObject(forKey: k) } }
         sync.asks = true; sync.check = true; sync.locked = !a.isProtectedDataAvailable
         // Started the way a launch should be: what was copied while the app was closed is read once (switching sync on here
         // instead skipped that look, so a copy made while YummyOrange was closed never went to the Mac).
+        sync.say("launch: setup \(Setup.done ? "done" : "on screen \(Setup.page + 1)")\(sync.pasteAsked ? ", iOS asked about paste" : "")\(sync.allowed ? ", paste allowed" : "")")
         if Setup.done, !sync.on { sync.on = true } else { sync.resume() }
+        if Setup.done, Setup.checkPaste { Setup.checkPaste = false; if !sync.allowed { let trust = Setup.backFromSettings(); DispatchQueue.main.asyncAfter(deadline: .now() + 1) { sync.probe(trust: trust) } } }
         // The pair's key comes from this person's iCloud; when it changes, the nearby link starts again under the new names.
         #if targetEnvironment(simulator)
         Pairing.useCloud = false
         #endif
-        Pairing.settle(log: { sync.say($0) })
+        Pair.settle()
         NotificationCenter.default.addObserver(forName: Pairing.changed, object: nil, queue: .main) { _ in if sync.on { sync.on = false; sync.on = true } }
-        NotificationCenter.default.addObserver(forName: .CKAccountChanged, object: nil, queue: .main) { _ in Pairing.settle(log: { sync.say($0) }) }
+        NotificationCenter.default.addObserver(forName: Pairing.checked, object: nil, queue: .main) { _ in sync.objectWillChange.send() }
+        NotificationCenter.default.addObserver(forName: .CKAccountChanged, object: nil, queue: .main) { _ in Pair.settle() }
         let w = LittleWindow.shared
         w.changed = { s in sync.say(s); if s == "window open" { sync.tryNow() }; if s == "window closed", UIApplication.shared.applicationState != .active { Shelf.unbeat() }; sync.objectWillChange.send() }
         sync.onRow = { Done.row($0) }; sync.onUploaded = { Done.uploaded($0) }
@@ -173,10 +200,11 @@ final class Delegate: NSObject, UIApplicationDelegate {
             if sync.on { takeHanded() }
             if sync.on, UIApplication.shared.applicationState == .active || LittleWindow.shared.showing { Shelf.beat() } else { Shelf.unbeat() }
         }; RunLoop.main.add(t, forMode: .common); beat = t
+        NotificationCenter.default.addObserver(forName: UIApplication.willResignActiveNotification, object: nil, queue: .main) { _ in sync.frontSince = nil }
         for (n, t) in [(UIApplication.didEnterBackgroundNotification, "background"), (UIApplication.didBecomeActiveNotification, "active"), (UIApplication.protectedDataWillBecomeUnavailableNotification, "locked"), (UIApplication.protectedDataDidBecomeAvailableNotification, "unlocked")] {
             NotificationCenter.default.addObserver(forName: n, object: nil, queue: .main) { _ in
                 sync.say("phone \(t), battery \(Int(UIDevice.current.batteryLevel * 100))%")
-                if t == "active" { sync.opened(); Shelf.take().forEach(sync.shared); takeHanded(); if !Pairing.settled { Pairing.settle(log: { sync.say($0) }) } }
+                if t == "active" { sync.opened(); sync.frontSince = Date(); Shelf.take().forEach(sync.shared); takeHanded(); if !Pairing.confirmed { Pair.settle() } }
                 if t == "background", !LittleWindow.shared.showing { Shelf.unbeat() }
                 if t == "locked" { sync.locked = true } else if t == "unlocked" { sync.locked = false }
                 if t == "unlocked" || t == "active" { sync.tryNow(); (sync.near as? PhoneNear)?.woke(); sync.cloud?.nudge() }

@@ -425,7 +425,7 @@ final class ActionsCheck: XCTestCase {
 
     /// The setup screen about paste, and the Guide list (a look at both).
     func testSetupPasteAndGuide() {
-        let app = XCUIApplication(); app.launchArguments = ["-setupDone", "NO"]; app.launch(); Thread.sleep(forTimeInterval: 2)
+        let app = XCUIApplication(); app.launchArguments = ["-freshSetup", "YES", "-setupDone", "NO"]; app.launch(); Thread.sleep(forTimeInterval: 2)
         app.buttons["Continue"].tap(); Thread.sleep(forTimeInterval: 1); app.buttons["Continue"].tap(); Thread.sleep(forTimeInterval: 2.2)
         shot("u1-setup-paste", wait: 0)
         app.terminate()

@@ -47,8 +47,11 @@ protocol Board: AnyObject {
     var shape: String { get }
     /// The kinds of things on it, without Universal Clipboard's mark, also read without touching what is on it. Empty: not told.
     var kinds: String { get }
+    /// Seconds the last read's first look at the copy took. iOS puts its paste question to a person right there and waits for
+    /// the answer, so a long first look means it asked, however big the copy is. 0 where nothing ever asks (the Mac, tests).
+    var gate: Double { get }
 }
-extension Board { var remote: Bool { false }; var readable: Bool { true }; var skipped: [(name: String, why: String)] { [] }; var shape: String { "" }; var kinds: String { "" } }
+extension Board { var remote: Bool { false }; var readable: Bool { true }; var skipped: [(name: String, why: String)] { [] }; var shape: String { "" }; var kinds: String { "" }; var gate: Double { 0 } }
 
 /// Watches one clipboard, sends what is copied by the nearest route that answers, and fills in what arrives. Newest wins. Main thread.
 final class Sync: ObservableObject {
@@ -69,7 +72,17 @@ final class Sync: ObservableObject {
     /// iPhone only: the system asks a person before an app reads another app's copy, unless Paste from Other Apps is Allow, and an app
     /// can't see or change that setting. So until a read has gone through without a question, look once each time the app is opened.
     var asks = false
-    @Published private(set) var allowed: Bool { didSet { defaults.set(allowed, forKey: "allowed") } }
+    @Published private(set) var allowed: Bool { didSet { defaults.set(allowed, forKey: "allowed"); unsure = false; if allowed { pasteAsked = true } } }
+    /// iOS has put its own paste question to this app at least once (or let it read another app's copy without one): from then
+    /// on Paste from Other Apps is on this app's page in Settings, so Open Settings goes straight there, nothing to copy first.
+    /// Any read of another app's copy that brought something back counts: iOS either asked first, or paste is allowed already.
+    @Published private(set) var pasteAsked: Bool { didSet { if pasteAsked != oldValue { defaults.set(pasteAsked, forKey: "pasteAsked") } } }
+    /// Allowed on the person's word: back from Settings, where they went to allow it, with nothing on the clipboard that could
+    /// tell. The next copy from another app settles it, and one question from iOS takes it back.
+    private var unsure = false { didSet { defaults.set(unsure, forKey: "allowedUnsure") } }
+    /// The clipboard (by its change number) that Allow Paste or the check after Settings last opened. Once a person has said
+    /// Allow Paste to a copy, iOS lets this app read that copy again without asking, so a quick second read of it tells nothing.
+    private var readCount = -1
     private var tried = true, slow = 0
     /// What is on this clipboard, and whether iOS has hidden it (locked phone). When it shows again it looks like a new copy, but isn't.
     private var boardSum: String { didSet { defaults.set(boardSum, forKey: "boardSum") } }
@@ -103,6 +116,8 @@ final class Sync: ObservableObject {
     /// iPhone only: the phone is locked (iOS hides the clipboard meanwhile). Told by the app.
     var locked = false
     func opened() { tried = false }
+    /// iPhone only: when the app last came to the front, nil while it isn't. Told by the app.
+    var frontSince: Date?
     @Published var on: Bool { didSet { defaults.set(on, forKey: "on"); on ? start(launch: false) : stop() } }
     let me: String, other: String, board: Board, near: Near, cloud: Cloud?, defaults: UserDefaults, folder: URL
     /// Tests only: an old date makes a copy travel without replacing anything on the other clipboard.
@@ -198,7 +213,9 @@ final class Sync: ObservableObject {
         otherDevice = defaults.string(forKey: "otherDevice"); otherAccount = defaults.string(forKey: "otherAccount")
         peer = defaults.data(forKey: "peer").flatMap { try? JSONDecoder().decode(Net.self, from: $0) }
         pace = defaults.data(forKey: "pace").flatMap { try? JSONDecoder().decode([Way: Pace].self, from: $0) } ?? [:]
-        allowed = defaults.bool(forKey: "allowed"); boardSum = defaults.string(forKey: "boardSum") ?? ""
+        let ok = defaults.bool(forKey: "allowed"); allowed = ok; boardSum = defaults.string(forKey: "boardSum") ?? ""
+        pasteAsked = ok || defaults.bool(forKey: "pasteAsked") || defaults.bool(forKey: "setupAskedPaste")
+        unsure = ok && defaults.bool(forKey: "allowedUnsure")
         lastDate = defaults.object(forKey: "lastDate") as? Date ?? .distantPast
         if cloud?.fresh == true, defaults.object(forKey: "lastDate") == nil { lastDate = Date(); defaults.set(lastDate, forKey: "lastDate") }
         early = (defaults.data(forKey: "early").flatMap { try? JSONDecoder().decode([UUID: Early].self, from: $0) } ?? [:]).filter { Date().timeIntervalSince($0.value.at) < 7 * 86400 }
@@ -229,6 +246,10 @@ final class Sync: ObservableObject {
         }
     }
     func resume() { if on { start(launch: true) } }
+    /// A copy from the other device opened out of this Apple Account's own iCloud, so that device is on this account and
+    /// holds this key. Only until the two have met nearby (and then iCloud counts as a link): what the other device says
+    /// nearby is newer than an old copy still in iCloud.
+    func sameAccount() { if otherAccount == nil, let account { met(nil, account) } }
     /// The other device said who it is.
     func met(_ device: String?, _ account: String?, _ net: Net? = nil) {
         if let device, device != otherDevice { otherDevice = device; defaults.set(device, forKey: "otherDevice") }
@@ -335,19 +356,114 @@ final class Sync: ObservableObject {
     }
     private func stop() { timer?.invalidate(); timer = nil; watch = nil; near.stop(); cloud?.stop(); ways = []; say("sync off") }
 
+    /// iOS stopped this read to put its paste question to a person: the read's first look waited, or the whole read took far
+    /// longer than its size explains (in case iOS asks at a later step). A read nobody is asked about takes milliseconds, so this
+    /// holds for a photo as well as a word (before, a slow big copy told nothing, and a question about it went unnoticed).
+    private func waited(_ took: Double, _ size: Int) -> Bool { board.gate >= 0.5 || took - Double(size) / 20_000_000 >= 0.5 }
+    /// A paste check read the clipboard the sync had already dealt with (`n` is its change number: copied before the app was
+    /// installed, or already synced). Its contents are remembered as here and sent, so they never come in as a new copy later:
+    /// iOS moves the change number without a copy (tapping into Search did, on the iPhone 17), and the read after that finds them
+    /// again. A copy made since (another change number) isn't touched: the sync reads and sends it as usual.
+    private func settled(_ n: Int, _ c: [Piece]?) {
+        guard n == lastCount, board.count == n, let c, !c.isEmpty else { return }
+        let s = Copy(origin: me, date: Date(), pieces: c).sum; boardSum = s; lastSum = s
+    }
+
     /// Back from Settings: one quiet read of what is already on the clipboard tells whether Paste from Other Apps is Allow
     /// (it reads at once) or still Ask (iOS asks first, so it takes a person's answer). Nothing is sent; an empty clipboard tells nothing.
-    func probe() {
-        guard asks, board.any, !busy else { return }
-        let began = Date(), token = startRead()
+    /// `trust`: they went to Settings from Open Settings to allow it, and stayed long enough to. When the clipboard can't tell
+    /// (empty, a Mac copy, or one this app has read before: those read at once either way), their word is taken until iOS asks.
+    func probe(trust: Bool = false) {
+        guard asks else { return }
+        let believe = { [weak self] in
+            // Only once iOS has asked here: before that there is no Paste from Other Apps on this app's page in Settings, so
+            // nothing there could have been set to Allow (5 Dec: a copy that read as 0 B made setup say "Paste allowed" anyway).
+            guard let self, trust, self.pasteAsked, !self.allowed else { return }
+            self.allowed = true; self.unsure = true; self.say("paste check: the clipboard can't tell, taken as allowed")
+        }
+        // A Universal Clipboard copy from the Mac isn't opened (it's on its way here anyway), so it tells nothing.
+        guard board.any, !board.remote, !busy else { return believe() }
+        let began = Date(), token = startRead(), n = board.count
         board.read { [weak self] c in
             guard let self, self.reading == token else { return }
             self.reading = nil; self.busy = false
             let took = Date().timeIntervalSince(began), size = c?.reduce(0) { $0 + $1.data.count } ?? 0
-            // Reading back what this app put there itself is always quick, asked or not: it tells nothing.
-            let ours = c.map { Copy(origin: self.me, date: Date(), pieces: $0).sum == self.boardSum } ?? false
-            if size > 0, !ours { self.allowed = took < 0.5 }
-            self.say(String(format: "paste check: %d B in %.2f s, allowed %@", size, took, "\(self.allowed)"))
+            // Reading back what this app put there itself, or a copy it has read before, is always quick: it tells nothing.
+            let ours = n == self.echoCount || n == self.readCount || (c.map { !$0.isEmpty && Copy(origin: self.me, date: Date(), pieces: $0).sum == self.boardSum } ?? false)
+            self.readCount = n; self.settled(n, c)
+            let slow = self.waited(took, size)
+            if size > 0, !ours { self.pasteAsked = true; self.allowed = !slow }
+            // iOS asked again (even about a copy it had let through once), or a person said Don't Allow: still Ask.
+            else if slow { self.pasteAsked = true; self.allowed = false }
+            else { believe() }
+            self.say(String(format: "paste check: %d B in %.2f s (first look %.2f s), ours %@, allowed %@", size, took, self.board.gate, "\(ours)", "\(self.allowed)"))
+        }
+    }
+    /// allowed: no question needed. asked: iOS asked (its row is in Settings now). empty: nothing iOS would ask about (an
+    /// empty clipboard, this app's own copy, or one that reads as nothing; tested on a real iPhone: reading this app's own copy
+    /// back doesn't add the row): iOS asks the first time something copied in another app is read, and Open Settings works from then on.
+    enum Asked { case allowed, asked, empty }
+    /// Allow Paste's button. iOS lists Paste from Other Apps on this app's page in Settings only once it has asked about pasting
+    /// here at least once, and only reading another app's copy makes it ask. So this reads what is on the clipboard now: iOS asks
+    /// its own Allow Paste question, and from then on the row is in Settings. Nothing is sent. `.allowed`: it read without a
+    /// question, so paste is allowed already. `.empty`: nothing on the clipboard, and iOS can't be made to ask.
+    func askPaste(tries: Int = 0, _ done: @escaping (Asked) -> Void) {
+        guard asks, !allowed else { return done(.allowed) }
+        // iOS has asked here before, so its row is in Settings already: straight there, nothing to read or copy first.
+        // (Before, this read the clipboard every time, and a copy it had already read told it nothing: "copy something first".)
+        if pasteAsked { say("asked to paste: iOS asked before, straight to Settings"); return done(.asked) }
+        // Empty, or only the Mac's Universal Clipboard copy (the sync never opens it): nothing iOS would ask about here.
+        guard board.any, !board.remote else { return done(.empty) }
+        // Another read is under way (it may be iOS's question itself): ask again once it's over, not before.
+        guard !busy else {
+            if tries < 20 { DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in self?.askPaste(tries: tries + 1, done) } } else { done(.asked) }
+            return
+        }
+        let began = Date(), token = startRead(), n = board.count
+        board.read { [weak self] c in
+            guard let self else { return }
+            let size = c?.reduce(0) { $0 + $1.data.count } ?? 0
+            // Answered after the 60 s read limit: something came back, so iOS asked and a person said Allow Paste.
+            guard self.reading == token else { if size > 0 { self.pasteAsked = true }; self.readCount = n; return done(self.pasteAsked ? .asked : .empty) }
+            self.reading = nil; self.busy = false
+            let took = Date().timeIntervalSince(began)
+            let ours = n == self.echoCount || n == self.readCount || (c.map { !$0.isEmpty && Copy(origin: self.me, date: Date(), pieces: $0).sum == self.boardSum } ?? false)
+            // iOS's question waits on a person; a read it didn't ask about comes back at once. Reading another app's copy is
+            // what puts Paste from Other Apps in Settings. This app's own copy is read without a question and puts nothing there
+            // (checked on a real iPhone). Nothing back after a wait: the person said Don't Allow, and the row is there too.
+            // Nothing back at once: iOS didn't ask (on the iPhone 17, 5 Dec: an app's copy whose app had gone read as 0 B in
+            // 0.01 s, setup took it as asked and sent the person to a Settings page with no Paste from Other Apps on it).
+            let refused = size == 0 && self.board.any && self.waited(took, 0)
+            self.readCount = n; self.settled(n, c)
+            if (size > 0 && !ours) || refused { self.pasteAsked = true }
+            if size > 0, !ours, !self.waited(took, size) { self.allowed = true }
+            self.say(String(format: "asked to paste: %d B in %.2f s (first look %.2f s), ours %@, kinds %@, asked %@, allowed %@", size, took, self.board.gate, "\(ours)", self.board.kinds, "\(self.pasteAsked)", "\(self.allowed)"))
+            done(self.allowed ? .allowed : self.pasteAsked ? .asked : .empty)
+        }
+    }
+    /// Setup's proof, back from Settings: a photo copied just now in the Safari view (another app's copy, never read here) is
+    /// read once. Paste from Other Apps set to Allow: it reads at once, with no question. Still Ask: iOS asks first, and the read
+    /// waits on the person's answer. Deny: it reads as nothing. Only the first is allowed. (Re-reading the copy iOS asked about
+    /// before proves nothing: after a tap on iOS's Allow Paste, that same copy reads at once even with Settings left at Ask.)
+    func checkPaste(tries: Int = 0, _ done: @escaping (Bool) -> Void) {
+        guard asks else { return done(allowed) }
+        guard board.any, !board.remote else { return done(false) }
+        guard !busy else {
+            if tries < 20 { DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in self?.checkPaste(tries: tries + 1, done) } } else { done(false) }
+            return
+        }
+        let began = Date(), token = startRead(), n = board.count
+        board.read { [weak self] c in
+            guard let self else { return }
+            let size = c?.reduce(0) { $0 + $1.data.count } ?? 0
+            guard self.reading == token else { self.readCount = n; return done(false) }
+            self.reading = nil; self.busy = false
+            let took = Date().timeIntervalSince(began)
+            self.readCount = n; self.settled(n, c)
+            let ok = size > 0 && !self.waited(took, size)
+            self.pasteAsked = true; self.allowed = ok
+            self.say(String(format: "paste proof: %d B in %.2f s (first look %.2f s), allowed %@", size, took, self.board.gate, "\(ok)"))
+            done(ok)
         }
     }
     /// A read can wait on another app's promise that never comes (an app that quit before handing its copy over).
@@ -365,7 +481,7 @@ final class Sync: ObservableObject {
     private func tick() {
         // Something unread here is looked at before a waiting copy may replace it.
         if let h = held, Date() >= retryAt, board.count == lastCount || !board.any { retryAt = Date().addingTimeInterval(3); if fill(h.0, h.1) { hold(nil); finish(h.0, .arrived, h.2); reply(h.0, .arrived, h.2, late: true) } }
-        let n = board.count; if n != lastCount, n != noticedCount { noticedCount = n; noticed = lastLook }
+        let n = board.count; if n != lastCount, n != noticedCount { noticedCount = n; noticed = lastLook; say("clipboard change number \(n) (dealt with \(lastCount))") }
         lastLook = Date(); if lastLook.timeIntervalSince(aliveSaved) > 30 { aliveSaved = lastLook; defaults.set(lastLook, forKey: "alive") }
         // Caught up with this clipboard: remember how it looks, for the next launch.
         if !busy, n == lastCount, n != handledCount, board.readable { handledCount = n; let s = board.shape; if s != handled { handled = s } }
@@ -383,17 +499,28 @@ final class Sync: ObservableObject {
         }
         // This app's own write: reading it back never asks, so it's read even while Paste from Other Apps may be Ask.
         let echo = n == echoCount
-        if asks, !allowed, !echo { guard !tried else { return }; tried = true }
+        if asks, !allowed, !echo {
+            // Moved while the app stayed in front: nothing was copied in another app meanwhile (none can be, with this one in front).
+            // iOS moves the change number itself (tapping into Search did, on the iPhone 17), and reading now would only make it
+            // ask about the copy that was already here. Not read; a copy made in another app is read once this app is back in front.
+            if let f = frontSince, noticed > f { lastCount = n; know(); return say("change number moved with the app in front: not read") }
+            guard !tried else { return }; tried = true
+        }
         let began = Date(), token = startRead()
         board.read { [weak self] c in
             guard let self, self.reading == token else { return }
             self.reading = nil
             let took = Date().timeIntervalSince(began); self.busy = false
-            // Reading a small copy takes milliseconds; longer means a person had to answer. Twice running, so one slow read doesn't stop the sync.
+            // Reading takes milliseconds; a first look that waited means a person had to answer. Twice running, so one hiccup
+            // doesn't stop the sync (once is enough when allowed was only taken on the person's word).
             let size = c?.reduce(0) { $0 + $1.data.count } ?? 0
-            let ours = c.map { Copy(origin: self.me, date: Date(), pieces: $0).sum == self.boardSum } ?? false
-            if self.asks, size > 0, !ours, !echo { if took < 0.5 { self.allowed = true; self.slow = 0 } else if size < 200_000 { self.slow += 1; if self.slow > 1 { self.allowed = false } } }
-            if took > 0.2 { self.say(String(format: "read took %.2f s, allowed %@", took, "\(self.allowed)")) }
+            let ours = n == self.readCount || (c.map { !$0.isEmpty && Copy(origin: self.me, date: Date(), pieces: $0).sum == self.boardSum } ?? false)
+            if self.asks, size > 0, !ours, !echo {
+                self.pasteAsked = true
+                // Allowed only on the person's word: one question from iOS is enough to take it back.
+                if !self.waited(took, size) { self.allowed = true; self.slow = 0 } else { self.slow += 1; if self.slow > 1 || self.unsure { self.allowed = false } }
+            }
+            if took > 0.2 || self.board.gate > 0.2 { self.say(String(format: "read took %.2f s (first look %.2f s), %d B, allowed %@", took, self.board.gate, size, "\(self.allowed)")) }
             guard self.on, self.board.count == n else { return }     // changed while reading: the next look takes the newer one
             if self.board.any { self.know() } else if self.locked { self.hide(n) }
             self.lastCount = n
@@ -404,11 +531,11 @@ final class Sync: ObservableObject {
             let newer = self.held.map { $0.0.date > self.noticed } ?? false
             // Nothing back although something is there: refused only if iOS made a person answer first (a slow read). A quick empty
             // answer is just as likely a copy with nothing this app takes (a .zip in Files, an empty text), so it changes nothing.
-            guard let c else { if !self.board.any { self.hidden = true }; if self.board.any { if self.asks, took >= 0.5 { self.allowed = false }; if newer { self.lastSum = ""; self.retryAt = .distantPast } else { self.keep() } }; return self.say("copied here: nothing readable") }
+            guard let c else { if !self.board.any { self.hidden = true }; if self.board.any { if self.asks, self.waited(took, 0) { self.allowed = false; self.pasteAsked = true }; if newer { self.lastSum = ""; self.retryAt = .distantPast } else { self.keep() } }; return self.say("copied here: nothing readable") }
             // Hidden by a lock, or changed while reading wasn't allowed: the same contents as before aren't a new copy.
             let back = self.hidden || self.missed; self.hidden = false; self.missed = false
             guard c.contains(where: { !$0.data.isEmpty }) else { if newer { self.retryAt = .distantPast } else { self.keep() }; return self.say("copied here: private, not sent") }
-            if back, Copy(origin: self.me, date: Date(), pieces: c).sum == self.boardSum { self.retryAt = .distantPast; return self.say("the same clipboard is back") }
+            if back, !c.isEmpty, Copy(origin: self.me, date: Date(), pieces: c).sum == self.boardSum { self.retryAt = .distantPast; return self.say("the same clipboard is back") }
             // A sleeping app sees a copy late: one from the other device that came after it is the newer one.
             // A newer copy from the other device waits to replace this one: this one still goes out, dated before it.
             if let h = self.held, h.0.date > self.noticed { self.retryAt = .distantPast; self.say("a newer copy is waiting"); return self.copied(c, at: min(at ?? self.noticed, h.0.date.addingTimeInterval(-0.001)), older: true, echo: echo) }
@@ -550,6 +677,7 @@ final class Sync: ObservableObject {
     /// A copy from the other device.
     /// A copy from the other device. `src`: its contents already in a file of their own (a big download), moved in rather than written again.
     @discardableResult func arrived(_ c: Copy, _ d: Data, _ way: Way, src: URL? = nil) -> Took {
+        if way == .icloud, c.origin != me { sameAccount() }
         near.moving.remove(c.id)
         guard on else { return .later }
         guard c.origin != me else { return .taken }

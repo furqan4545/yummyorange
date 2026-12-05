@@ -20,6 +20,8 @@ extension Copy {
     static func kind(_ u: UTType) -> String { u.conforms(to: .image) ? "Photo" : u.conforms(to: .movie) ? "Video" : u.conforms(to: .url) ? "Link" : u.conforms(to: .text) ? "Text" : "File" }
     /// How the pieces travel: one after another in one block.
     init(origin: String, date: Date, pieces q: [Piece]) {
+        // Never from an empty list in practice (readers return nil instead); a placeholder rather than a crash if one slips through.
+        guard !q.isEmpty else { self.init(origin: origin, date: date, type: "public.data", name: nil, size: 0, sum: Copy.sum(Data()), parts: nil); return }
         var order: [Int: Int] = [:]
         let p = q.map { x -> Piece in var x = x; if order[x.item] == nil { order[x.item] = order.count }; x.item = order[x.item]!; return x }
         let d = p.count == 1 ? p[0].data : p.reduce(into: Data()) { $0.append($1.data) }
