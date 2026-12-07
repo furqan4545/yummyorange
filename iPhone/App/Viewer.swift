@@ -58,6 +58,54 @@ import UniformTypeIdentifiers
             }
         }
     }
+    /// Into a folder of the person's choosing in Files (On My iPhone › Downloads, iCloud Drive, …), with Apple's own picker,
+    /// which starts in the folder used last. Any file, exactly as it came; a text is saved as a .txt file.
+    static func saveToFiles(_ items: [Item]) { saveToFiles(urls: items.sorted { $0.date < $1.date }.flatMap(files)) }
+    static func saveToFiles(urls: [URL]) {
+        let urls = urls.filter { FileManager.default.fileExists(atPath: $0.path) }
+        guard !urls.isEmpty, var top = (UIApplication.shared.connectedScenes.first as? UIWindowScene)?.keyWindow?.rootViewController else {
+            return Note.shared.show("Couldn’t Save to Files", "exclamationmark.circle.fill")
+        }
+        while let p = top.presentedViewController { top = p }
+        let picker = UIDocumentPickerViewController(forExporting: urls, asCopy: true)
+        picker.delegate = Saver.shared
+        top.present(picker, animated: true)
+    }
+    /// What Save to Files saves of one bubble: its files, or its words as a .txt file. Nothing while its files are still on the way.
+    static func files(_ i: Item) -> [URL] {
+        if let t = i.text { return textFile(t, i).map { [$0] } ?? [] }
+        return History.shared.urls(i)
+    }
+    /// A text as a file: named after the file it came from (notes.txt), or after its first words.
+    private static func textFile(_ t: String, _ i: Item) -> URL? {
+        func clean(_ s: String) -> String {
+            String(s.map { "/:\\".contains($0) ? "-" : $0 }).trimmingCharacters(in: .whitespacesAndNewlines.union(CharacterSet(charactersIn: ".")))
+        }
+        let came = clean(i.name ?? ""), ext = (came as NSString).pathExtension
+        var name: String
+        if !came.isEmpty, !ext.isEmpty, !ext.contains(" ") { name = came }
+        else {
+            let words = clean(String(String(t.split(whereSeparator: \.isNewline).first ?? "").prefix(40)))
+            name = (words.isEmpty ? "Text" : words) + ".txt"
+        }
+        let dir = FileManager.default.temporaryDirectory.appending(path: "Save to Files/\(i.id.uuidString)", directoryHint: .isDirectory)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let u = dir.appending(path: name)
+        return (try? t.write(to: u, atomically: true, encoding: .utf8)) != nil ? u : nil
+    }
+    /// The picker's answer: a short note once the files are saved; nothing if the person cancels.
+    @MainActor final class Saver: NSObject, UIDocumentPickerDelegate {
+        static let shared = Saver()
+        func documentPicker(_ c: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+            sync.say("saved to files: " + urls.map { "\($0.deletingLastPathComponent().lastPathComponent)/\($0.lastPathComponent)" }.joined(separator: ", "))
+            Haptic.done()
+            Note.shared.show(urls.count == 1 ? "Saved to Files" : "\(urls.count) Saved to Files", "checkmark.circle.fill")
+            tidy()
+        }
+        func documentPickerWasCancelled(_ c: UIDocumentPickerViewController) { sync.say("save to files cancelled"); tidy() }
+        /// Texts written out for the picker aren't kept.
+        private func tidy() { try? FileManager.default.removeItem(at: FileManager.default.temporaryDirectory.appending(path: "Save to Files")) }
+    }
     /// Gone at once, with Undo for a few seconds instead of a question first.
     static func delete(_ items: [Item]) {
         guard !items.isEmpty else { return }
@@ -250,6 +298,8 @@ struct Viewer: View {
             HStack {
                 bar("doc.on.doc", "Copy") { Actions.copy([item]) }
                 if item.isPhoto || item.isVideo { bar("square.and.arrow.down", "Save to Photos") { Actions.save([item]) } }
+                // What this viewer holds: the bubble's files, or the one document opened from a row of them.
+                bar("folder", "Save to Files") { if item.text != nil { Actions.saveToFiles([item]) } else { Actions.saveToFiles(urls: pages) } }
                 bar("trash", "Delete") { leave(); Actions.delete([item]) }
             }
             .frame(height: 60).background(.regularMaterial, in: Capsule()).padding(.horizontal, 16).padding(.bottom, 8)

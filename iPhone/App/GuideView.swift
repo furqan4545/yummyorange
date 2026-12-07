@@ -20,7 +20,7 @@ struct Tip: Identifiable {
     static let all: [Tip] = [
         Tip(id: "paste", title: "Allow Paste", line: "So iPhone doesn’t ask each time", steps: ["Tap Open Settings", "Tap Paste from Other Apps", "Choose Allow"], demo: .paste),
         Tip(id: "swipe", title: "Copy from the Chat", line: "Swipe a bubble left", steps: ["Swipe a bubble to the left", "Let go: it’s on this iPhone and your Mac"], demo: .swipe),
-        Tip(id: "hold", title: "More for a Bubble", line: "Hold it: Copy, Save, Delete", steps: ["Touch and hold a bubble", "Tap Copy, Save to Photos or Delete"], demo: .hold),
+        Tip(id: "hold", title: "More for a Bubble", line: "Hold it: Copy, Save, Delete", steps: ["Touch and hold a bubble", "Tap Copy, Save to Photos, Save to Files or Delete"], demo: .hold),
         Tip(id: "select", title: "Copy Several", line: "Select, tick them, Copy", steps: ["Tap Select", "Tick the bubbles you want", "Tap Copy"], demo: .select),
         Tip(id: "open", title: "Open and Close", line: "Tap to open, swipe down to close", steps: ["Tap a photo or video to open it", "Swipe down to close it"], demo: .open),
         Tip(id: "text", title: "Text", line: "Copy anything. It’s on your Mac.", steps: ["Select text in any app", "Tap Copy"]),

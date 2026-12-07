@@ -142,7 +142,7 @@ struct ChatView: View {
         }
     }
 
-    /// One bubble in the chat. Tap: opens it (a video plays). Hold: Copy, Save to Photos, Delete. Swipe left and let go: copied.
+    /// One bubble in the chat. Tap: opens it (a video plays). Hold: Copy, Save to Photos, Save to Files, Delete. Swipe left and let go: copied.
     /// No Share inside the app: copying already puts it on this iPhone and the Mac, and "Photos & Videos" sends from the library.
     /// While selecting: a tick on the left, and a tap ticks it.
     private func line(_ i: Item) -> some View {
@@ -172,6 +172,7 @@ struct ChatView: View {
         .accessibilityAddTraits(selecting && on ? [.isButton, .isSelected] : .isButton)
         .accessibilityHint(selecting ? "Selects it" : "Opens it")
         .accessibilityAction(named: "Copy") { Actions.copy([i]) }
+        .accessibilityAction(named: "Save to Files") { Actions.saveToFiles([i]) }
         .accessibilityAction(named: "Delete") { Actions.delete([i]) }
     }
     /// A video plays in Apple's own player; anything else opens in the viewer.
@@ -200,7 +201,8 @@ struct ChatView: View {
         let p = picked, media = p.contains { $0.isPhoto || $0.isVideo }
         return HStack(spacing: 0) {
             tool("doc.on.doc", "Copy", p.isEmpty) { Actions.copy(p); endSelecting() }
-            tool("square.and.arrow.down", "Save", !media) { Actions.save(p); endSelecting() }
+            tool("square.and.arrow.down", "Save to Photos", !media) { Actions.save(p); endSelecting() }
+            tool("folder", "Save to Files", !p.contains { $0.text != nil || !$0.files.isEmpty }) { Actions.saveToFiles(p); endSelecting() }
             tool("trash", "Delete", p.isEmpty, red: true) { withAnimation(spring) { Actions.delete(p) }; endSelecting() }
         }
         .padding(.horizontal, 6).frame(height: 52)
@@ -211,7 +213,7 @@ struct ChatView: View {
         Button(action: act) {
             VStack(spacing: 3) {
                 Image(systemName: symbol).font(.system(size: 19, weight: .medium)).accessibilityHidden(true)
-                Text(name).font(.caption2.weight(.semibold))
+                Text(name).font(.caption2.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.75)
             }
             .foregroundStyle(off ? Color(.tertiaryLabel) : red ? Color.red : Color.primary)
             .frame(maxWidth: .infinity, minHeight: 50).contentShape(Rectangle())
@@ -534,12 +536,14 @@ private struct Tile: View {
     }
 }
 
-/// Holding a bubble: Copy, Save to Photos, Delete. The same as the viewer's bar.
+/// Holding a bubble: Copy, Save to Photos, Save to Files, Delete. The same as the viewer's bar.
 struct ItemActions: View {
     let item: Item
     var body: some View {
         Button { Actions.copy([item]) } label: { Label("Copy", systemImage: "doc.on.doc") }
         if item.isPhoto || item.isVideo { Button { Actions.save([item]) } label: { Label("Save to Photos", systemImage: "square.and.arrow.down") } }
+        // Any bubble with something in it: a PDF, a Word file, a zip, a photo, or a text (as a .txt file).
+        if item.text != nil || !item.files.isEmpty { Button { Actions.saveToFiles([item]) } label: { Label("Save to Files", systemImage: "folder") } }
         Divider()
         Button(role: .destructive) { Actions.delete([item]) } label: { Label("Delete", systemImage: "trash") }
     }

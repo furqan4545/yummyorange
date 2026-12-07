@@ -292,26 +292,26 @@ struct SwipeCopyDemo: View {
     }
 }
 
-/// Hold a bubble: Copy, Save to Photos, Delete.
+/// Hold a bubble: Copy, Save to Photos, Save to Files, Delete.
 struct HoldMenuDemo: View {
     var at: Double? = nil
     var body: some View {
         Loop(length: 4.8, rest: 1.9, at: at) { t in
             DemoFrame {
                 let lift = Ease.pulse(t, 0.75, 1.15, 2.35, 2.6), menu = Ease.pulse(t, 1.15, 1.4, 2.35, 2.55)
-                MiniBubble(text: "Landing at 6:40", mine: true).position(x: 222, y: 60).opacity(1 - 0.6 * lift)
-                MiniPhoto().frame(width: 150, height: 112).clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                MiniBubble(text: "Landing at 6:40", mine: true).position(x: 222, y: 42).opacity(1 - 0.6 * lift)
+                MiniPhoto().frame(width: 140, height: 104).clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                     .scaleEffect(1 + 0.04 * lift).shadow(color: .black.opacity(0.25 * lift), radius: 14, y: 6)
-                    .position(x: 206, y: 150)
-                menuCard(t).scaleEffect(0.88 + 0.12 * menu, anchor: .topTrailing).opacity(menu).position(x: 200, y: 275)
+                    .position(x: 211, y: 118)
+                menuCard(t).scaleEffect(0.88 + 0.12 * menu, anchor: .topTrailing).opacity(menu).position(x: 200, y: 257)
                 MiniNote(text: "Copied · On Mac", symbol: "checkmark.circle.fill").position(x: 150, y: 312)
                     .opacity(Ease.pulse(t, 2.55, 2.75, 4.1, 4.4))
-                let p = t < 1.6 ? CGPoint(x: 200, y: 150) : Ease.mix(CGPoint(x: 200, y: 150), CGPoint(x: 140, y: 234), Ease.step(t, 1.6, 2.1))
+                let p = t < 1.6 ? CGPoint(x: 205, y: 118) : Ease.mix(CGPoint(x: 205, y: 118), CGPoint(x: 140, y: 199), Ease.step(t, 1.6, 2.1))
                 Finger(pressed: max(Ease.pulse(t, 0.6, 0.75, 1.3, 1.4), Ease.pulse(t, 2.1, 2.18, 2.28, 2.38))).position(p)
                     .opacity(Ease.step(t, 0.3, 0.5) * (1 - Ease.step(t, 2.4, 2.7)))
             }
         }
-        .accessibilityElement(children: .ignore).accessibilityLabel("Holding a bubble shows Copy, Save to Photos and Delete.")
+        .accessibilityElement(children: .ignore).accessibilityLabel("Holding a bubble shows Copy, Save to Photos, Save to Files and Delete.")
     }
     private func menuCard(_ t: Double) -> some View {
         let tap = Ease.pulse(t, 2.1, 2.18, 2.28, 2.38)
@@ -319,6 +319,8 @@ struct HoldMenuDemo: View {
             row("doc.on.doc", "Copy", .primary).background(Color.gray.opacity(0.22 * tap))
             Divider()
             row("square.and.arrow.down", "Save to Photos", .primary)
+            Divider()
+            row("folder", "Save to Files", .primary)
             Divider()
             row("trash", "Delete", .red)
         }
@@ -328,7 +330,7 @@ struct HoldMenuDemo: View {
     }
     private func row(_ symbol: String, _ name: String, _ color: Color) -> some View {
         HStack(spacing: 10) { Image(systemName: symbol).frame(width: 20); Text(name); Spacer() }
-            .font(.subheadline).foregroundStyle(color).padding(.horizontal, 14).frame(height: 40)
+            .font(.subheadline).foregroundStyle(color).padding(.horizontal, 14).frame(height: 38)
     }
 }
 

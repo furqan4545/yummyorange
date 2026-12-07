@@ -149,6 +149,73 @@ final class PhoneCheck: XCTestCase {
         XCTAssert(bubble(app, text).waitForExistence(timeout: 10), "“\(text)” copied while away never showed in the chat"); shot("copied while away, in the chat")
     }
 
+    /// The Files picker (Apple's, shown over the app; it opens where the last save went, at first On My iPhone): Save there.
+    /// A file of that name already there: Replace. `cancel`: swiped away instead (iOS 27's picker has no Cancel button).
+    private func saveInPicker(_ app: XCUIApplication, _ what: String, cancel: Bool = false) {
+        Thread.sleep(forTimeInterval: 2.5); shot("\(what): files picker")
+        if cancel {
+            if app.buttons["Cancel"].exists { app.buttons["Cancel"].tap() }
+            else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.07)).press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95))) }
+            Thread.sleep(forTimeInterval: 1.5); return
+        }
+        tap(app.buttons["Save"], "picker Save")
+        // The note shows for under two seconds: looked for at once, by its exact words (a search of the whole chat is slow).
+        let saved = app.staticTexts["Saved to Files"]
+        var ok = saved.waitForExistence(timeout: 3)
+        if !ok {
+            // "Replace Existing Item" (Replace, Keep Both, Stop) comes from the picker's own process, out of the test's reach: Replace by place.
+            shot("\(what): already there")
+            if board.buttons["Replace"].exists { board.buttons["Replace"].tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.525)).tap() }
+            ok = saved.waitForExistence(timeout: 5)
+        }
+        XCTAssert(ok, "no Saved to Files note after \(what)"); shot("\(what): saved")
+        Thread.sleep(forTimeInterval: 2)
+    }
+    /// Save to Files (7 Dec 2026), on the person's own chat, deleting nothing: a PDF from the Mac by holding it and from its viewer,
+    /// a text as a .txt, two files at once from Select (swiped away: nothing saved), and the files in Files › On My iPhone.
+    func testSaveToFiles() {
+        let pdf = ProcessInfo.processInfo.environment["SAVE_FILE"] ?? "high.live-SEO-Audit-Epoxlab.pdf"
+        let other = ProcessInfo.processInfo.environment["SAVE_OTHER"] ?? "high.live-SEO_short.pdf"
+        let app = XCUIApplication(); app.launch()
+        Thread.sleep(forTimeInterval: 3); shot("chat")
+        func file(_ n: String) -> XCUIElement { label(app, "label == %@", "From Mac, \(n)") }
+        let b = file(pdf)
+        XCTAssert(b.waitForExistence(timeout: 8), "no bubble for \(pdf)")
+        // Hold › Save to Files.
+        b.press(forDuration: 1.2); Thread.sleep(forTimeInterval: 1); shot("hold menu")
+        tap(app.buttons["Save to Files"], "Save to Files in the hold menu")
+        saveInPicker(app, "hold")
+        // Open it › Save to Files in the viewer's bar.
+        b.tap(); Thread.sleep(forTimeInterval: 2.5); shot("pdf open")
+        tap(app.buttons["Save to Files"], "Save to Files in the viewer")
+        saveInPicker(app, "viewer")
+        tap(app.buttons["Close"], "viewer Close"); Thread.sleep(forTimeInterval: 1.5)
+        // A text: saved as a .txt.
+        let text = label(app, "label BEGINSWITH %@", "From Mac, Host your own Meta Webhook")
+        XCTAssert(text.waitForExistence(timeout: 5), "no text bubble"); text.press(forDuration: 1.2); Thread.sleep(forTimeInterval: 1); shot("text hold menu")
+        tap(app.buttons["Save to Files"], "Save to Files for a text")
+        saveInPicker(app, "text")
+        // Select two files › Save to Files › Cancel: nothing saved, no note.
+        tap(app.buttons["Select"], "Select"); Thread.sleep(forTimeInterval: 1)
+        b.tap(); if file(other).exists { file(other).tap() }; Thread.sleep(forTimeInterval: 0.8); shot("two ticked")
+        tap(app.buttons["Save to Files"], "Save to Files in the Select bar")
+        saveInPicker(app, "select", cancel: true)
+        XCTAssert(!app.staticTexts.matching(NSPredicate(format: "label ENDSWITH 'Saved to Files'")).firstMatch.exists, "a Saved note after Cancel"); shot("cancelled")
+        if app.buttons["Done"].exists { app.buttons["Done"].tap() }
+        // In Files: On My iPhone › Downloads.
+        let files = XCUIApplication(bundleIdentifier: "com.apple.DocumentsApp"); files.activate(); Thread.sleep(forTimeInterval: 2.5); shot("files app")
+        func there(_ l: String) -> XCUIElement { files.descendants(matching: .any).matching(NSPredicate(format: "label == %@", l)).firstMatch }
+        if !there("On My iPhone").exists, files.buttons["Browse"].exists { files.buttons["Browse"].tap(); Thread.sleep(forTimeInterval: 1.5) }
+        while !there("On My iPhone").exists, files.navigationBars.buttons.firstMatch.exists, files.navigationBars.buttons.firstMatch.label != "Select" {
+            files.navigationBars.buttons.firstMatch.tap(); Thread.sleep(forTimeInterval: 1)
+        }
+        if there("On My iPhone").waitForExistence(timeout: 3) { there("On My iPhone").tap(); Thread.sleep(forTimeInterval: 2) }
+        shot("files: on my iphone")
+        note("in On My iPhone: " + files.cells.allElementsBoundByIndex.prefix(30).map { $0.label }.joined(separator: " | "))
+        XCTAssert(files.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'high.live-SEO-Audit-Epoxlab'")).firstMatch.waitForExistence(timeout: 4), "the PDF isn't in On My iPhone")
+        app.activate(); Thread.sleep(forTimeInterval: 1.5); shot("back in the app")
+    }
+
     /// What makes iOS put Paste from Other Apps on a fresh app's page (ROW_TEST = none, own or detect).
     func testRow() {
         let t = ProcessInfo.processInfo.environment["ROW_TEST"] ?? "none"
