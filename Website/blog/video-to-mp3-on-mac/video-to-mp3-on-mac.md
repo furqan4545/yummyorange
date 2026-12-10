@@ -1,5 +1,5 @@
 ---
-title: "How to Convert Video to MP3 on a Mac: 4 Free Ways"
+title: "Convert Video to MP3 or Audio on a Mac: 4 Free Ways"
 description: "Convert video to MP3 on a Mac for free with a drag-and-drop app, QuickTime plus Music, VLC or ffmpeg. Plus why QuickTime gives M4A and which bitrate to pick."
 date: "2026-12-05"
 author: "YummyOrange Team"
