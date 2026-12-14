@@ -126,6 +126,7 @@ Apple said in 2017 that HEVC can make 4K video files up to 40% smaller than H.26
 - It saves .mov only, never MP4 ([Apple](https://support.apple.com/guide/quicktime-player/qtp20e395859/mac)). Need MP4? [Convert MOV to MP4 on a Mac](https://yummyorange.com/mov-to-mp4-on-mac).
 - No bitrate or target-size control.
 - Sizes above the original are greyed out.
+- Only need part of it? [Cut the video down](https://yummyorange.com/trim-video-on-mac) first, then export it.
 - Sending it by email? See [how to email a video that's too large](https://yummyorange.com/compress-video-for-email-on-mac). Screen recordings: [make a screen recording smaller](https://yummyorange.com/reduce-screen-recording-size-on-mac).
 
 ## 5. Lock private files with Disk Utility

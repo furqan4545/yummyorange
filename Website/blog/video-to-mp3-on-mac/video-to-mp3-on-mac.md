@@ -7,24 +7,26 @@ canonical: "https://yummyorange.com/video-to-mp3-on-mac"
 slug: "video-to-mp3-on-mac"
 site_name: "YummyOrange"
 lang: "en"
-og_image_alt: "Bang & Olufsen headphones resting on a black Apple laptop."
+og_image_alt: "YummyOrange's Convert wheel on a Mac with MP3 picked, and GIF, MOV, MKV, WebM, M4A, AVI and WMV around it."
 tags: ["MP3", "Mac", "video to audio", "audio conversion", "ffmpeg"]
-lastUpdated: "2026-12-05"
+lastUpdated: "2026-12-15"
 ---
 
-To convert a video to MP3 on a Mac for free, use a tool that writes MP3 directly: a drag-and-drop app, VLC or ffmpeg. The built-in route takes two steps, because QuickTime's **File > Export As > Audio Only** saves an M4A (AAC) file, not an MP3 ([Apple](https://support.apple.com/guide/quicktime-player/qtp20e395859/mac)). The Music app then turns that M4A into an MP3.
+To convert a video to MP3 on a Mac for free, use a tool that writes MP3 directly: a drag-and-drop app, VLC or ffmpeg.
+
+To extract audio from a video without installing anything, open it in QuickTime Player and choose **File > Export As > Audio Only**. That turns the video into an audio file, but it's an M4A (AAC), not an MP3 ([Apple](https://support.apple.com/guide/quicktime-player/qtp20e395859/mac)). The Music app can then turn the M4A into an MP3.
 
 Every method here runs on your Mac, so the video is never uploaded. Converting other kinds of files? See [how to convert any file on your Mac](https://yummyorange.com/convert-files-on-mac).
 
 > **Key Takeaways**
 >
 > - **One step to MP3:** a drag-and-drop app, VLC or one ffmpeg command. All free, all run on your Mac.
-> - **Built in, two steps:** QuickTime's Audio Only makes M4A (AAC). Music converts that to MP3.
+> - **Video to audio, built in:** QuickTime's Audio Only makes an M4A (AAC). Music converts that to MP3.
 > - **You may not need MP3:** AAC generally sounds better at the same bitrate. Pick MP3 when a device or site asks for it.
 > - **Bitrate:** 128 kbps is about 1 MB per minute. 320 kbps is about 2.4 MB.
 > - **Skip online converters:** FBI Denver warned in March 2025 that fake ones spread malware.
 
-## Which method should you use?
+## Which way should you convert video to audio?
 
 All four methods are free. Pick by your Mac's chip and how many steps you want.
 
@@ -66,7 +68,7 @@ Nothing to install, but it takes two apps. QuickTime saves the sound as M4A, and
 
 *Base photo: [“Surprised CAT!”](https://commons.wikimedia.org/wiki/File:Surprised_CAT!.jpg) by SureshMukhiya, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), via Wikimedia Commons; caption added; shared under the same licence.*
 
-### Step 1: Export the audio from QuickTime
+### Step 1: Extract the audio with QuickTime
 
 1. Open the video in QuickTime Player.
 2. Choose **File > Export As > Audio Only**.

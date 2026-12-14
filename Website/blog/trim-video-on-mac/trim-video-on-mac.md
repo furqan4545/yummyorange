@@ -7,39 +7,39 @@ canonical: "https://yummyorange.com/trim-video-on-mac"
 slug: "trim-video-on-mac"
 site_name: "YummyOrange"
 lang: "en"
-og_image_alt: "A 16-inch MacBook Pro glowing in orange light beside a small folded camera drone."
+og_image_alt: "YummyOrange's Trim window on a Mac: sunset.mp4 above a film strip, with pink handles around the six seconds to keep."
 tags: ["trim video", "Mac", "QuickTime Player", "video editing", "iMovie"]
-lastUpdated: "2026-12-05"
+lastUpdated: "2026-12-15"
 ---
 
-You can trim a video on your Mac without installing anything. Select it in Finder, press **Space**, click **Trim**, drag the yellow handles, then click **Done** and choose **New Clip** ([Apple](https://support.apple.com/guide/mac-help/mh14119/mac)).
+You can cut a video on your Mac without installing anything. Select it in Finder, press **Space**, click **Trim**, drag the yellow handles, then click **Done** and choose **New Clip** ([Apple](https://support.apple.com/guide/mac-help/mh14119/mac)).
 
-If you need to cut a chunk out of the middle, or pick a precise frame, use QuickTime Player. If you want the video in separate pieces, see [how to split a video into parts](https://yummyorange.com/split-video-into-parts-on-mac).
+To cut a chunk out of the middle, or pick a precise frame, use QuickTime Player. If you want the video in separate pieces, see [how to split a video into parts](https://yummyorange.com/split-video-into-parts-on-mac).
 
 > **Key Takeaways**
 >
-> - **No app needed:** Quick Look in Finder trims the start and end.
+> - **No app needed:** Quick Look in Finder cuts off the start and end.
 > - **To cut out the middle,** use Split Clip in QuickTime (Command-Y), then delete the part you don't want.
 > - **Quick Look's Replace overwrites your original.** Choose New Clip to keep it.
-> - **QuickTime exports .mov files only**, never MP4.
+> - **QuickTime exports .mov files only**, never MP4. YummyOrange, our free app, keeps an MP4 as an MP4.
 > - **A lossless trim can start a moment early.** It snaps back to the keyframe before your mark. Frame-exact cuts re-encode the video.
 
-## Which tool should you use?
+## Which tool should you use to cut a video?
 
 <!-- UNIQUE INSIGHT: A job-to-tool table built from Apple's separate guides for Quick Look, QuickTime, Photos and iMovie, plus the product facts. The research found no competing page with this comparison. -->
 
 | You want to | Use | Catch |
 |---|---|---|
 | Chop off the start or end, fast | Quick Look (Finder) | Replace overwrites the original |
+| Keep an MP4 as an MP4, cut on the exact frame | YummyOrange (our free app) | macOS 13 or later, Apple silicon |
 | See single frames while trimming | QuickTime Player | Exports .mov only |
 | Cut out the middle | QuickTime Player (Split Clip) | Exports .mov only |
 | Trim a video in your Photos library | Photos | Works only inside Photos |
-| Keep an MP4 as an MP4, cut on the exact frame | Drag-and-drop app (Method 4) | macOS 13 or later, Apple silicon |
 | Make several cuts in one movie | iMovie | 3.6 GB download, needs a project and an export |
 
 ## Method 1: Quick Look in Finder
 
-Quick Look trims a video straight from Finder, so you don't have to open an app ([Apple](https://support.apple.com/guide/mac-help/mh14119/mac)).
+Quick Look cuts the start or end off a video straight from Finder, so you don't have to open an app ([Apple](https://support.apple.com/guide/mac-help/mh14119/mac)).
 
 1. Select the video in Finder and press **Space**.
 2. Click **Trim**.
@@ -52,7 +52,26 @@ Quick Look trims a video straight from Finder, so you don't have to open an app 
 - Made a mistake? Click **Revert** to start over.
 - Quick Look only trims the start and end, and it has no export settings.
 
-## Method 2: QuickTime Player
+## Method 2: YummyOrange, a free drag-and-drop app
+
+YummyOrange is a free, open-source (MIT) Mac app that cuts a video down straight from a drag. Disclosure: we make it. It needs macOS 13 Ventura or later on an Apple silicon Mac, and it takes about 7 MB.
+
+1. With the app running, start dragging the video and press **⌘ Command**. A wheel of actions opens under the pointer.
+2. Let go on **Trim…**.
+3. Move the in and out handles on the film strip.
+4. Click **Save**.
+
+![A video is dragged on a Mac, Trim is chosen from a wheel of actions under the pointer, and in and out handles on a film strip mark the part to keep.](app-demo.gif)
+
+**Check:** the trimmed copy appears next to the original.
+
+- It cuts on the exact frame and keeps the file's own format, so an MP4 stays an MP4.
+- The original file doesn't change.
+- It trims sound files too. They open with a waveform instead of a film strip.
+- Everything runs on your Mac, and nothing is uploaded.
+- [Download the free app](https://yummyorange.com/#download) or [read the source on GitHub](https://github.com/furqan4545/yummyorange).
+
+## Method 3: QuickTime Player
 
 QuickTime Player comes with every Mac. It trims the ends, shows single frames and can cut out the middle.
 
@@ -71,7 +90,7 @@ These steps follow [Apple's trim guide](https://support.apple.com/guide/quicktim
 - **QuickTime can't make an MP4.** Apple says "QuickTime Player doesn't export movies as MP4 videos" ([Apple](https://support.apple.com/guide/quicktime-player/qtp20e395859/mac)). If you need an MP4, [convert the MOV to MP4](https://yummyorange.com/mov-to-mp4-on-mac) afterwards.
 - **Export As options:** 4K and 1080p exports can be H.264 or HEVC. 720p and 480p exports are H.264 only. Sizes larger than the source are dimmed.
 
-### Cut out the middle
+### Cut out the middle of a video
 
 1. Open the video and choose **View > Show Clips**.
 2. Move the playhead to where the unwanted part starts, then choose **Edit > Split Clip** (Command-Y).
@@ -83,7 +102,7 @@ These steps follow Apple's guides to [splitting clips](https://support.apple.com
 
 **Check:** when you play the video, it skips the part you removed.
 
-## Method 3: Photos
+## Method 4: Photos
 
 Photos trims videos that are already in your library. The trim doesn't delete anything ([Apple](https://support.apple.com/guide/photos/phte8a1fcd79/mac)).
 
@@ -94,25 +113,6 @@ Photos trims videos that are already in your library. The trim doesn't delete an
 
 - **You can get every frame back.** Apple says "Trimming a video doesn't actually delete footage; you can recover any trimmed video later." To restore the full video, choose **Revert to Original**.
 - Photos works only on videos in your Photos library.
-
-## Method 4: Drag-and-drop app
-
-YummyOrange is a free, open-source (MIT) Mac app that trims a video straight from a drag. Disclosure: we make it. It needs macOS 13 Ventura or later on an Apple silicon Mac, and it takes about 7 MB.
-
-1. With the app running, start dragging the video and press **⌘ Command**. A wheel of actions opens under the pointer.
-2. Let go on **Trim…**.
-3. Move the in and out handles on the film strip.
-4. Click **Save**.
-
-![A video is dragged on a Mac, Trim is chosen from a wheel of actions under the pointer, and in and out handles on a film strip mark the part to keep.](app-demo.gif)
-
-**Check:** the trimmed copy appears next to the original.
-
-- It cuts on the exact frame and keeps the file's own format, so an MP4 stays an MP4.
-- The original file doesn't change.
-- It trims sound files too. They open with a waveform instead of a film strip.
-- Everything runs on your Mac, and nothing is uploaded.
-- [Download the free app](https://yummyorange.com/#download) or [read the source on GitHub](https://github.com/furqan4545/yummyorange).
 
 ## Method 5: iMovie
 
@@ -125,7 +125,7 @@ iMovie is the best fit when you need several cuts in one movie. It's free from A
    - Hold **R**, drag across the part you want to keep, then Control-click it and choose **Trim Selection**.
 3. Export with **File > Share > File**.
 
-For a single quick trim, Methods 1 and 2 are faster, because iMovie needs a project and an export.
+For one quick cut, Quick Look and QuickTime are faster, because iMovie needs a project and an export.
 
 ## Why does a trimmed video start a second early?
 
@@ -160,6 +160,10 @@ Apple's trim guides don't say which kind Quick Look, QuickTime or Photos makes.
 
 ## FAQ
 
+### How do I cut a video on a MacBook?
+
+The same way as on any Mac. Select the video in Finder, press Space, click **Trim**, drag the yellow handles, then click **Done** and choose **New Clip**. To cut a part out of the middle, use Split Clip in QuickTime Player (Method 3).
+
 ### Should I export HEVC or H.264?
 
 HEVC makes smaller files, and H.264 plays on more devices ([Apple](https://support.apple.com/en-us/116944)). A Mac needs macOS High Sierra 10.13 or later to work with HEVC. AirDrop, Messages and Mail may convert a video to H.264 automatically. Our rule of thumb: choose HEVC to save space on Apple devices, and H.264 when you don't know what the viewer has. Sending to a Windows PC? See [why iPhone videos won't play on Windows](https://yummyorange.com/iphone-video-wont-play-on-windows).
@@ -168,7 +172,7 @@ HEVC makes smaller files, and H.264 plays on more devices ([Apple](https://suppo
 
 - **Photos:** yes. Choose **Revert to Original**, because the trimmed footage was never deleted.
 - **Quick Look:** click **Revert** to start over. Replace overwrites the original, so choose New Clip if you might want the full video back.
-- **Drag-and-drop app:** you don't need to undo anything, because the original never changes.
+- **YummyOrange:** you don't need to undo anything, because the original never changes.
 
 ### My trimmed video is still too big to send. What now?
 
@@ -176,15 +180,14 @@ Trimming only makes a video shorter. To make the file smaller, see [how to email
 
 ## The bottom line
 
-Start with Quick Look, and switch to QuickTime when the part you want to remove isn't at the start or end.
+Start with Quick Look, and switch to QuickTime when the part you want to cut isn't at the start or end.
 
 More video guides:
 
 - [Crop a video](https://yummyorange.com/crop-video-on-mac)
 - [Speed up a video](https://yummyorange.com/speed-up-video-on-mac)
 - [Turn a video into a GIF](https://yummyorange.com/video-to-gif-on-mac)
-
-*Cover photo: [“Apple MacBook Pro 16" M2 Max with Drone”](https://commons.wikimedia.org/wiki/File:Apple_MacBook_Pro_16%22_M2_Max_with_Drone.jpg) by SimonWaldherr, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), via Wikimedia Commons.*
+- [Save just the sound of a video as an MP3](https://yummyorange.com/video-to-mp3-on-mac)
 
 ---
 

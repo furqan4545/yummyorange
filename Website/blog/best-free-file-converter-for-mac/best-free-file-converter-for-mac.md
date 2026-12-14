@@ -81,7 +81,7 @@ HandBrake can't make audio-only files, so sound needs another tool.
 - **Shutter Encoder:** a free app that converts audio as well as video and images.
 - **FFmpeg:** one Terminal line per file, for example `ffmpeg -i song.m4a song.mp3`. If you use Homebrew, `brew install ffmpeg` installs it.
 
-Need MP3s from Apple's M4A files? See [M4A to MP3 on a Mac](https://yummyorange.com/m4a-to-mp3-on-mac).
+Want just the sound from a video? See [how to convert video to MP3 on a Mac](https://yummyorange.com/video-to-mp3-on-mac). Need MP3s from Apple's M4A files? See [M4A to MP3 on a Mac](https://yummyorange.com/m4a-to-mp3-on-mac).
 
 ## Documents and ebooks: Pages, LibreOffice and calibre
 

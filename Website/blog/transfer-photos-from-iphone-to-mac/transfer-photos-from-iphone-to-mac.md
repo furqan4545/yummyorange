@@ -169,7 +169,7 @@ The same way. Photos, Image Capture and AirDrop come with every Mac.
 
 ### Can I transfer videos from an iPhone to a Mac the same way?
 
-Yes. AirDrop, Photos, Image Capture and iCloud Photos all move videos too. Too big to email after that? See [compress a video for email](https://yummyorange.com/compress-video-for-email-on-mac).
+Yes. AirDrop, Photos, Image Capture and iCloud Photos all move videos too. Only want part of one? [Trim or cut it on the Mac](https://yummyorange.com/trim-video-on-mac). Too big to email after that? See [compress a video for email](https://yummyorange.com/compress-video-for-email-on-mac).
 
 ## Next steps
 
