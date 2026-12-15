@@ -104,6 +104,8 @@ strip -x "$APP/Contents/MacOS/YummyOrange"
 # The app icon, drawn in code (Design/app-icon/make-icon.sh rebuilds AppIcon.icns). Finder, the Dock and every
 # NSAlert the app shows take it from CFBundleIconFile below.
 cp Design/app-icon/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+# Detect Colors is based on nocamera (MIT): its license travels with the app.
+cp LICENSE-nocamera "$APP/Contents/Resources/LICENSE-nocamera"
 
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>

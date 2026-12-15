@@ -57,6 +57,9 @@ protocol FeatureModule {
     static func appDidLaunch()
     /// Extra items for the menu-bar menu.
     static func menuItems() -> [NSMenuItem]
+    /// Items for the menu-bar menu's Tools submenu (ToolsMenu), asked for each time it opens: the place for tools that
+    /// aren't about dragged files, so they never crowd the menu itself.
+    static func toolItems() -> [NSMenuItem]
     /// A view to render for `--snapshot <id> <out.png> [files] [--opt k=v]`, so windows can be checked
     /// without the screen. Return nil when the id isn't yours.
     static func snapshot(_ id: String, files: [URL], options: ToolOptions) -> NSView?
@@ -68,6 +71,7 @@ protocol FeatureModule {
 extension FeatureModule {
     static func appDidLaunch() {}
     static func menuItems() -> [NSMenuItem] { [] }
+    static func toolItems() -> [NSMenuItem] { [] }
     static func snapshot(_ id: String, files: [URL], options: ToolOptions) -> NSView? { nil }
     static func selfTest(_ name: String) -> String? { nil }
 }
@@ -82,6 +86,8 @@ enum Registry {
         LinkDownload.self,   // a YouTube, X, Instagram, TikTok or Threads link dragged from a browser → MP4, MP3, M4A, WAV
         ResultsShelf.self,   // no petals: where new files show (`--selftest results-shelf`, `--snapshot menu`)
         ClotheslineModule.self,   // no petals: new files hung under the notch (`--selftest clothesline`, `--snapshot clothesline`)
+        ToolsModule.self,   // no petals: the menu's Tools submenu, filled by every module's toolItems()
+        ColorTouchModule.self,   // no petals: Tools › Detect Colors and Detected Colors (`--selftest color-touch`, `--snapshot detected-colors`)
         MenuBarIcon.self,   // no petals: the menu-bar icon (`--snapshot menubar-icon`)
         FFmpegHelperModule.self,   // no petals: gets YummyOrange’s own ffmpeg on a Mac without one (`--selftest helper`)
         UpdaterModule.self,   // no petals: the built-in updater (`--selftest updater`)
