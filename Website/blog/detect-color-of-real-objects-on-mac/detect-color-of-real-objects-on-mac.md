@@ -12,13 +12,13 @@ tags: ["hex code", "color picker", "MacBook", "True Tone", "Digital Color Meter"
 lastUpdated: "2026-12-16"
 ---
 
-To get the hex code of a real object with a MacBook, press the object flat against the top of the screen and let the light sensor beside the camera read it. Detect Colors in YummyOrange, our free app, does this: the screen lights the object, the sensor reads the color that bounces back, and the hex code is copied for you.
+To get the hex code of a real object with a MacBook, hold the object over the camera at the top of the screen, touching the glass or just above it, and let the light sensor beside the camera read it. Detect Colors in YummyOrange, our free app, does this: the screen lights the object, the sensor reads the color that bounces back, and the hex code is copied for you.
 
 No Apple silicon MacBook? A color app on your phone can read a hex from the camera or name the closest paint. A handheld color sensor, or a photo plus the Mac's Digital Color Meter, can give you a hex code too. Each one reads color in a different way, and the light that falls on the object changes the answer.
 
 > **Key Takeaways**
 >
-> - **On a MacBook:** Detect Colors in YummyOrange (free, made by us) reads an object pressed to the top of the screen and copies its hex code. The camera stays off. It runs on Apple silicon MacBook Air and MacBook Pro models.
+> - **On a MacBook:** Detect Colors in YummyOrange (free, made by us) reads an object held over the camera and copies its hex code. The camera stays off. It runs on Apple silicon MacBook Air and MacBook Pro models.
 > - **Phone apps are the easiest.** Color-picker apps read a hex from the camera, and paint apps name the closest paint rather than measuring a hex. Either way, the camera's automatic exposure and white balance, plus the room's light, change the result.
 > - **Handheld sensors bring their own light,** so the room's light doesn't change their readings the way it changes a camera's. You have to buy the device, and it works through a phone app.
 > - **Digital Color Meter reads only pixels on the screen.** If you read a photo of the object, the camera's errors carry over.
@@ -43,28 +43,32 @@ YummyOrange is a free, open-source (MIT) menu-bar app for the Mac, and its Detec
 
 Detect Colors also needs a MacBook with True Tone: a MacBook Pro from 2018 on, or a MacBook Air from 2019 on. In practice, that's any Apple silicon MacBook Air or MacBook Pro, with the lid open. To check a Mac for True Tone, open **System Settings > Displays** and look for the True Tone switch ([Apple](https://support.apple.com/102147)). An Intel MacBook may have the switch but still can't run YummyOrange, which needs Apple silicon.
 
-1. Click the YummyOrange icon in the menu bar and choose **Tools > Detect Colors**. The Tools menu needs YummyOrange 1.0.21 or later. The page fills your MacBook's screen.
-2. Press the object flat on the glass at the top of the screen, right where it glows, next to the camera.
-3. Hold still. The screen blinks once.
+1. Click the YummyOrange icon in the menu bar and choose **Tools > Detect Colors**. Use YummyOrange 1.0.22 or later, which reads things held just above the glass.
+
+    ![The YummyOrange menu-bar menu with Tools open and Detect Colors highlighted in the Tools submenu, above Detected Colors.](menu-tools-detect-colors.webp)
+
+2. The page fills your MacBook's screen. Hold the object over the camera at the top of the screen, right where it glows. It can touch the glass or sit just above it.
+
+    ![The Detect Colors page on a MacBook shows a white screen that says "Hold something over the camera" and "Right where it glows, touching or just above it", with key hints along the bottom and the live sensor numbers marked "camera off".](detect-colors-page.webp)
+
+3. Keep it there for a moment. The screen blinks once.
 4. The color fills the screen and shows its hex code in large type. The code is already copied.
 
 **Check:** the screen shows "Copied" with the code. Press Command-V to paste it anywhere.
 
 [Download the free app](https://yummyorange.com/#download) or [read the source on GitHub](https://github.com/furqan4545/yummyorange).
 
-![The Detect Colors page on a MacBook shows a white screen that says "Hold something against the top of the screen", with key hints along the bottom and the live sensor numbers marked "camera off".](detect-colors-page.webp)
-
 ### Keys, messages and what it can read
 
 - **Brightness:** keep it at least halfway up. The screen is the light, and below that level the page asks you to turn it up.
 - **C** switches the copied format between hex, rgb and oklch, for example #FFFAC4, rgb(255, 250, 196) or oklch(97.5% 0.069 102.8).
-- **W** sets your own white. Hold plain paper, a white shirt or a napkin to the top of the screen, and every color after that is measured against it. Shift-W goes back to the standard white.
+- **W** sets your own white. Hold plain paper, a white shirt or a napkin over the camera, and every color after that is measured against it. Shift-W goes back to the standard white.
 - **D** shows your colors as a row of cards. Return copies one, and Delete removes it.
 - **Phone screens work.** Detect Colors notices a screen's own light, reads it, and labels the color "from a screen". In our test on a MacBook Pro with M5 Pro in December 2026, a pink photo shown on an iPhone read as #FF8FA8 and was labeled "from a screen". That shows the screen detection working; it isn't an accuracy check.
 - **Very dark things can't be read.** Too little light comes back, and the page says "Nothing came back".
-- **"Closer"** means you should press the object flatter where the screen glows, or press Space to measure now.
+- **"A little closer"** means it sees something, but not enough yet. Move it nearer the camera. Held there for a moment, it measures by itself, and Space measures right away.
 
-<!-- ORIGINAL DATA: YummyOrange scan log on a MacBook Pro (M5 Pro, Mac17,12), December 2026: a pink photo shown on an iPhone and pressed against the MacBook read #FF8FA8 and was labeled "from a screen". -->
+<!-- ORIGINAL DATA: YummyOrange scan log on a MacBook Pro (M5 Pro, Mac17,12), December 2026: a pink photo shown on an iPhone and held to the MacBook read #FF8FA8 and was labeled "from a screen". -->
 
 ### How it works
 
@@ -77,6 +81,21 @@ The camera stays off. You get no permission prompt, and the reading never leaves
 ### Keep and copy your colors
 
 Detect Colors saves every color it reads. To see them, choose **Tools > Detected Colors** in the YummyOrange menu. This item appears once you've read at least one color.
+
+Ways to copy a color:
+
+- Right after a reading, the code is already on your clipboard. Press Command-V to paste it anywhere.
+- Want rgb or oklch instead of hex? Press **C** on the page. Each press switches the format and copies the color again.
+- Press **Command-C** on the page to copy the color shown again.
+- Later, choose **Tools > Detected Colors** in the YummyOrange menu (note the -ed: this is the list, not the reading page) and click the hex, RGB or OKLCH button next to a color.
+
+    ![The YummyOrange menu-bar menu with Tools open and Detected Colors highlighted in the Tools submenu.](menu-tools-detected-colors.webp)
+
+- On the Detect Colors page, press **D** to see your colors as cards. Pick one with the arrow keys or a click, and press Return to copy it.
+
+    ![Your colors on the Detect Colors page: seven color cards in a row, each with its hex code and number, and the hints "Click or arrow keys to choose, return copies, delete removes, esc goes back".](your-colors-cards.webp)
+
+In the Detected Colors window:
 
 - Colors are listed newest first. Each one has a swatch and copy buttons for hex, RGB and OKLCH. After you copy, the icon turns into a checkmark for a moment.
 - Each row shows its number, the date and time, and "from an object" or "from a screen", such as "0012 · Dec 16, 14:05 · from an object".
@@ -121,7 +140,7 @@ This method works on any Mac, including iMacs and Intel Macs. It reads the photo
 
 ## Tips for a good reading
 
-- **Press it flat and hold still.** With Detect Colors, cover the glowing spot at the top of the screen and keep the Mac still as well. It uses the MacBook's motion sensor and says "The Mac moved" if the Mac shifts.
+- **Hold it over the camera and keep it still.** With Detect Colors, cover the glowing spot beside the camera. Touching gives the truest shade; just above the glass reads a little darker, and more than a couple of centimeters away the sensor can't read it at all. A push on the lid doesn't stop a reading, but carrying or tilting the Mac pauses it until you set it down.
 - **Take off webcam covers.** Apple warns that covering the camera might interfere with the ambient light sensor ([Apple](https://support.apple.com/en-us/102177)).
 - **Read a flat, matte, solid spot.** Nix says its own sensor works best on solid, opaque surfaces, and that textured, patterned, very glossy or soft ones may read less accurately ([Nix](https://www.nixsensor.com/set-up-mini-3/)).
 - **Read it two or three times,** then compare the codes in Detected Colors.
@@ -166,7 +185,7 @@ Yes. A phone screen keeps shining during the black blink, so Detect Colors recog
 
 ## The bottom line
 
-With Detect Colors in our free YummyOrange app, an Apple silicon MacBook Air or MacBook Pro can read the hex code of something you press to its screen, with the camera off and nothing extra to buy. If you need an exact match for paint or fabric, check it with the store's tools or a handheld sensor, and look at a sample in your own light.
+With Detect Colors in our free YummyOrange app, an Apple silicon MacBook Air or MacBook Pro can read the hex code of something you hold over its camera, with the camera off and nothing extra to buy. If you need an exact match for paint or fabric, check it with the store's tools or a handheld sensor, and look at a sample in your own light.
 
 Related guides:
 
