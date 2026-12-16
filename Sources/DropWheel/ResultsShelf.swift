@@ -231,11 +231,16 @@ enum ResultsShelf: FeatureModule {
         guard id == "menu" else { return nil }
         AppShell.useSnapshotSettings(options)
         let menu = AppDelegate.makeMenu(target: nil)
-        let title = ["screenshots": ScreenshotsMenu.title, "clothesline": ClotheslineMenuTarget.title][options.string("open", "")]
+        // Tools shows Detected Colors once there is a color: the snapshot has one (in memory, nothing saved).
+        if options.string("open", "") == "tools" {
+            ColorTouchStore.shared = ColorTouchStore(defaults: SettingsMemoryStore())
+            ColorTouchStore.shared.add((0.95, 0.62, 0.5), screen: false, light: nil)
+        }
+        let title = ["screenshots": ScreenshotsMenu.title, "clothesline": ClotheslineMenuTarget.title, "tools": ToolsMenu.title][options.string("open", "")]
             ?? ResultsMenu.title
         let open = menu.items.first { $0.submenu?.title == title }
         open?.submenu.map { $0.delegate?.menuNeedsUpdate?($0) }
-        return MenuSnapshotView(menu: menu, open: open)
+        return MenuSnapshotView(menu: menu, open: open, pick: options["pick"])
     }
 
     static func selfTest(_ name: String) -> String? {
@@ -260,9 +265,12 @@ final class MenuSnapshotView: NSView {
     private static let inset: CGFloat = 5          // panel edge to the highlight
     private static let margin: CGFloat = 24        // canvas edge to the menu
 
-    init(menu: NSMenu, open: NSMenuItem?) {
+    /// The open submenu's item drawn highlighted, as under the pointer (`--opt pick=<title>`).
+    private let pick: String?
+    init(menu: NSMenu, open: NSMenuItem?, pick: String? = nil) {
         self.drawnMenu = menu
         self.open = open
+        self.pick = pick
         super.init(frame: .zero)
         let main = Self.size(of: menu)
         var size = CGSize(width: main.width + 2 * Self.margin, height: main.height + 2 * Self.margin)
@@ -407,7 +415,7 @@ final class MenuSnapshotView: NSView {
             }
             let rowHeight = Self.height(item), sub = Self.subtitle(item)
             let row = CGRect(x: frame.minX + Self.inset, y: y, width: frame.width - 2 * Self.inset, height: rowHeight)
-            let highlighted = item === open
+            let highlighted = item === open || (menu !== drawnMenu && pick != nil && item.title == pick)
             if highlighted {
                 NSColor.controlAccentColor.setFill()
                 NSBezierPath(roundedRect: row, xRadius: 6, yRadius: 6).fill()
