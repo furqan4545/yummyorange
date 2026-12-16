@@ -53,12 +53,12 @@ enum CTColor {
     /// The light that bounced back, from the scan's two white readings and the black one in between, and whether the
     /// thing held up moved. The two whites should agree. If they don't but have the same color, it only came closer or
     /// went a little away: the brighter (closer) one is kept and it counts as steady. If the color changed, it moved.
-    static func settle(w1: CTV3, b: CTV3, w2: CTV3, ref: CTV3) -> (bounce: CTV3, moved: Bool) {
+    static func settle(w1: CTV3, b: CTV3, w2: CTV3, ref: CTV3, floor: Double = 0.07) -> (bounce: CTV3, moved: Bool) {
         func less(_ w: CTV3) -> CTV3 { (max(w.0 - b.0, 0), max(w.1 - b.1, 0), max(w.2 - b.2, 0)) }
         let d1 = less(w1), d2 = less(w2), mean = ((d1.0 + d2.0) / 2, (d1.1 + d2.1) / 2, (d1.2 + d2.2) / 2)
         let drift = abs(w1.1 - w2.1) / max(mean.1, 1e-6)
         guard drift > 0.3 else { return (mean, false) }
-        if d1.1 > ref.1 * 0.07, d2.1 > ref.1 * 0.07, let gap = uvDistance(d1, d2), gap < 0.012 { return (d1.1 >= d2.1 ? d1 : d2, false) }
+        if d1.1 > ref.1 * floor, d2.1 > ref.1 * floor, let gap = uvDistance(d1, d2), gap < 0.012 { return (d1.1 >= d2.1 ? d1 : d2, false) }
         return (mean, true)
     }
 

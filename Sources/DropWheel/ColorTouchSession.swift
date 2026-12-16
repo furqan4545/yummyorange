@@ -513,7 +513,12 @@ final class ColorTouchSession: NSObject {
         let dMean = (max(w.0 - b.0, 0), max(w.1 - b.1, 0), max(w.2 - b.2, 0))
         let drift = abs(w1.1 - w2.1) / max(w.1 - b.1, 1e-6)          // the object moved if the two whites disagree
         // Only closer or a little away (the same color, brighter or darker) counts as steady: the closer reading is kept.
-        let settled = CTColor.settle(w1: w1, b: b, w2: w2, ref: ref), moved = settled.moved
+        // In a lit room, a black reading far below the room's means something is laid right on the sensor, shutting the
+        // room out. Then even a weak bounce is that thing's color (a dark cloth, or a thick one pressed flat), not the
+        // room: on an M5 Pro a dark cloth laid on it read black 1 to 8 against a room of 248 and bounced back 2 to 12% of
+        // white, which the 7% line threw away as "nothing came back".
+        let covered = lit() && b.1 < room * 0.3, floor = covered ? 0.012 : 0.07
+        let settled = CTColor.settle(w1: w1, b: b, w2: w2, ref: ref, floor: floor), moved = settled.moved
         let d = moved ? dMean : settled.bounce
         // A screen (a phone, a tablet) makes its own light. With the Mac dark the sensor still sees it, and it's colored
         // the way no room lamp is, or far brighter than the room. Its glass mirrors the Mac's light away, so little
@@ -540,7 +545,7 @@ final class ColorTouchSession: NSObject {
         // M5 Pro, an empty scan at 80% brightness read room 179, black 141 and a bounce of 7.3% of white, just over the
         // 7% line; things held up bounced back 40 to 70%.
         let uncovered = lit() && b.1 > room * 0.7 && d.1 < ref.1 * 0.12   // 12%: a hand a little away still counts
-        if d.1 < ref.1 * 0.07 || uncovered {
+        if d.1 < ref.1 * floor || uncovered {
             scanLog(uncovered ? "nothing came back (sensor uncovered)" : "nothing came back")
             room = -1                      // nothing was there after all, so learn the room again from the lit page
             if wasHover { hoverQuietUntil = Date().addingTimeInterval(5) }   // and don't measure a hover again for a while
@@ -620,10 +625,11 @@ final class ColorTouchSession: NSObject {
         let now = Date(), t = now.timeIntervalSince(started), e = now.timeIntervalSince(t0)
         if let r = sensor.read() { live = r }
         else if now > nextFind { nextFind = now.addingTimeInterval(2); sensor.find(wait: false) }   // lost (after sleep): find it again
-        if now.timeIntervalSince(lastBrightCheck) > 0.1 {
+        if now.timeIntervalSince(lastBrightCheck) > 0.25 {
             lastBrightCheck = now; brightNow = CTBrightness.setting(displayID) ?? -1
-            // auto-brightness dims the screen while something covers the sensor: put it straight back to full
-            if brightNow >= 0 && brightNow < 0.99 && win.isKeyWindow && CTBrightness.setSetting(displayID, 1) { brightNow = 1 }
+            // auto-brightness dims the screen while something covers the sensor: put it back to full once it has really
+            // dropped (not on every small step, which would keep the window server busy fighting it)
+            if brightNow >= 0 && brightNow < 0.9 && win.isKeyWindow && CTBrightness.setSetting(displayID, 1) { brightNow = 1 }
         }
         // A sensor that still reads no color after 4 seconds of a lit white page only measures brightness (a MacBook
         // without True Tone). With the brightness very low it may just be too dark, so that waits for the brightness.
