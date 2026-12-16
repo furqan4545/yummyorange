@@ -211,10 +211,35 @@ enum CTBrightness {
     private typealias Get = @convention(c) (UInt32, UnsafeMutablePointer<Float>) -> Int32
     private static let get: Get? = dlopen("/System/Library/PrivateFrameworks/DisplayServices.framework/DisplayServices", RTLD_NOW)
         .flatMap { dlsym($0, "DisplayServicesGetBrightness") }.map { unsafeBitCast($0, to: Get.self) }
+    private typealias Set = @convention(c) (UInt32, Float) -> Int32
+    private static let set: Set? = dlopen("/System/Library/PrivateFrameworks/DisplayServices.framework/DisplayServices", RTLD_NOW)
+        .flatMap { dlsym($0, "DisplayServicesSetBrightness") }.map { unsafeBitCast($0, to: Set.self) }
     static func setting(_ display: CGDirectDisplayID) -> Double? {
         guard let get else { return nil }
         var b: Float = 0
         return get(display, &b) == 0 ? Double(b) : nil
+    }
+    @discardableResult static func setSetting(_ display: CGDirectDisplayID, _ value: Double) -> Bool {
+        guard let set else { return false }
+        return set(display, Float(max(0, min(1, value)))) == 0
+    }
+
+    /// While Detect Colors is open the screen stays at full brightness: covering the light sensor makes macOS's
+    /// automatic brightness think the room went dark and dim the screen, which is the very light that lights the
+    /// object. The brightness the user had is written down here, and put back on close (or at the next launch, after
+    /// a crash).
+    static let savedKey = "colortouch.brightness"
+    static func holdFull(_ display: CGDirectDisplayID) {
+        if UserDefaults.standard.object(forKey: savedKey) == nil, let b = setting(display) { UserDefaults.standard.set(b, forKey: savedKey) }
+        setSetting(display, 1)
+    }
+    static func release(_ display: CGDirectDisplayID) {
+        if let b = UserDefaults.standard.object(forKey: savedKey) as? Double { setSetting(display, b) }
+        UserDefaults.standard.removeObject(forKey: savedKey)
+    }
+    static func repairAfterCrash() {
+        guard UserDefaults.standard.object(forKey: savedKey) != nil, let d = NSScreen.ctBuiltIn?.ctDisplayID else { return }
+        release(d)
     }
 }
 

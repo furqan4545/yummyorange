@@ -13,6 +13,7 @@ enum ColorTouchModule: FeatureModule {
     static func appDidLaunch() {
         CTLightSensor.repairAfterCrash()
         CTMotion.repairAfterCrash()
+        CTBrightness.repairAfterCrash()
     }
 
     /// Detect Colors always; Detected Colors once there is a color.

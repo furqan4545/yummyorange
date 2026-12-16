@@ -251,6 +251,7 @@ final class ColorTouchSession: NSObject {
     }
 
     private func show() {
+        CTBrightness.holdFull(displayID)          // full brightness while it's open; the user's level comes back on close
         win.setFrame(screen.frame, display: true)
         savedPresentation = NSApp.presentationOptions
         NSApp.activate(ignoringOtherApps: true)
@@ -313,6 +314,7 @@ final class ColorTouchSession: NSObject {
         for (c, o) in observers { c.removeObserver(o) }
         observers = []
         sfx.stop(); motion.stop(); sensor.stop()
+        CTBrightness.release(displayID)
         NSApp.presentationOptions = savedPresentation
         win.orderOut(nil); win.close()
         log("close: \(picks.count) colors kept")
@@ -618,7 +620,11 @@ final class ColorTouchSession: NSObject {
         let now = Date(), t = now.timeIntervalSince(started), e = now.timeIntervalSince(t0)
         if let r = sensor.read() { live = r }
         else if now > nextFind { nextFind = now.addingTimeInterval(2); sensor.find(wait: false) }   // lost (after sleep): find it again
-        if now.timeIntervalSince(lastBrightCheck) > 0.25 { lastBrightCheck = now; brightNow = CTBrightness.setting(displayID) ?? -1 }
+        if now.timeIntervalSince(lastBrightCheck) > 0.1 {
+            lastBrightCheck = now; brightNow = CTBrightness.setting(displayID) ?? -1
+            // auto-brightness dims the screen while something covers the sensor: put it straight back to full
+            if brightNow >= 0 && brightNow < 0.99 && win.isKeyWindow && CTBrightness.setSetting(displayID, 1) { brightNow = 1 }
+        }
         // A sensor that still reads no color after 4 seconds of a lit white page only measures brightness (a MacBook
         // without True Tone). With the brightness very low it may just be too dark, so that waits for the brightness.
         if live.0 + live.1 + live.2 > 0 {
