@@ -1,12 +1,12 @@
 {
-  "build" : "26",
-  "length" : 4989988,
+  "build" : "28",
+  "length" : 4990793,
   "minimumSystemVersion" : "13.0",
-  "published" : "2026-12-16T04:59:54Z",
-  "releaseNotes" : "Detect Colors is far less fussy: hold something over the camera, touching or just above it, and it measures by itself. Fewer false alarms, and esc always closes it.",
+  "published" : "2026-12-16T06:18:09Z",
+  "releaseNotes" : "Detect Colors reads cloth and dark things: anything covering the camera now gives its color. No more It kept moving, and the screen stays at a steady brightness while it measures.",
   "releaseNotesURL" : "../release-notes.html",
-  "sha256" : "5f85e5423f82e374da066305cc66938f5022ddec27c2b7c46e53b211c02c0bb9",
-  "signature" : "m0mcxDcs3g/ktPBc6PIXbJN0KEI3nvRvUMWsDsRpKC4XRH07KdqEOuARiqVKLOdXWw9bcr9YANAfCZg9ngMfDQ==",
-  "url" : "../downloads/YummyOrange-1.0.22-26.zip",
-  "version" : "1.0.22"
+  "sha256" : "affacad5725cb4f5322c0c870efa784e07610a2e8de6ceedda723d52066b29fe",
+  "signature" : "gymOIDCiO1tA0Rp3kID/tflXwV662uOeVKvSGMyKU9D77GgCkxx45GajhZuO70sAjSG5T6T6iET7/XbE0WInAg==",
+  "url" : "../downloads/YummyOrange-1.0.24-28.zip",
+  "version" : "1.0.24"
 }
