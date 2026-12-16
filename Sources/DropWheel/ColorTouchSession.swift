@@ -188,7 +188,12 @@ final class ColorTouchSession: NSObject {
     }
 
     private func build() {
-        win.backgroundColor = .white; win.collectionBehavior = [.fullScreenPrimary]; win.isReleasedWhenClosed = false
+        win.backgroundColor = .white; win.isReleasedWhenClosed = false
+        // Above the menu bar: YummyOrange is a menu-bar app, so hiding the menu bar (presentationOptions) only works
+        // while it is the active app, and the menu bar would cover the strip that lights the object. On the Space
+        // in use, a full-screen app's included.
+        win.level = .screenSaver
+        win.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
         win.title = "Detect Colors"
         win.contentView = root
         root.addSubview(light)

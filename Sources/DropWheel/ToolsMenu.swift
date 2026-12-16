@@ -11,7 +11,7 @@ final class ToolsMenu: NSObject, NSMenuDelegate {
 
     /// A row that runs `run` when chosen.
     static func item(_ title: String, _ run: @escaping () -> Void) -> NSMenuItem {
-        let item = NSMenuItem(title: title, action: #selector(perform(_:)), keyEquivalent: "")
+        let item = NSMenuItem(title: title, action: #selector(runTool(_:)), keyEquivalent: "")
         item.target = shared
         item.representedObject = Action(run)
         return item
@@ -20,7 +20,8 @@ final class ToolsMenu: NSObject, NSMenuDelegate {
         let run: () -> Void
         init(_ run: @escaping () -> Void) { self.run = run }
     }
-    @objc private func perform(_ sender: NSMenuItem) { (sender.representedObject as? Action)?.run() }
+    /// Not `perform(_:)`: that is NSObject's performSelector:, and the row would send its click there.
+    @objc private func runTool(_ sender: NSMenuItem) { (sender.representedObject as? Action)?.run() }
 
     /// The "Tools" row and its submenu.
     func makeItem() -> NSMenuItem {

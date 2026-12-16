@@ -95,6 +95,15 @@ enum ColorTouchTests {
         ColorTouchStore.shared.clear()
         c.check("after Clear, Detected Colors goes again", titles() == [ColorTouchModule.detectTitle])
         c.check("every Tools row can be chosen", item.submenu?.items.allSatisfy { $0.target != nil && $0.action != nil } ?? false)
+        // Choosing a row runs it: the click goes through AppKit the way the menu sends it, not a direct call.
+        var ran = 0
+        let row = ToolsMenu.item("Test") { ran += 1 }
+        let menu = NSMenu()
+        menu.addItem(row)
+        menu.performActionForItem(at: 0)
+        c.check("choosing a Tools row runs its tool", ran == 1, "ran \(ran) times")
+        c.check("the row's action is ToolsMenu's own, not NSObject's perform(_:)",
+                row.action.map(NSStringFromSelector) == "runTool:", row.action.map(NSStringFromSelector) ?? "nil")
     }
 }
 #endif
