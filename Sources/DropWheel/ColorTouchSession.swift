@@ -19,7 +19,9 @@
 // put back on close; your colors kept between sessions; Reduce Motion respected; YummyOrange's name in the corner.
 import AppKit
 
-private final class CTWindow: NSWindow {
+/// A panel that takes the keyboard without needing the app to come forward: YummyOrange lives in the menu bar, and
+/// macOS may keep the app that was in front active, which would leave the page deaf to esc and not measuring.
+private final class CTWindow: NSPanel {
     override var canBecomeKey: Bool { true }
     override var canBecomeMain: Bool { true }
 }
@@ -137,11 +139,11 @@ final class ColorTouchSession: NSObject {
     private let STEPS: [Double] = [0.55, 0.45, 0.45], RAMP = 0.12, TAIL = 0.2, HOLD = 0.45
     private var POUR: Double { reduceMotion ? 0.6 : 1.25 }
     private var TOTAL: Double { HOLD + STEPS.reduce(0, +) }       // about two seconds from "Hold still" to the color
-    private var hintNow = "", lastStep = -1, flashID = 0
+    private var hintNow = "", lastStep = -1, flashID = 0, hoverSince: Date?, hoverScan = false, hoverQuietUntil = Date.distantPast
     private var reduceMotion: Bool { NSWorkspace.shared.accessibilityDisplayShouldReduceMotion }
 
-    private static let PROMPT = "Hold something against the top of the screen"
-    private static let SUB = "Press it flat on the glass, right where it glows.\nThe screen blinks once, then shows its color."
+    private static let PROMPT = "Hold something over the camera"
+    private static let SUB = "Right where it glows, touching or just above it.\nThe screen blinks once, then shows its color."
     private static let whiteKey = "colortouch.white"
 
     // MARK: the page
@@ -175,7 +177,8 @@ final class ColorTouchSession: NSObject {
         W = screen.frame.width; H = screen.frame.height
         // Everything it says while you hold something up sits in the lower half, since the top is covered.
         promptY = round(H * 0.36)
-        win = CTWindow(contentRect: screen.frame, styleMask: [.borderless], backing: .buffered, defer: false)
+        win = CTWindow(contentRect: screen.frame, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+        win.hidesOnDeactivate = false; win.becomesKeyOnlyIfNeeded = false
         root = NSView(frame: NSRect(x: 0, y: 0, width: W, height: H))
         light = CTLightView(frame: root.bounds)
         PW = round(min(560, W * 0.4))
@@ -361,7 +364,7 @@ final class ColorTouchSession: NSObject {
         else { say("Hold up the next thing", gray: true); fade(arrow, 0) }
     }
     private func sayWhite() {
-        say("Hold something white against the top of the screen", sub: "Paper, a white shirt, a napkin. Every color is then measured against it.")
+        say("Hold something white over the camera", sub: "Paper, a white shirt, a napkin. Every color is then measured against it.")
     }
 
     // MARK: the corner pieces and the keys, in the chip's text color or gray on the white page
@@ -497,6 +500,7 @@ final class ColorTouchSession: NSObject {
         tintProgress(NSColor(white: 0.5, alpha: 1))       // reads on both the white and the black
     }
     private func finishScan() {
+        let wasHover = hoverScan; hoverScan = false
         guard samples.allSatisfy({ $0.count >= 4 }) else {
             log("scan: too few readings \(samples.map(\.count)), trying again")
             backToWatching(cool: 0.6); sfx.play("fail"); note("Trying again", sub: "Keep holding it still.")
@@ -504,8 +508,11 @@ final class ColorTouchSession: NSObject {
         }
         let w1 = CTColor.mean(samples[0]), b = CTColor.mean(samples[1]), w2 = CTColor.mean(samples[2])
         let w = ((w1.0 + w2.0) / 2, (w1.1 + w2.1) / 2, (w1.2 + w2.2) / 2)
-        let d = (max(w.0 - b.0, 0), max(w.1 - b.1, 0), max(w.2 - b.2, 0))
+        let dMean = (max(w.0 - b.0, 0), max(w.1 - b.1, 0), max(w.2 - b.2, 0))
         let drift = abs(w1.1 - w2.1) / max(w.1 - b.1, 1e-6)          // the object moved if the two whites disagree
+        // Only closer or a little away (the same color, brighter or darker) counts as steady: the closer reading is kept.
+        let settled = CTColor.settle(w1: w1, b: b, w2: w2, ref: ref), moved = settled.moved
+        let d = moved ? dMean : settled.bounce
         // A screen (a phone, a tablet) makes its own light. With the Mac dark the sensor still sees it, and it's colored
         // the way no room lamp is, or far brighter than the room. Its glass mirrors the Mac's light away, so little
         // bounces back. On an M5 Pro a phone showing pink left 83 to 205 with the Mac dark and bounced back 8 to 15% of
@@ -530,22 +537,28 @@ final class ColorTouchSession: NSObject {
         // is the screen's own light coming back off the room (and whoever sits there), not off something held up. On an
         // M5 Pro, an empty scan at 80% brightness read room 179, black 141 and a bounce of 7.3% of white, just over the
         // 7% line; things held up bounced back 40 to 70%.
-        let uncovered = lit() && b.1 > room * 0.7 && d.1 < ref.1 * 0.2
+        let uncovered = lit() && b.1 > room * 0.7 && d.1 < ref.1 * 0.12   // 12%: a hand a little away still counts
         if d.1 < ref.1 * 0.07 || uncovered {
             scanLog(uncovered ? "nothing came back (sensor uncovered)" : "nothing came back")
             room = -1                      // nothing was there after all, so learn the room again from the lit page
+            if wasHover { hoverQuietUntil = Date().addingTimeInterval(5) }   // and don't measure a hover again for a while
             if lockKind == .probe && !byKey { probeCalibrated = true; probeDeltas = [probeLast * 1.2] }   // this is what an empty probe looks like
             backToWatching(cool: 1.2); sfx.play("fail")
             if setting >= 0 && setting < 0.45 {
                 note("Turn the brightness up", sub: "At this brightness the screen is too dim to light it. Above about half works best."); return
             }
-            note("Nothing came back", sub: "Press it flat on the glass, right where it glows. Very dark things can't be read."); return
+            note("Nothing came back", sub: "Hold it a little nearer the camera, where it glows. Very dark things can't be read."); return
         }
-        if drift > 0.3 {
+        if moved {
             scanLog("moved")
-            fails += 1; backToWatching(cool: 1.2); sfx.play("fail")
-            if fails >= 2 { armed = false; liftHintAt = Date().addingTimeInterval(3); note("It kept moving", sub: "Take it away, then hold it still against the glass.") }
-            else { note("It moved", sub: "Keep holding it still. Trying again.") }
+            fails += 1
+            if fails >= 3 {
+                backToWatching(cool: 1.2); sfx.play("fail")
+                armed = false; liftHintAt = Date().addingTimeInterval(3); note("It kept moving", sub: "Take it away, then hold it still over the camera.")
+            } else {
+                // try again straight away, with no error: whatever is held up is still there
+                backToWatching(cool: 0.2); measureNow = true
+            }
             return
         }
         fails = 0
@@ -705,7 +718,7 @@ final class ColorTouchSession: NSObject {
                 else if away { follow(0.02, v) }                      // follows the room while nothing is close
                 else if !present { follow(0.002, v) }                 // and, slowly, a room that got brighter
             }
-            let lo = recent.min() ?? 0, hi = recent.max() ?? 0, steady = recent.count >= 20 && hi - lo < max(0.25 * hi, 1.5)
+            let lo = recent.min() ?? 0, hi = recent.max() ?? 0, steady = recent.count >= 20 && hi - lo < max(0.4 * hi, 1.5)
             if quiet { awayFrames = away ? awayFrames + 1 : 0 }
             // taken away for 0.3 s (and, in a lit room, the last probe agrees): ready to measure the next thing
             if !armed && awayFrames > 18 && (!lit() || lastProbe == false) {
@@ -727,6 +740,15 @@ final class ColorTouchSession: NSObject {
             if quiet { prox += (target - prox) * 0.12 }
             if state == .watching {
                 if quiet { near = armed && present && steady ? near + 1 : 0 } else if probeSaysThere && armed { near += 1 }
+                // Held near the glass but not on it: after a second there, measure anyway, as space does. Touching the
+                // glass gives the truest shade; a little away it reads a little darker, but nobody has to shove it in.
+                // Only when the level rose (something near is lit by the glow), never when it fell (a shadow, someone
+                // leaning in), and not again for a while after one of these found nothing.
+                let rising = v.1 > room + max(room * 0.2, 3)
+                if quiet && armed && !present && rising && target > 0.25 && steady && now > hoverQuietUntil && now.timeIntervalSince(lastCancel) > 0.6 {
+                    if hoverSince == nil { hoverSince = now }
+                    if let h = hoverSince, now.timeIntervalSince(h) > 1.0 { measureNow = true; hoverSince = nil; hoverScan = true }
+                } else if quiet { hoverSince = nil }
                 if probeLock || (near > 12 && now.timeIntervalSince(lastCancel) > 0.6) || measureNow {
                     lockKind = probeLock ? .probe : v.1 > presentLine() ? .rise : low ? .cover : tinted ? .tint : .probe; byKey = measureNow && !probeLock
                     state = .hold; t0 = now; msgUntil = nil; showLabels(false); hintNow = ""
@@ -749,7 +771,7 @@ final class ColorTouchSession: NSObject {
             if hint != hintNow {
                 hintNow = hint
                 switch hint {
-                case "closer": say("Closer", sub: "Press it flat on the glass where it glows, or press space."); fade(arrow, 1)
+                case "closer": say("A little closer", sub: "Hold it over the camera, where it glows. It measures after a moment."); fade(arrow, 1)
                 case "still": say("Hold it still", gray: true); fade(arrow, 0)
                 case "lift": say("Take it away to measure the next thing", gray: true); fade(arrow, 0)
                 default:
@@ -763,7 +785,6 @@ final class ColorTouchSession: NSObject {
             if state == .hold { haloI += 1.2 * min(1, e / HOLD); haloR += 40 * min(1, e / HOLD) }   // the glow builds just before the scan
         case .scan:
             scan = true; haloI = 0
-            if mov { backToWatching(cool: 1); sfx.play("fail"); note("The Mac moved", sub: "Keep it still while it measures."); break }
             var acc0 = 0.0, step = 0
             while step < STEPS.count && e >= acc0 + STEPS[step] { acc0 += STEPS[step]; step += 1 }
             if step >= STEPS.count { finishScan(); break }

@@ -108,7 +108,7 @@ final class CTLightSensor {
 final class CTMotion {
     private(set) var acc: CTV3 = (0, 0, 0)
     private(set) var seen = false
-    private var accSlow: CTV3 = (0, 0, 0), energy = 0.0, lastMove = Date.distantPast
+    private var accSlow: CTV3 = (0, 0, 0), energy = 0.0, lastMove = Date.distantPast, shakingSince: Date?
     private var hid: IOHIDManager?
     private var turnedOn: [(io_service_t, CFTypeRef?)] = []
     /// The accelerometer's rate before the session turned it on, written down until stop() puts it back.
@@ -176,19 +176,29 @@ final class CTMotion {
         for (svc, old) in turnedOn { Self.restore(svc, old); IOObjectRelease(svc) }
         if !turnedOn.isEmpty { UserDefaults.standard.removeObject(forKey: Self.savedKey) }
         turnedOn = []
-        seen = false; energy = 0; lastMove = .distantPast
+        seen = false; energy = 0; lastMove = .distantPast; shakingSince = nil
     }
 
     /// Moving: sustained motion, not a single bump. Pressing something against the screen, a wobbly table or typing
     /// gives short jolts that fade within a fraction of a second, while carrying or tilting the Mac keeps going. So
     /// this follows a smoothed level of motion (over about a quarter second) with each jolt capped. Call once a frame.
+    #if DEBUG
+    /// Self-tests: one accelerometer reading, as the sensor would send it.
+    func feed(_ a: CTV3) { acc = a; if !seen { accSlow = a; seen = true } }
+    #endif
+
     func moving(_ now: Date) -> Bool {
         guard seen else { return false }
         accSlow = (accSlow.0 + 0.02 * (acc.0 - accSlow.0), accSlow.1 + 0.02 * (acc.1 - accSlow.1), accSlow.2 + 0.02 * (acc.2 - accSlow.2))
         let dx = acc.0 - accSlow.0, dy = acc.1 - accSlow.1, dz = acc.2 - accSlow.2
         let d = min((dx * dx + dy * dy + dz * dz).squareRoot(), 0.3)
         energy += 0.06 * (d - energy)
-        if energy > 0.05 { lastMove = now }
+        // Only motion that keeps going for half a second counts: carrying or tilting the Mac. Pressing something
+        // against the glass rocks the lid for a moment, and that must never stop a reading.
+        if energy > 0.06 {
+            if shakingSince == nil { shakingSince = now }
+            if let s = shakingSince, now.timeIntervalSince(s) > 0.5 { lastMove = now }
+        } else { shakingSince = nil }
         return now.timeIntervalSince(lastMove) < 0.6
     }
 

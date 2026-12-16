@@ -83,7 +83,7 @@ struct DetectedColorsView: View {
             Image(systemName: "eyedropper.halffull")
                 .font(.system(size: 30, weight: .light)).foregroundStyle(.secondary)
             Text("No colors yet").font(.title3.weight(.semibold))
-            Text("Choose Detect Colors and hold something against the top of the screen.")
+            Text("Choose Detect Colors and hold something over the camera.")
                 .foregroundStyle(.secondary).multilineTextAlignment(.center)
         }
         .padding(32)

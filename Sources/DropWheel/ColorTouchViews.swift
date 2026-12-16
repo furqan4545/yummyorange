@@ -53,7 +53,7 @@ final class CTDeckView: NSView {
             t(String(format: "%04d", p.n) + (p.screen == true ? "  ·  screen" : ""), 12, .monospacedDigitSystemFont(ofSize: 11, weight: .regular), 0.4)
         }
         let all = picks()
-        let s = all.isEmpty ? "No colors yet. Press esc and hold something against the top of the screen."
+        let s = all.isEmpty ? "No colors yet. Press esc and hold something over the camera."
             : "\(all.count) color\(all.count == 1 ? "" : "s")" + (all.count > shown.count ? ", the last \(shown.count) shown" : "")
         let a = NSAttributedString(string: s, attributes: [.font: NSFont.systemFont(ofSize: 15, weight: .medium), .foregroundColor: NSColor(white: 0.3, alpha: 1)])
         a.draw(at: NSPoint(x: bounds.midX - a.size().width / 2, y: all.isEmpty ? bounds.midY : 120))

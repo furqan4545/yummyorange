@@ -15,6 +15,7 @@ enum ColorTouchTests {
         ColorTouchStore.shared = ColorTouchStore(defaults: SettingsMemoryStore())
         defer { ColorTouchStore.shared = saved }
         math(c)
+        steadiness(c)
         store(c)
         tools(c)
         return c.report("color-touch")
@@ -25,6 +26,43 @@ enum ColorTouchTests {
         let (r, g, b) = CTColor.linV((Double((hex >> 16) & 255) / 255, Double((hex >> 8) & 255) / 255, Double(hex & 255) / 255))
         return (100 * (0.4124 * r + 0.3576 * g + 0.1805 * b), 100 * (0.2126 * r + 0.7152 * g + 0.0722 * b),
                 100 * (0.0193 * r + 0.1192 * g + 0.9505 * b))
+    }
+
+    /// The scan's end-of-scan judgment and the motion check, which decide whether a reading is kept or thrown away.
+    static func steadiness(_ c: Checker) {
+        let ref = CTColor.factoryWhite, room: CTV3 = (30, 31, 25)
+        func plus(_ a: CTV3, _ k: Double) -> CTV3 { (room.0 + a.0 * k, room.1 + a.1 * k, room.2 + a.2 * k) }
+        let orange: CTV3 = (420, 360, 180), blue: CTV3 = (180, 200, 520)
+        let still = CTColor.settle(w1: plus(orange, 1), b: room, w2: plus(orange, 0.98), ref: ref)
+        c.check("held still: kept, the two whites averaged", !still.moved && abs(still.bounce.1 - 356.4) < 0.01, String(format: "%.2f", still.bounce.1))
+        let away = CTColor.settle(w1: plus(orange, 1), b: room, w2: plus(orange, 0.55), ref: ref)
+        c.check("came off the glass a little (same color, darker): kept, with the closer reading", !away.moved && abs(away.bounce.1 - 360) < 0.01,
+                String(format: "%.2f", away.bounce.1))
+        let closer = CTColor.settle(w1: plus(orange, 0.5), b: room, w2: plus(orange, 1), ref: ref)
+        c.check("pressed closer during the scan: kept, with the closer reading", !closer.moved && abs(closer.bounce.1 - 360) < 0.01)
+        let slid = CTColor.settle(w1: plus(orange, 1), b: room, w2: plus(blue, 0.6), ref: ref)
+        c.check("slid onto something else (the color changed): measured again", slid.moved)
+        let gone = CTColor.settle(w1: plus(orange, 1), b: room, w2: plus(orange, 0.02), ref: ref)
+        c.check("taken away during the scan (almost nothing came back the second time): measured again", gone.moved)
+
+        // The motion check, fed as the accelerometer would at 100 readings a second.
+        let m = CTMotion(), t0 = Date()
+        var at = 0.0, said: [Bool] = []
+        func run(_ seconds: Double, _ shake: Double) {
+            for i in 0..<Int(seconds * 100) {
+                let s = shake * (i % 2 == 0 ? 1 : -1)
+                m.feed((0.01 + s, 0.02 - s, -1 + s)); at += 0.01
+                said.append(m.moving(t0.addingTimeInterval(at)))
+            }
+        }
+        run(1, 0)
+        c.check("a Mac sitting on the table isn't moving", !said.contains(true))
+        said = []; run(0.25, 0.4); run(1, 0)
+        c.check("a push on the lid (a quarter-second jolt) isn't moving", !said.contains(true))
+        said = []; run(1.5, 0.3)
+        c.check("carried or shaken for a second and a half: moving", said.suffix(20).allSatisfy { $0 })
+        said = []; run(2, 0)
+        c.check("set down again: not moving", said.last == false)
     }
 
     static func math(_ c: Checker) {
