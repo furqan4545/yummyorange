@@ -1,11 +1,12 @@
 {
-  "build" : "24",
-  "length" : 4890545,
+  "build" : "25",
+  "length" : 4989692,
   "minimumSystemVersion" : "13.0",
-  "published" : "2026-12-05T09:29:43Z",
+  "published" : "2026-12-16T00:56:35Z",
+  "releaseNotes" : "New Tools menu: Detect Colors reads the color of anything you hold against the top of your MacBook's screen. Your colors stay in Tools, Detected Colors.",
   "releaseNotesURL" : "../release-notes.html",
-  "sha256" : "aa12a84af8913cdfef12be5ba1ffd8a27843748452dc57a4f67040b1c9271742",
-  "signature" : "LPRMKc9iQNVb69s5Kuq0fD0ZuxsyYQ/t6zTAQjHCfB1Lr8qbUvI5qr3qZCSPyPjEOD5QIobeJ+4LLxp3ySUzDg==",
-  "url" : "../downloads/YummyOrange-1.0.20-24.zip",
-  "version" : "1.0.20"
+  "sha256" : "4898f7b15885e0cd4dac91dff632ff28440c3ef860ebc3332613666956e54a40",
+  "signature" : "CPBUugwd2lspxxMpUc/HKKup/qScoqJ/ra0VVE3X5sfrkYZwad+v139UhkrjoLfUdPkKiiqgDkla3FFmBbsGAQ==",
+  "url" : "../downloads/YummyOrange-1.0.21-25.zip",
+  "version" : "1.0.21"
 }
