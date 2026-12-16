@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d9488" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18181b" media="(prefers-color-scheme: dark)">
+<title>Detect a Real Object&#x27;s Color on a Mac and Get Its Hex Code</title>
+<meta name="description" content="Hold a real object to your MacBook&#x27;s screen to read its color and copy its hex code. Plus phone apps, color sensors and Digital Color Meter, compared.">
+<link rel="canonical" href="https://yummyorange.com/detect-color-of-real-objects-on-mac">
+<meta name="author" content="YummyOrange Team">
+<meta name="blog-source-sha256" content="d0de08d1fa79a2377d22c3a78188ed213a96fdf93880315669834e92d5c6bea5">
+<meta name="blog-body-sha256" content="0bdfe51d33f44d8fca607ddfe6ed8691fa802430f5db97c038b7f889d8a5cf55">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Detect a Real Object&#x27;s Color on a Mac and Get Its Hex Code">
+<meta property="og:description" content="Hold a real object to your MacBook&#x27;s screen to read its color and copy its hex code. Plus phone apps, color sensors and Digital Color Meter, compared.">
+<meta property="og:url" content="https://yummyorange.com/detect-color-of-real-objects-on-mac">
+<meta property="og:image" content="https://yummyorange.com/assets/blog/detect-color-of-real-objects-on-mac/hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The “How it sees color” screen in YummyOrange&#x27;s Detect Colors shows the screen shining white light on an object, the object bouncing back its own color, and the light sensor beside the camera reading it.">
+<meta property="og:site_name" content="YummyOrange">
+<meta property="article:published_time" content="2026-12-16">
+<meta property="article:author" content="YummyOrange Team">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Detect a Real Object&#x27;s Color on a Mac and Get Its Hex Code">
+<meta name="twitter:description" content="Hold a real object to your MacBook&#x27;s screen to read its color and copy its hex code. Plus phone apps, color sensors and Digital Color Meter, compared.">
+<meta name="twitter:image" content="https://yummyorange.com/assets/blog/detect-color-of-real-objects-on-mac/hero.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Detect a Real Object's Color on a Mac and Get Its Hex Code", "description": "Hold a real object to your MacBook's screen to read its color and copy its hex code. Plus phone apps, color sensors and Digital Color Meter, compared.", "image": "https://yummyorange.com/assets/blog/detect-color-of-real-objects-on-mac/hero.jpg", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Organization", "@id": "https://yummyorange.com/#team", "name": "YummyOrange Team", "url": "https://yummyorange.com/about", "logo": "https://yummyorange.com/assets/apple-touch-icon.png"}, "wordCount": 2943, "keywords": "hex code, color picker, MacBook, True Tone, Digital Color Meter", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://yummyorange.com/detect-color-of-real-objects-on-mac"}, "publisher": {"@id": "https://yummyorange.com/#team"}, "isPartOf": {"@id": "https://yummyorange.com/#site"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "YummyOrange", "item": "https://yummyorange.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://yummyorange.com/guides"}, {"@type": "ListItem", "position": 3, "name": "Detect a Real Object's Color on a Mac and Get Its Hex Code", "item": "https://yummyorange.com/detect-color-of-real-objects-on-mac"}]}</script>
+<style>
+:root{--bg:#fafaf9;--surface:#fff;--text:#1c1917;--muted:#57534e;--soft:#78716c;--accent:#0f766e;--accent-soft:#ccfbf1;--accent-deep:#115e59;--border:#e7e5e4;--code-bg:#f5f5f4;--warn:#b91c1c;--shadow:0 1px 3px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.04)}
+@media (prefers-color-scheme:dark){:root{--bg:#18181b;--surface:#27272a;--text:#fafafa;--muted:#a1a1aa;--soft:#92929c;--accent:#2dd4bf;--accent-soft:#134e4a;--accent-deep:#99f6e4;--border:#3f3f46;--code-bg:#1f1f23;--warn:#fca5a5;--shadow:0 1px 3px rgba(0,0,0,.4),0 4px 12px rgba(0,0,0,.3)}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65;margin:0;font-size:17px;-webkit-font-smoothing:antialiased}
+article{max-width:740px;margin:0 auto;padding:3rem 1.5rem 5rem}
+.kicker{font-family:ui-monospace,"SF Mono",Monaco,monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 .85rem;font-weight:600}
+h1{font-size:clamp(2rem,5vw,2.85rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 1.1rem;font-weight:800}
+.dek{color:var(--muted);font-size:clamp(1.05rem,2.5vw,1.2rem);line-height:1.5;margin:0 0 1.75rem;max-width:60ch}
+.byline{color:var(--soft);font-size:.875rem;font-family:ui-monospace,monospace;margin:0 0 2.5rem}
+.updated{color:var(--soft);font-size:.875rem;font-family:ui-monospace,monospace;margin:0 0 2.5rem}
+.byline + .updated{margin-top:-2rem}
+.byline strong{color:var(--text);font-weight:600}
+.hero{margin:0 0 2.5rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
+h2{font-size:clamp(1.4rem,3vw,1.75rem);line-height:1.22;letter-spacing:-.015em;margin:3rem 0 1rem;font-weight:700;scroll-margin-top:1rem}
+h3{font-size:1.2rem;margin:2rem 0 .75rem;font-weight:700}
+p{margin:0 0 1.25rem}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--accent-deep)}
+code{font-family:ui-monospace,"SF Mono",Monaco,monospace;font-size:.9em;background:var(--code-bg);border:1px solid var(--border);padding:.1em .4em;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:1rem;overflow-x:auto;font-size:.875rem}
+pre code{background:none;border:none;padding:0}
+blockquote{border-left:3px solid var(--accent);padding:.4rem 0 .4rem 1.25rem;margin:0 0 1.5rem;color:var(--muted)}
+ul,ol{margin:0 0 1.25rem;padding-left:1.5rem}
+li{margin:.35rem 0}
+strong{font-weight:700;color:var(--text)}
+img{max-width:100%;height:auto}
+svg{max-width:100%;height:auto}
+figure{margin:0 0 1.75rem}
+figure svg{display:block;margin:0 auto}
+figcaption{color:var(--muted);font-size:.875rem;margin-top:.5rem}
+.table-wrap{max-width:100%;overflow-x:auto;margin:0 0 1.5rem;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--border);padding:.5rem .75rem;text-align:left;vertical-align:top}
+th{background:var(--code-bg);font-weight:700}
+.post-footer{margin-top:4rem;padding-top:2rem;border-top:1px solid var(--border);font-size:.875rem;color:var(--muted);font-family:ui-monospace,monospace;display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between}
+.post-footer a{color:var(--accent);text-decoration:none}
+::selection{background:var(--accent);color:var(--bg)}
+@media print{body{background:#fff;color:#000;font-size:11pt}article{max-width:none;padding:0 1rem}.hero{box-shadow:none}.table-wrap{overflow:visible}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I find the color of something with my phone camera?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Color-picker apps such as Adobe Capture read a hex code from the camera, and paint apps such as Sherwin-Williams ColorSnap Visualizer and Benjamin Moore's Color Capture find the closest paint from a photo. The camera sets exposure and white balance on its own, and the room's light tints the photo, so use the result as a starting point."}}, {"@type": "Question", "name": "Does Detect Colors work on an iMac or an Intel MacBook?", "acceptedAnswer": {"@type": "Answer", "text": "No. Detect Colors only runs on a MacBook's built-in screen with the lid open, so it won't start on an iMac or any other desktop Mac, and YummyOrange itself needs Apple silicon. On those Macs, use the photo method in Method 4, or a handheld sensor with its phone app. If you have an Intel MacBook Pro from 2018 on or MacBook Air from 2019 on, you can try nocamera, the open-source tool Detect Colors is based on. Its README lists macOS 12 or later, and its author tested it on one M5 Max MacBook Pro, so an Intel MacBook may read colors differently."}}, {"@type": "Question", "name": "Does Detect Colors turn on the camera?", "acceptedAnswer": {"@type": "Answer", "text": "No. The camera stays off, macOS shows no camera permission prompt, and the reading never leaves your Mac. The light sensor is a separate part beside the camera, and Apple told MacRumors that True Tone doesn't use the camera (MacRumors)."}}, {"@type": "Question", "name": "Can Detect Colors read a phone screen?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A phone screen keeps shining during the black blink, so Detect Colors recognizes it and reads the screen's own light instead. The result is labeled \"from a screen\" in Detected Colors."}}]}</script>
+<style>.yo-demo{margin:1.75rem 0}.yo-demo video{display:block;width:100%;height:auto;border-radius:12px}.hero figcaption{padding:.55rem .9rem;font-size:.8125rem;line-height:1.45;color:var(--muted)}.hero figcaption a{color:inherit}article img[src*='/meme-']{display:block;width:auto;max-width:100%;max-height:min(560px,80vh);margin-inline:auto}.yo-bar{border-bottom:1px solid var(--border)}.yo-bar-in,.yo-foot-in{max-width:740px;margin:0 auto;padding:0 1.5rem}.yo-bar-in{display:flex;align-items:center;gap:4px;min-height:60px}.yo-brand{display:inline-flex;align-items:center;gap:10px;margin-right:auto;min-height:44px;color:var(--text);font-weight:600;font-size:1rem;text-decoration:none}.yo-brand img{border-radius:6px}.yo-bar a.yo-nav{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:var(--muted);font-size:.9375rem;text-decoration:none}.yo-bar a.yo-nav:hover{color:var(--text);background:var(--code-bg)}.yo-bar a.yo-get{color:var(--bg);background:var(--accent);font-weight:600}.yo-bar a.yo-get:hover{color:var(--bg);background:var(--accent-deep)}.yo-foot{border-top:1px solid var(--border);padding:2rem 0 calc(2.5rem + env(safe-area-inset-bottom,0px));font-size:.9375rem;color:var(--muted)}.yo-foot nav{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin-bottom:.5rem}.yo-foot nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none}.yo-foot nav a:hover{color:var(--text);text-decoration:underline}.yo-foot .yo-foot-label{display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-weight:600}.yo-foot p{margin:1rem 0 0;font-size:.8125rem}.yo-foot p a{color:inherit}@media (max-width:420px){.yo-bar-in{padding:0 1rem}.yo-bar a.yo-nav{padding:0 10px}}</style>
+</head>
+<body>
+<header class="yo-bar"><div class="yo-bar-in"><a class="yo-brand" href="/"><img src="/assets/icon-256.webp" width="28" height="28" alt="">YummyOrange</a><a class="yo-nav" href="/guides">Guides</a><a class="yo-nav yo-get" href="/#download">Get the app</a></div></header>
+<main id="main">
+<article>
+<header>
+<p class="kicker">Hex code</p>
+<h1>Detect a Real Object&#x27;s Color on a Mac and Get Its Hex Code</h1>
+<p class="dek">Hold a real object to your MacBook&#x27;s screen to read its color and copy its hex code. Plus phone apps, color sensors and Digital Color Meter, compared.</p>
+<p class="byline"><strong>By YummyOrange Team</strong> &middot; 2026-12-16 &middot; 14 min read &middot; 2943 words</p>
+</header>
+<figure class="hero"><img src="/assets/blog/detect-color-of-real-objects-on-mac/hero.jpg" fetchpriority="high" alt="The “How it sees color” screen in YummyOrange&#x27;s Detect Colors shows the screen shining white light on an object, the object bouncing back its own color, and the light sensor beside the camera reading it." width="1200" height="630"></figure>
+<!--bs-body:start--><p>To get the hex code of a real object with a MacBook, press the object flat against the top of the screen and let the light sensor beside the camera read it. Detect Colors in YummyOrange, our free app, does this: the screen lights the object, the sensor reads the color that bounces back, and the hex code is copied for you.</p>
+<p>No Apple silicon MacBook? A color app on your phone can read a hex from the camera or name the closest paint. A handheld color sensor, or a photo plus the Mac's Digital Color Meter, can give you a hex code too. Each one reads color in a different way, and the light that falls on the object changes the answer.</p>
+<blockquote>
+<p><strong>Key Takeaways</strong></p>
+<ul>
+<li><strong>On a MacBook:</strong> Detect Colors in YummyOrange (free, made by us) reads an object pressed to the top of the screen and copies its hex code. The camera stays off. It runs on Apple silicon MacBook Air and MacBook Pro models.</li>
+<li><strong>Phone apps are the easiest.</strong> Color-picker apps read a hex from the camera, and paint apps name the closest paint rather than measuring a hex. Either way, the camera's automatic exposure and white balance, plus the room's light, change the result.</li>
+<li><strong>Handheld sensors bring their own light,</strong> so the room's light doesn't change their readings the way it changes a camera's. You have to buy the device, and it works through a phone app.</li>
+<li><strong>Digital Color Meter reads only pixels on the screen.</strong> If you read a photo of the object, the camera's errors carry over.</li>
+<li><strong>A hex code is a screen color (sRGB), not a fact about the object.</strong> For an exact paint match, use the paint store's tools.</li>
+</ul>
+</blockquote>
+<h2 id="which-method-should-you-use">Which method should you use?</h2>
+<p>Each method lights the object differently, and that light shapes the code you get. Pick by the device you have and how exact you need to be.</p>
+
+
+<div class="table-wrap" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it reads</th>
+<th>What lights the object</th>
+<th>The catch</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Detect Colors (ours)</td>
+<td>Light bounced off the object, read by the MacBook's light sensor</td>
+<td>The MacBook's screen, with the room's light subtracted</td>
+<td>Apple silicon MacBook Air or MacBook Pro only; an estimate; very dark things fail</td>
+<td>A quick hex of an object on an Apple silicon MacBook</td>
+</tr>
+<tr>
+<td>Phone color or paint app</td>
+<td>Camera pixels</td>
+<td>The room's light</td>
+<td>Paint apps give the closest paint, not a measured hex; auto exposure and white balance shift the result</td>
+<td>A rough hex, or choosing a paint to buy</td>
+</tr>
+<tr>
+<td>Handheld color sensor</td>
+<td>Light reflected from the object, pressed flat</td>
+<td>Its own built-in light</td>
+<td>You buy a device; it uses a phone app</td>
+<td>Repeatable readings of flat, matte samples such as paint chips</td>
+</tr>
+<tr>
+<td>Photo + Digital Color Meter</td>
+<td>Screen pixels of the photo</td>
+<td>Whatever lit the photo</td>
+<td>Keeps the camera's errors</td>
+<td>Any Mac, a rough hex</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="method-1-detect-colors-in-yummyorange-macbook">Method 1: Detect Colors in YummyOrange (MacBook)</h2>
+<p>YummyOrange is a free, open-source (MIT) menu-bar app for the Mac, and its Detect Colors tool reads the color of a real object. Disclosure: we make it. It needs macOS 13 Ventura or later on Apple silicon.</p>
+<p>Detect Colors also needs a MacBook with True Tone: a MacBook Pro from 2018 on, or a MacBook Air from 2019 on. In practice, that's any Apple silicon MacBook Air or MacBook Pro, with the lid open. To check a Mac for True Tone, open <strong>System Settings &gt; Displays</strong> and look for the True Tone switch (<a href="https://support.apple.com/102147">Apple</a>). An Intel MacBook may have the switch but still can't run YummyOrange, which needs Apple silicon.</p>
+<ol>
+<li>Click the YummyOrange icon in the menu bar and choose <strong>Tools &gt; Detect Colors</strong>. The Tools menu needs YummyOrange 1.0.21 or later. The page fills your MacBook's screen.</li>
+<li>Press the object flat on the glass at the top of the screen, right where it glows, next to the camera.</li>
+<li>Hold still. The screen blinks once.</li>
+<li>The color fills the screen and shows its hex code in large type. The code is already copied.</li>
+</ol>
+<p><strong>Check:</strong> the screen shows "Copied" with the code. Press Command-V to paste it anywhere.</p>
+<p><a href="https://yummyorange.com/#download">Download the free app</a> or <a href="https://github.com/furqan4545/yummyorange">read the source on GitHub</a>.</p>
+<p><img alt="The Detect Colors page on a MacBook shows a white screen that says &quot;Hold something against the top of the screen&quot;, with key hints along the bottom and the live sensor numbers marked &quot;camera off&quot;." src="/assets/blog/detect-color-of-real-objects-on-mac/detect-colors-page.webp" width="1600" height="1044" loading="lazy" decoding="async"></p>
+<h3 id="keys-messages-and-what-it-can-read">Keys, messages and what it can read</h3>
+<ul>
+<li><strong>Brightness:</strong> keep it at least halfway up. The screen is the light, and below that level the page asks you to turn it up.</li>
+<li><strong>C</strong> switches the copied format between hex, rgb and oklch, for example #FFFAC4, rgb(255, 250, 196) or oklch(97.5% 0.069 102.8).</li>
+<li><strong>W</strong> sets your own white. Hold plain paper, a white shirt or a napkin to the top of the screen, and every color after that is measured against it. Shift-W goes back to the standard white.</li>
+<li><strong>D</strong> shows your colors as a row of cards. Return copies one, and Delete removes it.</li>
+<li><strong>Phone screens work.</strong> Detect Colors notices a screen's own light, reads it, and labels the color "from a screen". In our test on a MacBook Pro with M5 Pro in December 2026, a pink photo shown on an iPhone read as #FF8FA8 and was labeled "from a screen". That shows the screen detection working; it isn't an accuracy check.</li>
+<li><strong>Very dark things can't be read.</strong> Too little light comes back, and the page says "Nothing came back".</li>
+<li><strong>"Closer"</strong> means you should press the object flatter where the screen glows, or press Space to measure now.</li>
+</ul>
+
+
+<h3 id="how-it-works">How it works</h3>
+<p>The screen works as a lamp, and the ambient light sensor works as the meter. The screen shines white light on the object, and the object bounces back light of its own color. The ambient light sensor beside the camera reads that light as three numbers. macOS normally uses this sensor for True Tone and automatic brightness. Apple told MacRumors in 2018 that the MacBook Pro's multichannel sensor sits next to the camera and measures color temperature as well as brightness. Earlier MacBook Pro sensors measured only brightness (<a href="https://www.macrumors.com/2018/07/18/how-true-tone-works-on-2018-macbook-pro/">MacRumors</a>).</p>
+<p>Next, the screen blinks black once. During the blink the sensor sees only the room's light, so Detect Colors subtracts that reading. A 2020 study used the same idea with phone cameras: it subtracted a no-flash photo from a flash photo to remove the room's light (<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0230561">PLOS ONE</a>). Last, Detect Colors compares the light with a white reference (the standard white, or your own if you set one with W) and turns it into an sRGB color.</p>
+<p>The camera stays off. You get no permission prompt, and the reading never leaves your Mac. Detect Colors is based on <a href="https://github.com/os6/nocamera">nocamera</a> by Cody Collier (MIT License). Press <strong>?</strong> on the page to see this as a diagram, the one at the top of this guide.</p>
+<h3 id="keep-and-copy-your-colors">Keep and copy your colors</h3>
+<p>Detect Colors saves every color it reads. To see them, choose <strong>Tools &gt; Detected Colors</strong> in the YummyOrange menu. This item appears once you've read at least one color.</p>
+<ul>
+<li>Colors are listed newest first. Each one has a swatch and copy buttons for hex, RGB and OKLCH. After you copy, the icon turns into a checkmark for a moment.</li>
+<li>Each row shows its number, the date and time, and "from an object" or "from a screen", such as "0012 · Dec 16, 14:05 · from an object".</li>
+<li>Right-click a row for Copy Hex, Copy RGB, Copy OKLCH or Delete.</li>
+<li>Colors stay until you clear them, up to 5,000. <strong>Clear…</strong> asks first, then removes them all.</li>
+<li>The <strong>Detect Colors</strong> button opens the reading page.</li>
+</ul>
+<p><img alt="The Detected Colors window lists saved colors, each with a swatch and hex, RGB and OKLCH copy buttons, above the Clear and Detect Colors buttons." src="/assets/blog/detect-color-of-real-objects-on-mac/detected-colors-window.webp" width="1240" height="1016" loading="lazy" decoding="async"></p>
+<h2 id="method-2-a-color-app-on-your-phone">Method 2: A color app on your phone</h2>
+<p>A phone app is the easiest method: point the camera at the object and tap. The catch is that the camera and the room's light change the number you get.</p>
+<ul>
+<li><strong>Color-picker apps read a hex from the camera.</strong> Adobe Capture's App Store listing says you can aim the camera at a scene to capture its colors and find a color by number or hex (<a href="https://apps.apple.com/us/app/adobe-capture/id1040200189">App Store</a>). It needs a free or paid Creative Cloud membership. The hex comes from the camera image, so it carries the camera's exposure and white-balance errors described below.</li>
+<li><strong>Paint apps match to their own paints.</strong> In Sherwin-Williams' ColorSnap Visualizer, you tap a photo to find the nearest Sherwin-Williams color (<a href="https://www.sherwin-williams.com/architects-specifiers-designers/color-matching/color-tools/colorsnap-mobile">Sherwin-Williams</a>). Benjamin Moore's Color Portfolio app has a Color Capture feature that uses the camera to find matching Benjamin Moore colors (<a href="https://www.benjaminmoore.com/en-us/color-portfolio-paint-matching-app">Benjamin Moore</a>). You get the closest paint in that brand's range. Any hex shown is that paint's published value, not a measurement of your object.</li>
+<li><strong>The camera changes the picture.</strong> The iPhone camera sets exposure on its own (<a href="https://support.apple.com/guide/iphone/use-camera-tools-iph3dc593597/ios">Apple</a>). It also has to guess the white balance. Google's camera researchers explain why that's hard: a bluish photo could show a blue object, or white snow under a blue sky (<a href="https://research.google/blog/night-sight-seeing-in-the-dark-on-pixel-phones/">Google Research</a>, 2018).</li>
+<li><strong>Phones disagree.</strong> A 2020 study found that different phones record different values for the same color, even under identical conditions (<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0230561">PLOS ONE</a>).</li>
+<li><strong>Tip:</strong> if you take the photo with the iPhone Camera app, touch and hold the object on the screen first. This turns on AE/AF Lock, which locks exposure and focus (<a href="https://support.apple.com/guide/iphone/use-camera-tools-iph3dc593597/ios">Apple</a>).</li>
+</ul>
+<p>If you need Pantone colors, the Pantone Color Match Card, a printed card you get separately, sits between a camera app and a sensor. You place the sample under the card's center hole and measure it with the phone camera in the Pantone Connect app (<a href="https://support.pantone.com/en/how-does-the-pantone-color-match-card-work">Pantone</a>).</p>
+<h2 id="method-3-a-handheld-color-sensor">Method 3: A handheld color sensor</h2>
+<p>A handheld sensor sits flat on the object and lights it with its own light. Color meters with a built-in light and a fixed layout take every reading under the same conditions (<a href="https://www.konicaminolta.com/instruments/knowledge/color/part1/13.html">Konica Minolta</a>). That takes the room's light out of the reading, which a paint-matching camera app doesn't do. You do have to buy the device, and it works through a phone app.</p>
+<ul>
+<li><strong>Nix Mini 3</strong> gives RGB, HEX and CMYK in the free Nix Toolkit app for iPhone and Android. Pantone, RAL and NCS colors need a premium subscription. It lists at $129 (<a href="https://www.nixsensor.com/nix-mini/">Nix</a>, seen December 2026). Nix says its sensors block out all room light (<a href="https://www.nixsensor.com/nix-for-paint/">Nix</a>), and its FAQ lists no Mac app (<a href="https://www.nixsensor.com/faq">Nix</a>).</li>
+<li><strong>Datacolor ColorReader Pro</strong> lights the sample with six high-CRI white LEDs. Its phone app shows hex, RGB, CIE Lab and paint matches. Datacolor's product page claims "over 92% first-match accuracy" for paint without saying how that figure was measured (<a href="https://www.datacolor.com/colorreader/products/colorreader-pro/">Datacolor</a>).</li>
+</ul>
+<h2 id="method-4-a-photo-and-digital-color-meter">Method 4: A photo and Digital Color Meter</h2>
+<p>Digital Color Meter comes with macOS, but it reads only pixels on your screen, not the object itself (<a href="https://support.apple.com/guide/digital-color-meter/welcome/mac">Apple</a>). So you first need to get the object onto the screen.</p>
+<ol>
+<li>Take a photo of the object in even daylight and <a href="https://yummyorange.com/transfer-photos-from-iphone-to-mac">move it to your Mac</a>. Or skip the photo and show the object live in any app with a camera feed, using the Mac's own camera or Continuity Camera. Continuity Camera turns an iPhone XR or later (iOS 16 or later) into a webcam for a Mac on macOS 13 Ventura or later (<a href="https://support.apple.com/102546">Apple</a>).</li>
+<li>Open Digital Color Meter with Spotlight.</li>
+<li>In the pop-up menu, choose sRGB, because CSS hex codes are sRGB colors (<a href="https://www.w3.org/TR/css-color-4/">W3C</a>). <strong>View &gt; Display Values</strong> changes the number format (<a href="https://support.apple.com/guide/digital-color-meter/welcome/mac">Apple</a>).</li>
+<li>Hold the pointer over the object. Zoom in, or <a href="https://yummyorange.com/crop-image-on-mac">crop the photo down to the object</a> first, so it fills the window. A larger Aperture Size averages more pixels.</li>
+<li>Press Shift-Command-C to copy the value as text (<a href="https://support.apple.com/guide/digital-color-meter/welcome/mac">Apple</a>).</li>
+</ol>
+<p><strong>Check:</strong> paste the value into a note.</p>
+<p>This method works on any Mac, including iMacs and Intel Macs. It reads the photo, though, so it keeps the camera errors described in Method 2.</p>
+<h2 id="tips-for-a-good-reading">Tips for a good reading</h2>
+<ul>
+<li><strong>Press it flat and hold still.</strong> With Detect Colors, cover the glowing spot at the top of the screen and keep the Mac still as well. It uses the MacBook's motion sensor and says "The Mac moved" if the Mac shifts.</li>
+<li><strong>Take off webcam covers.</strong> Apple warns that covering the camera might interfere with the ambient light sensor (<a href="https://support.apple.com/en-us/102177">Apple</a>).</li>
+<li><strong>Read a flat, matte, solid spot.</strong> Nix says its own sensor works best on solid, opaque surfaces, and that textured, patterned, very glossy or soft ones may read less accurately (<a href="https://www.nixsensor.com/set-up-mini-3/">Nix</a>).</li>
+<li><strong>Read it two or three times,</strong> then compare the codes in Detected Colors.</li>
+</ul>
+<h2 id="how-accurate-are-these-readings">How accurate are these readings?</h2>
+<p>Detect Colors gives an estimate from a light sensor. It isn't a lab instrument like a spectrophotometer. We haven't measured its accuracy, so we don't give a number.</p>
+<p>Its standard white comes from nocamera, which was tested and calibrated on one MacBook Pro, an M5 Max. The sensor and the screen differ between models, so colors may read a little differently on other MacBooks (<a href="https://github.com/os6/nocamera">nocamera</a>). To measure against your own Mac's sensor rather than the M5 Max it was calibrated on, press <strong>W</strong> and set your own white with plain white paper first.</p>
+<p>The light that falls on an object changes its color in every method. A surface can only reflect colors that are in the light shining on it (<a href="https://sensing.konicaminolta.eu/mi-en/colourblogtop/colour-blog/lightandilluminants">Konica Minolta</a>). Two colors can match under one light and stop matching under another. This is called metamerism (<a href="https://cie.co.at/eilvterm/17-23-006">CIE</a>; <a href="https://www.datacolor.com/business-solutions/blog/what-is-metamerism/">Datacolor</a>), and it's how paint that matched in the store can look wrong at home.</p>
+<p>A hex code describes how to show a color on a screen, in sRGB (<a href="https://www.w3.org/TR/css-color-4/">W3C</a>). It doesn't describe the object itself. As Sherwin-Williams puts it, "Digital color is only a representation of a physical sample" (<a href="https://www.sherwin-williams.com/painting-contractors/color/color-tools/colorsnap-match-details/colorsnap-match-pro-faqs">Sherwin-Williams</a>).</p>
+<p>For an exact paint match, use the paint store's own tools or a handheld sensor. Sherwin-Williams says that bringing a sample about the size of a quarter or larger to a store gives the highest chance of an exact match (<a href="https://www.sherwin-williams.com/en-us/project-center/paint/how-to-match-paint-colors">Sherwin-Williams</a>).</p>
+<h2 id="what-hex-rgb-and-oklch-mean">What hex, RGB and OKLCH mean</h2>
+<p>Detect Colors can copy a pale yellow as #FFFAC4, rgb(255, 250, 196) or oklch(97.5% 0.069 102.8). All three describe the same color. The hex and rgb values are exactly equal, and the oklch numbers are rounded. To use a code in an image, open it in one of <a href="https://yummyorange.com/best-free-photo-editor-for-mac">the best free photo editors for Mac</a>.</p>
+<ul>
+<li><strong>Hex</strong> is # plus three pairs of digits for red, green and blue. Each pair runs from 00 to ff, which means 0 to 255, and capital letters don't matter (<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/hex-color">MDN</a>; <a href="https://www.w3.org/TR/css-color-4/">W3C</a>).</li>
+<li><strong>RGB</strong> writes the same three values as numbers from 0 to 255. Both RGB and hex are sRGB colors (<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/rgb">MDN</a>).</li>
+<li><strong>OKLCH</strong> gives lightness (0% is black, 100% is white), chroma (roughly the amount of color) and a hue angle (<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch">MDN</a>). It's built on Oklab, which the W3C calls more perceptually uniform than CIE Lab. That means equal changes in the numbers look like roughly equal changes to the eye (<a href="https://www.w3.org/TR/css-color-4/">W3C</a>).</li>
+</ul>
+<h2 id="faq">FAQ</h2>
+<h3 id="can-i-find-the-color-of-something-with-my-phone-camera">Can I find the color of something with my phone camera?</h3>
+<p>Yes. Color-picker apps such as Adobe Capture read a hex code from the camera, and paint apps such as Sherwin-Williams ColorSnap Visualizer and Benjamin Moore's Color Capture find the closest paint from a photo. The camera sets exposure and white balance on its own, and the room's light tints the photo, so use the result as a starting point.</p>
+<h3 id="does-detect-colors-work-on-an-imac-or-an-intel-macbook">Does Detect Colors work on an iMac or an Intel MacBook?</h3>
+<p>No. Detect Colors only runs on a MacBook's built-in screen with the lid open, so it won't start on an iMac or any other desktop Mac, and YummyOrange itself needs Apple silicon. On those Macs, use the photo method in Method 4, or a handheld sensor with its phone app. If you have an Intel MacBook Pro from 2018 on or MacBook Air from 2019 on, you can try <a href="https://github.com/os6/nocamera">nocamera</a>, the open-source tool Detect Colors is based on. Its README lists macOS 12 or later, and its author tested it on one M5 Max MacBook Pro, so an Intel MacBook may read colors differently.</p>
+<h3 id="does-detect-colors-turn-on-the-camera">Does Detect Colors turn on the camera?</h3>
+<p>No. The camera stays off, macOS shows no camera permission prompt, and the reading never leaves your Mac. The light sensor is a separate part beside the camera, and Apple told MacRumors that True Tone doesn't use the camera (<a href="https://www.macrumors.com/2018/07/18/how-true-tone-works-on-2018-macbook-pro/">MacRumors</a>).</p>
+<h3 id="can-detect-colors-read-a-phone-screen">Can Detect Colors read a phone screen?</h3>
+<p>Yes. A phone screen keeps shining during the black blink, so Detect Colors recognizes it and reads the screen's own light instead. The result is labeled "from a screen" in Detected Colors.</p>
+<h2 id="the-bottom-line">The bottom line</h2>
+<p>With Detect Colors in our free YummyOrange app, an Apple silicon MacBook Air or MacBook Pro can read the hex code of something you press to its screen, with the camera off and nothing extra to buy. If you need an exact match for paint or fabric, check it with the store's tools or a handheld sensor, and look at a sample in your own light.</p>
+<p>Related guides:</p>
+<ul>
+<li><a href="https://yummyorange.com/transfer-photos-from-iphone-to-mac">Transfer photos from iPhone to Mac</a>, for the photo method in Method 4</li>
+<li><a href="https://yummyorange.com/best-free-photo-editor-for-mac">The best free photo editors for Mac</a>, to use your new color in an image</li>
+<li><a href="https://yummyorange.com/crop-image-on-mac">Crop an image on a Mac</a>, to cut a photo down to the object before Method 4</li>
+</ul>
+<hr>
+<p><strong>About this guide.</strong> Written by the YummyOrange Team at Epoxlab LLC, who make YummyOrange. Researched from the sources linked above, drafted with AI (Anthropic’s Claude) and scored by a 100-point review before publishing. Sources checked December 2026. <a href="https://yummyorange.com/about#how-we-write">How the YummyOrange Team writes and checks guides</a>. Spotted a mistake? <a href="https://github.com/furqan4545/yummyorange/issues">Report it on GitHub</a> or <a href="https://yummyorange.com/about#contact">contact us</a>.</p><!--bs-body:end-->
+<footer class="post-footer"><span>Published at <a href="https://yummyorange.com" data-bs-generated="1">YummyOrange</a></span><span>2026-12-16 &middot; YummyOrange Team</span></footer>
+</article>
+</main>
+<footer class="yo-foot"><div class="yo-foot-in"><nav aria-label="Footer"><a href="/">YummyOrange</a><a href="/guides">Guides</a><a href="/release-notes">Release notes</a><a href="/about">About</a><a href="/privacy">Privacy policy</a><a href="https://github.com/furqan4545/yummyorange">GitHub</a></nav><nav aria-label="Compare"><span class="yo-foot-label">Compare</span><a href="/tangerine-vs-yummyorange">Tangerine vs YummyOrange</a><a href="/tangerine-alternative">Tangerine alternatives</a><a href="/permute-alternative">Permute alternatives</a><a href="/best-free-file-converter-for-mac">Best free converters</a></nav><p>© 2026 <a href="https://epoxlab.com">Epoxlab LLC</a>, maker of YummyOrange. Mac and macOS are trademarks of Apple Inc.</p></div></footer>
+</body>
+</html>

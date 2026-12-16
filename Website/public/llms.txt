@@ -10,6 +10,7 @@ Key facts:
 - Converts images (JPG, PNG, HEIC, WebP, TIFF, AVIF, GIF, BMP, PDF), video (MP4, MOV, MKV, WebM, AVI, WMV, GIF, MP3), audio (MP3, M4A, WAV, FLAC, OGG, Opus, AIFF, WMA), PDF (to DOCX, TXT, Markdown, EPUB, PPTX, XLSX, PNG, JPG, SVG), documents (DOCX, DOC, RTF, HTML, TXT, Markdown, ODT, Pages to PDF and each other), spreadsheets (XLSX, XLS, ODS, CSV, TSV), slides (PPTX, PPT) and subtitles (SRT, VTT).
 - PDF tools: Edit PDF (change a line's text in place in its own font, add text), Organize pages, Merge, Split Pages, Compress, Compress to a size, Add/Remove Password, PDF/A, Extract Text (with OCR).
 - Image tools: Compress, Compress to a size, Resize, Crop, Annotate, Redact, Add Background, Remove background, Strip Metadata, Read QR Code, Collage, Make PDF.
+- Tools menu (in the menu-bar menu): Detect Colors reads the color of a real object held against the top of a MacBook's screen with the light sensor beside the camera (camera off) and gives its hex, RGB or OKLCH code; it tells a phone screen from an object. Detected Colors keeps every color read. Needs a MacBook with True Tone.
 - Video and audio tools: frame-accurate Trim, Split, Merge, Crop, Speed, Mute, Extract Audio, Normalize, Bleep, Redact, Snapshot, Visualize.
 - Saves videos or their sound (MP4, MP3, M4A, WAV) from links to YouTube, X (Twitter), Instagram, TikTok and Threads: drag the address out of the browser's address bar, press ⇧ Shift, let go on a format; the file goes to Downloads. Uses yt-dlp, downloaded once with the user's consent.
 - Privacy: the app has no account, no analytics and sends nothing about the user or their files. The website uses PostHog analytics.
@@ -71,6 +72,7 @@ Key facts:
 - [How to Convert Word to PDF on Mac (Even Without Word)](https://yummyorange.com/word-to-pdf-on-mac): Convert Word to PDF on a Mac with File > Save As > PDF in Word, or free in Pages if you have no Word. PowerPoint and Excel too, with steps for each.
 - [How to Convert M4A to MP3 on a Mac: 4 Free Ways](https://yummyorange.com/m4a-to-mp3-on-mac): Convert M4A to MP3 on a Mac for free with the Music app, a drag-and-drop app, Audacity or FFmpeg, without uploading your audio. Plus when to keep the M4A.
 - [How to Remove Audio from a Video on a Mac: 4 Free Ways](https://yummyorange.com/remove-audio-from-video-on-mac): Remove audio from a video on a Mac with QuickTime, iMovie, a free drag-and-drop app or one ffmpeg command, and see which ways keep MP4 and full quality.
+- [Detect a Real Object's Color on a Mac and Get Its Hex Code](https://yummyorange.com/detect-color-of-real-objects-on-mac): Hold a real object to your MacBook's screen to read its color and copy its hex code. Plus phone apps, color sensors and Digital Color Meter, compared.
 
 ## More
 

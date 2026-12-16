@@ -1898,6 +1898,15 @@ GUIDES = [
         ],
         "related": ["bleep-out-words-in-video-on-mac", "video-to-mp3-on-mac", "trim-video-on-mac"],
     },
+    {
+        "slug": "detect-color-of-real-objects-on-mac", "group": "Colors",
+        "title": "Detect the color of a real object on a Mac – YummyOrange",
+        "desc": "Hold fabric, paint or fruit against the top of your MacBook's screen and get its hex, RGB or OKLCH code. Free, camera off, nothing uploaded.",
+        "h1": "Detect the color of a real object on a Mac",
+        "tile": "Detect colors",
+        "updated": "2026-12-16",
+        "related": ["transfer-photos-from-iphone-to-mac", "best-free-photo-editor-for-mac", "crop-image-on-mac"],
+    },
 ]
 BY_SLUG = {g["slug"]: g for g in GUIDES}
 
@@ -1911,7 +1920,7 @@ TILE = {
     "download-videos-from-links-on-mac": "Save YouTube, X, Threads",
 }
 # The hub's sections, in order; every guide's "group" is one of these.
-GROUPS = ["PDF", "Converting", "Images", "Video and audio", "Saving videos from links", "Comparisons"]
+GROUPS = ["PDF", "Converting", "Images", "Colors", "Video and audio", "Saving videos from links", "Comparisons"]
 # The home page shows a dozen (it fills its grid of 2, 3 or 4 across); the rest are on the hub.
 HOME = ["edit-pdf-on-mac", "pdf-to-word-on-mac", "convert-files-on-mac", "heic-to-jpg-on-mac", "mov-to-mp4-on-mac",
         "compress-files-on-mac", "trim-video-on-mac", "split-video-into-parts-on-mac", "video-to-mp3-on-mac",
@@ -2205,6 +2214,7 @@ def llms_txt():
         "- Converts images (JPG, PNG, HEIC, WebP, TIFF, AVIF, GIF, BMP, PDF), video (MP4, MOV, MKV, WebM, AVI, WMV, GIF, MP3), audio (MP3, M4A, WAV, FLAC, OGG, Opus, AIFF, WMA), PDF (to DOCX, TXT, Markdown, EPUB, PPTX, XLSX, PNG, JPG, SVG), documents (DOCX, DOC, RTF, HTML, TXT, Markdown, ODT, Pages to PDF and each other), spreadsheets (XLSX, XLS, ODS, CSV, TSV), slides (PPTX, PPT) and subtitles (SRT, VTT).",
         "- PDF tools: Edit PDF (change a line's text in place in its own font, add text), Organize pages, Merge, Split Pages, Compress, Compress to a size, Add/Remove Password, PDF/A, Extract Text (with OCR).",
         "- Image tools: Compress, Compress to a size, Resize, Crop, Annotate, Redact, Add Background, Remove background, Strip Metadata, Read QR Code, Collage, Make PDF.",
+        "- Tools menu (in the menu-bar menu): Detect Colors reads the color of a real object held against the top of a MacBook's screen with the light sensor beside the camera (camera off) and gives its hex, RGB or OKLCH code; it tells a phone screen from an object. Detected Colors keeps every color read. Needs a MacBook with True Tone.",
         "- Video and audio tools: frame-accurate Trim, Split, Merge, Crop, Speed, Mute, Extract Audio, Normalize, Bleep, Redact, Snapshot, Visualize.",
         "- Saves videos or their sound (MP4, MP3, M4A, WAV) from links to YouTube, X (Twitter), Instagram, TikTok and Threads: drag the address out of the browser's address bar, press ⇧ Shift, let go on a format; the file goes to Downloads. Uses yt-dlp, downloaded once with the user's consent.",
         "- Privacy: the app has no account, no analytics and sends nothing about the user or their files. The website uses PostHog analytics.",
