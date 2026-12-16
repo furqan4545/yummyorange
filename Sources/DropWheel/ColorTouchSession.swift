@@ -86,7 +86,7 @@ final class ColorTouchSession: NSObject {
     private var ref: CTV3 = CTColor.factoryWhite
     private var sawColor = false, noColorShown = false
     private var lastBounce: CTV3?
-    private var setting = -1.0, dimBlocked = false, brightNow = -1.0, lastBrightCheck = Date.distantPast
+    private var setting = -1.0, dimBlocked = false, brightNow = -1.0, lastBrightCheck = Date.distantPast, holdBright = 0.7
 
     // The steps: watching → hold (something is close and still) → scan (bright white, one black blink, white again)
     // → pour (the color fills the screen) → watching again, over the new color.
@@ -251,7 +251,7 @@ final class ColorTouchSession: NSObject {
     }
 
     private func show() {
-        CTBrightness.holdFull(displayID)          // full brightness while it's open; the user's level comes back on close
+        holdBright = CTBrightness.hold(displayID)   // brightness held while it's open; the user's level comes back on close
         win.setFrame(screen.frame, display: true)
         savedPresentation = NSApp.presentationOptions
         NSApp.activate(ignoringOtherApps: true)
@@ -517,7 +517,9 @@ final class ColorTouchSession: NSObject {
         // room out. Then even a weak bounce is that thing's color (a dark cloth, or a thick one pressed flat), not the
         // room: on an M5 Pro a dark cloth laid on it read black 1 to 8 against a room of 248 and bounced back 2 to 12% of
         // white, which the 7% line threw away as "nothing came back".
-        let covered = lit() && b.1 < room * 0.3, floor = covered ? 0.012 : 0.07
+        // Sealed (black next to nothing): a dark cloth laid flat read 4 to 5 against a white of 674, steadily blue.
+        let covered = lit() && b.1 < room * 0.3, sealed = lit() && b.1 < room * 0.02
+        let floor = covered || sealed ? 0.002 : 0.07   // something on the sensor: any light that comes back is its color
         let settled = CTColor.settle(w1: w1, b: b, w2: w2, ref: ref, floor: floor), moved = settled.moved
         let d = moved ? dMean : settled.bounce
         // A screen (a phone, a tablet) makes its own light. With the Mac dark the sensor still sees it, and it's colored
@@ -559,14 +561,12 @@ final class ColorTouchSession: NSObject {
         if moved {
             scanLog("moved")
             fails += 1
-            if fails >= 3 {
-                backToWatching(cool: 1.2); sfx.play("fail")
-                armed = false; liftHintAt = Date().addingTimeInterval(3); note("It kept moving", sub: "Take it away, then hold it still over the camera.")
-            } else {
+            if fails < 2 {
                 // try again straight away, with no error: whatever is held up is still there
                 backToWatching(cool: 0.2); measureNow = true
+                return
             }
-            return
+            // moved again: take the reading anyway (the average of the two whites) rather than give an error
         }
         fails = 0
         if settingWhite {
@@ -627,9 +627,9 @@ final class ColorTouchSession: NSObject {
         else if now > nextFind { nextFind = now.addingTimeInterval(2); sensor.find(wait: false) }   // lost (after sleep): find it again
         if now.timeIntervalSince(lastBrightCheck) > 0.25 {
             lastBrightCheck = now; brightNow = CTBrightness.setting(displayID) ?? -1
-            // auto-brightness dims the screen while something covers the sensor: put it back to full once it has really
-            // dropped (not on every small step, which would keep the window server busy fighting it)
-            if brightNow >= 0 && brightNow < 0.9 && win.isKeyWindow && CTBrightness.setSetting(displayID, 1) { brightNow = 1 }
+            // auto-brightness dims the screen while something covers the sensor (or brightens it, which leaves less room
+            // for the flash): put the held level back once it has really moved, not on every small step
+            if brightNow >= 0 && abs(brightNow - holdBright) > 0.06 && win.isKeyWindow && CTBrightness.setSetting(displayID, holdBright) { brightNow = holdBright }
         }
         // A sensor that still reads no color after 4 seconds of a lit white page only measures brightness (a MacBook
         // without True Tone). With the brightness very low it may just be too dark, so that waits for the brightness.

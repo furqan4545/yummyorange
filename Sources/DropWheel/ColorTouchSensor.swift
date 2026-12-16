@@ -224,14 +224,20 @@ enum CTBrightness {
         return set(display, Float(max(0, min(1, value)))) == 0
     }
 
-    /// While Detect Colors is open the screen stays at full brightness: covering the light sensor makes macOS's
-    /// automatic brightness think the room went dark and dim the screen, which is the very light that lights the
-    /// object. The brightness the user had is written down here, and put back on close (or at the next launch, after
-    /// a crash).
+    /// While Detect Colors is open the brightness is held: covering the light sensor makes macOS's automatic
+    /// brightness think the room went dark and dim the screen, which is the very light that lights the object. Not at
+    /// full, though: at full brightness macOS leaves the screen little room for the brighter-than-white flash (an M5
+    /// Pro had 1.7 to 2.9 times white at 100% against 5 to 10 at 58 to 69%), so the flash is weaker. It's held at the
+    /// fixed 60%. The level they had is written down here and put back on close (or at
+    /// the next launch, after a crash).
     static let savedKey = "colortouch.brightness"
-    static func holdFull(_ display: CGDirectDisplayID) {
+    @discardableResult static func hold(_ display: CGDirectDisplayID) -> Double {
         if UserDefaults.standard.object(forKey: savedKey) == nil, let b = setting(display) { UserDefaults.standard.set(b, forKey: savedKey) }
-        setSetting(display, 1)
+        let own = UserDefaults.standard.object(forKey: savedKey) as? Double ?? 0.7
+        _ = own
+        let target = 0.6                     // mid brightness: the most room for the flash, well above the 50% it needs
+        setSetting(display, target)
+        return target
     }
     static func release(_ display: CGDirectDisplayID) {
         if let b = UserDefaults.standard.object(forKey: savedKey) as? Double { setSetting(display, b) }
