@@ -213,6 +213,81 @@ enum PhoneSyncTests {
         PhoneMenu.shared.search("", in: list)
         check(list.items.count == 5, "clearing the search brings everything back")
 
+        // Sync says "changed" every few seconds while its links are busy: an open list that would show the same stays as
+        // it is (rebuilding it threw away the highlight under the pointer, 21 Dec 2026).
+        list.delegate?.menuWillOpen?(list)
+        let before = list.items
+        NotificationCenter.default.post(name: PhoneSync.changed, object: nil)
+        RunLoop.current.run(until: Date().addingTimeInterval(0.2))   // the notice reaches the menu on the main queue
+        check(list.items.count == before.count && zip(list.items, before).allSatisfy { $0 === $1 },
+              "a change notice that changes nothing leaves the open list's rows as they are")
+
+        // The pointer lights a row itself, the moment it enters; the others go dark.
+        let views = list.items.compactMap { $0.view as? PhoneMenuRow }
+        if views.count >= 2 {
+            views[1].mouseEntered(with: NSEvent())
+            check(views[1].highlighted && !views[0].highlighted, "a row lights the moment the pointer enters it")
+            views[0].mouseEntered(with: NSEvent())
+            check(views[0].highlighted && !views[1].highlighted, "the next row takes the highlight at once")
+            views[0].mouseExited(with: NSEvent())
+            check(!views.contains { $0.highlighted }, "leaving the rows leaves none lit")
+        }
+
+        // A very long file name is shortened, not given the width.
+        PhoneSamples.longName(phone.history)
+        list.delegate?.menuNeedsUpdate?(list)
+        let long = list.items.first { ($0.view as? PhoneMenuRow) != nil && $0.title.count > 60 }
+        check(long != nil && (long?.view?.frame.width ?? 999) <= PhoneMenuRow.widest, "a long name doesn't widen the list past \(Int(PhoneMenuRow.widest)) pt")
+
+        // The list opens again after a search: the field's clear button is gone with the words.
+        if let well = list.items.first?.view as? SearchWell {
+            PhoneMenu.shared.search("pdf", in: list)
+            list.delegate?.menuNeedsUpdate?(list)
+            well.layoutSubtreeIfNeeded()
+            check(well.field.stringValue.isEmpty && well.subviews.contains { ($0 as? NSButton)?.image?.accessibilityDescription == "Clear Search" && $0.isHidden },
+                  "reopened, the search is empty and its clear button hidden")
+        }
+
+        // A right-click shows the options in place; the next notice that changes nothing leaves the list alone.
+        list.delegate?.menuWillOpen?(list)
+        if let rowView = list.items.compactMap({ $0.view as? PhoneMenuRow }).first {
+            rowView.rightClick()
+            let shownNow = list.items
+            NotificationCenter.default.post(name: PhoneSync.changed, object: nil)
+            RunLoop.current.run(until: Date().addingTimeInterval(0.2))
+            check(zip(list.items, shownNow).allSatisfy { $0 === $1 } && list.items.count == shownNow.count,
+                  "after a right-click, a change notice that changes nothing still leaves the rows as they are")
+            rowView.rightClick()
+        }
+
+        // Clear All, beside the search field.
+        if let well = list.items.first?.view as? SearchWell {
+            well.setFrameSize(CGSize(width: 380, height: SearchWell.height)); well.layoutSubtreeIfNeeded()
+            check(well.clear.title == "Clear All" && well.clear.isEnabled, "Clear All sits in the search row")
+            check(well.clear.frame.minX > well.field.frame.maxX && abs(well.clear.frame.midY - well.shape.midY) <= 1
+                  && well.clear.frame.maxX == 380 - SearchWell.inset, "to the right of the field, at the rows' edge, centred with it")
+        }
+        let files = phone.history.items.flatMap { phone.history.urls($0) }
+        // A file still on the Clothesline (or a shelf) stays: its card points at it where it is.
+        let onLine = phone.history.items.first { !phone.history.urls($0).isEmpty }.flatMap { phone.history.urls($0).first }
+        let savedHeld = PhoneMenu.held
+        PhoneMenu.held = { Set([onLine?.standardizedFileURL.path].compactMap { $0 }) }
+        defer { PhoneMenu.held = savedHeld }
+        let keptIDs = phone.history.items.map(\.id)
+        PhoneMenu.shared.clearConfirmed()
+        check(keptIDs.allSatisfy { phone.history.has($0) } && phone.history.items.isEmpty,
+              "a cleared copy that finishes again later (waiting, then arrived) doesn't come back")
+        check(phone.history.items.isEmpty && list.items.last?.title == "Nothing Copied Yet", "Clear All empties the list")
+        check((list.items.first?.view as? SearchWell)?.clear.isEnabled == false, "with nothing left, Clear All rests")
+        let deadline = Date().addingTimeInterval(3)
+        while files.contains(where: { FileManager.default.fileExists(atPath: $0.path) }), Date() < deadline {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.05))
+        }
+        let others = files.filter { $0 != onLine }
+        check(!others.isEmpty && !others.contains { FileManager.default.fileExists(atPath: $0.path) }, "and deletes its files")
+        check(onLine.map { FileManager.default.fileExists(atPath: $0.path) } == true, "except a file still on the Clothesline or a shelf")
+        list.delegate?.menuDidClose?(list)
+
         phone.history = PhoneHistory(folder: tmp.appendingPathComponent("empty-history"))
         list.delegate?.menuNeedsUpdate?(list)
         check(list.items.last?.title == "Nothing Copied Yet", "an empty list says so")
@@ -223,11 +298,26 @@ enum PhoneSyncTests {
         if let well = list.items.first?.view as? SearchWell {
             well.setFrameSize(CGSize(width: 400, height: SearchWell.height)); well.layoutSubtreeIfNeeded()
             check(well.autoresizingMask.contains(.width), "the search field's row takes the list's full width")
-            check(well.shape.minX == 5 && well.shape.maxX == 395 && well.shape.height == 28,
-                  "its shape lines up with the rows' highlight, 5 pt in on both sides, 28 pt tall")
+            check(well.shape.minX == 5 && well.shape.maxX == well.buttonShape.minX - SearchWell.gap && well.shape.height == 28
+                  && well.buttonShape.maxX == 395, "its shapes line up with the rows' highlight, 5 pt in on both sides, 28 pt tall")
             check(well.field.frame.minX >= well.shape.minX && well.field.frame.maxX <= well.shape.maxX
                   && abs(well.field.frame.midY - well.shape.midY) <= 1, "the field sits inside the shape, centred")
-            check(!well.field.isBezeled && !well.field.isBordered, "no bezel line around the field")
+            check(!well.field.isBezeled && !well.field.isBordered && !well.field.drawsBackground,
+                  "no bezel line around the field, and no background of its own (it came out as a black bar on other Macs)")
+            let editor = NSTextView()
+            check(well.field.cell?.setUpFieldEditorAttributes(editor).drawsBackground == false,
+                  "while typing, its editor draws no background either (a white box showed inside the grey shape)")
+            // In a menu macOS turns the editor's background on again after the field takes the keyboard.
+            let window = NSWindow(contentRect: well.frame, styleMask: [.borderless], backing: .buffered, defer: false)
+            let host = NSView(frame: well.frame); window.contentView = host
+            let parent = well.superview; host.addSubview(well)
+            window.makeFirstResponder(well.field)
+            (well.field.currentEditor() as? NSTextView)?.drawsBackground = true
+            well.field.viewWillDraw()
+            check((well.field.currentEditor() as? NSTextView)?.drawsBackground == false,
+                  "turned back on while typing, the editor's background is off again before it draws")
+            window.makeFirstResponder(nil)
+            well.removeFromSuperview(); if let parent { parent.addSubview(well) }
         }
     }
 

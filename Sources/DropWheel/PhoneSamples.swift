@@ -23,6 +23,14 @@ enum PhoneSamples {
         }
     }
 
+    /// A picture with a name far longer than the panel is wide (as some apps name their exports).
+    static func longName(_ history: PhoneHistory, now: Date = Date()) {
+        let id = UUID(), name = "Rx1Qwqy7B2hLUJBddB4AUSXzbctTLLB_xFrhpsKlTE7cdg059JnYjM9XhHoReVtaHAi4GgdSe6AWen8s7l_dNBWNkissdjZz_Auzzp49K9nCo.png"
+        if write(picture(), "public.png", to: history.folder(for: id).appendingPathComponent(name)) {
+            history.record(.init(id: id, fromIPhone: false, date: now.addingTimeInterval(-30), kind: "Photo", name: name, size: 217_000, files: [name]))
+        }
+    }
+
     /// A sunset over hills.
     private static func picture() -> CGImage? {
         let w = 400, h = 300

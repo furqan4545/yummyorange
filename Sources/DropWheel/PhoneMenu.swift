@@ -10,14 +10,14 @@ import UniformTypeIdentifiers
 /// open. Nothing more (the user, 5 Dec 2026: "only open, copy and show in finder").
 ///
 /// The row comes and goes only while the menu is closed (as UpdateMenu's does), so no row moves under the pointer.
-final class PhoneMenu: NSObject, NSMenuDelegate, NSSearchFieldDelegate {
+final class PhoneMenu: NSObject, NSMenuDelegate, NSTextFieldDelegate {
     static let shared = PhoneMenu()
     static let rowTag = 4811, separatorTag = 4812, optionTag = 4813
     /// Rows listed with no search, and at most with one.
     static let recent = 10, found = 20
 
     private weak var row: NSMenuItem?, separator: NSMenuItem?
-    private var field: NSSearchField?
+    private var field: NSTextField?
     /// The field's place at the top of the list (its menu item's view). Kept here: a view doesn't keep its superview.
     private var well: SearchWell?
     /// The open submenu, while it is open.
@@ -27,6 +27,8 @@ final class PhoneMenu: NSObject, NSMenuDelegate, NSSearchFieldDelegate {
     private var thumbs: [UUID: NSImage] = [:]
     /// The copy whose options show under its row (right-clicked), while the list is open.
     private var expanded: UUID?
+    /// What the open list shows, as last filled: a change notice that changes none of it leaves the list alone.
+    private var shown: [String] = []
     private var observers: [NSObjectProtocol] = []
 
     private override init() {
@@ -52,10 +54,22 @@ final class PhoneMenu: NSObject, NSMenuDelegate, NSSearchFieldDelegate {
     }
 
     /// Sync or the switch changed: the row's name follows at once (it moves nothing), its showing or hiding waits for
-    /// the menu to close; an open list follows too.
+    /// the menu to close; an open list follows too, but only when what it shows changed. Sync says "changed" every few
+    /// seconds while its links are busy, and rebuilding the list each time threw away the highlight under the pointer:
+    /// rows didn't light until the pointer had rested (the user, 21 Dec 2026: "it should update instantly").
     private func follow() {
         refresh(force: false)
-        if let list { fill(list) }
+        if let list, contents() != shown { fill(list) }
+    }
+
+    /// What the list would show now: the search, the copies on their way and kept, and the options showing.
+    private func contents() -> [String] {
+        let sync = PhoneSync.shared, query = field?.stringValue ?? ""
+        let moving = query.isEmpty ? sync.moving : []
+        let kept = sync.history.search(query).prefix(query.isEmpty ? Self.recent - min(moving.count, Self.recent) : Self.found)
+        return [query, expanded?.uuidString ?? "", "\(sync.history.items.isEmpty)"]
+            + moving.prefix(Self.recent).map { "\($0.id) \($0.end)" }
+            + kept.map { "\($0.id) \(Self.title($0)) \(Self.detail($0))" }
     }
 
     /// The menu closed: the row catches up (AppDelegate.didClose).
@@ -63,7 +77,8 @@ final class PhoneMenu: NSObject, NSMenuDelegate, NSSearchFieldDelegate {
 
     private func refresh(force: Bool) {
         guard let row else { return }
-        row.title = PhoneSync.shared.phoneName
+        // Only a new name is set: setting the same one still has the open menu lay itself out again.
+        if row.title != PhoneSync.shared.phoneName { row.title = PhoneSync.shared.phoneName }
         let hidden = !PhoneSync.shared.isOn
         guard row.isHidden != hidden else { return }
         if !force, let menu = row.menu, UpdateMenu.isOpen(menu) { return }
@@ -74,8 +89,15 @@ final class PhoneMenu: NSObject, NSMenuDelegate, NSSearchFieldDelegate {
     // MARK: The list
 
     func menuNeedsUpdate(_ menu: NSMenu) {
-        if field == nil { let w = SearchWell(makeField()); well = w; field = w.field }
+        if field == nil {
+            let w = SearchWell()
+            w.field.delegate = self
+            w.clear.target = self
+            w.clear.action = #selector(clearAll(_:))
+            well = w; field = w.field
+        }
         field?.stringValue = ""
+        well?.reset()
         expanded = nil
         fill(menu)
     }
@@ -91,22 +113,38 @@ final class PhoneMenu: NSObject, NSMenuDelegate, NSSearchFieldDelegate {
 
     func menuDidClose(_ menu: NSMenu) { if menu === list { list = nil } }
 
-    /// The copies' rows draw their own highlight: told here as the pointer or the arrow keys move.
+    /// The copies' rows draw their own highlight: told here as the arrow keys move (the pointer lights a row itself, the
+    /// moment it enters: PhoneMenuRow).
     func menu(_ menu: NSMenu, willHighlight item: NSMenuItem?) {
         for i in menu.items { (i.view as? PhoneMenuRow)?.setHighlighted(i === item) }
     }
 
-    func controlTextDidChange(_ note: Notification) { if let list { fill(list) } }
+    func controlTextDidChange(_ note: Notification) {
+        well?.textChanged()
+        if let list { fill(list) }
+    }
+
+    /// Esc in the search field empties it first; with nothing typed it closes the menu, as Esc does in any menu.
+    func control(_ control: NSControl, textView: NSTextView, doCommandBy selector: Selector) -> Bool {
+        guard selector == #selector(NSResponder.cancelOperation(_:)), let field, !field.stringValue.isEmpty else { return false }
+        field.stringValue = ""
+        well?.textChanged()
+        if let list { fill(list) }
+        return true
+    }
 
     /// Types into the search field (`--snapshot phone-menu --opt search=…`, self-tests).
     func search(_ words: String, in menu: NSMenu) {
         field?.stringValue = words
+        well?.textChanged()
         fill(menu)
     }
 
     /// The search field, then the copies (or why there are none).
     private func fill(_ menu: NSMenu) {
         filled = menu
+        shown = contents()
+        well?.clear.isEnabled = !PhoneSync.shared.history.items.isEmpty
         let sync = PhoneSync.shared, query = field?.stringValue ?? ""
         var items: [NSMenuItem] = []
 
@@ -133,20 +171,11 @@ final class PhoneMenu: NSObject, NSMenuDelegate, NSSearchFieldDelegate {
         for (n, item) in items.enumerated() where item !== search { menu.insertItem(item, at: n) }
     }
 
-    private func makeField() -> NSSearchField {
-        let field = NSSearchField(frame: .zero)
-        field.placeholderString = "Search"
-        field.setAccessibilityLabel("Search copies")
-        field.delegate = self
-        field.sendsSearchStringImmediately = true
-        return field
-    }
-
     /// A copy still on its way (or that didn't go): shown, not chosen.
     private func movingItem(_ r: Row) -> NSMenuItem {
         let to = r.copy.origin == "Mac"
         let item = NSMenuItem(title: "", action: nil, keyEquivalent: "")
-        Self.label(item, r.copy.name ?? r.copy.kind, r.end == .failed ? "Not Sent" : (to ? "Sending to iPhone…" : "Coming from iPhone…"))
+        Self.label(item, Self.short(r.copy.name ?? r.copy.kind), r.end == .failed ? "Not Sent" : (to ? "Sending to iPhone…" : "Coming from iPhone…"))
         item.image = NSImage(systemSymbolName: r.copy.symbol, accessibilityDescription: nil)
         item.isEnabled = false
         return item
@@ -154,8 +183,7 @@ final class PhoneMenu: NSObject, NSMenuDelegate, NSSearchFieldDelegate {
 
     private func keptItem(_ i: PhoneHistory.Item) -> NSMenuItem {
         let item = NSMenuItem(title: "", action: nil, keyEquivalent: "")
-        let way = i.fromIPhone ? "From iPhone" : "To iPhone"
-        let detail = i.isText ? "\(way) · \(Self.when(i.date))" : "\(way) · \(ByteCountFormatter.string(fromByteCount: Int64(i.size), countStyle: .file))"
+        let detail = Self.detail(i)
         Self.label(item, Self.title(i), detail)
         item.image = thumbs[i.id] ?? Self.placeholder(i)
         // Drawn by a view of its own so it can be dragged out (a menu's own rows can't). No submenu: press and pull to drag it
@@ -181,10 +209,11 @@ final class PhoneMenu: NSObject, NSMenuDelegate, NSSearchFieldDelegate {
     private func toggleOptions(_ id: UUID) {
         guard let menu = list ?? filled else { return }
         for item in menu.items where item.tag == Self.optionTag { menu.removeItem(item) }
-        if expanded == id { expanded = nil; return }
+        if expanded == id { expanded = nil; shown = contents(); return }
         expanded = id
         guard let at = menu.items.firstIndex(where: { $0.view is PhoneMenuRow && ($0.representedObject as? UUID) == id }) else { return }
         for (n, item) in optionItems(id).enumerated() { menu.insertItem(item, at: at + 1 + n) }
+        shown = contents()   // the list is as it should be: the next notice that changes nothing leaves it alone
     }
 
     /// A copy's options as rows of the list: indented under it, each with its symbol.
@@ -210,6 +239,20 @@ final class PhoneMenu: NSObject, NSMenuDelegate, NSSearchFieldDelegate {
             return line.count > 48 ? String(line.prefix(47)) + "…" : (line.isEmpty ? i.kind : line)
         }
         return i.files.count == 1 ? i.files[0] : (i.name ?? i.kind)
+    }
+
+    /// Where it went, and its time (a text) or size (a file).
+    static func detail(_ i: PhoneHistory.Item) -> String {
+        let way = i.fromIPhone ? "From iPhone" : "To iPhone"
+        return i.isText ? "\(way) · \(when(i.date))" : "\(way) · \(ByteCountFormatter.string(fromByteCount: Int64(i.size), countStyle: .file))"
+    }
+
+    /// A name for a menu's own row, which can't shorten itself: at most 44 characters, cut in the middle so a file's
+    /// extension shows.
+    static func short(_ s: String, _ most: Int = 44) -> String {
+        guard s.count > most else { return s }
+        let half = (most - 1) / 2
+        return String(s.prefix(half)) + "…" + String(s.suffix(most - 1 - half))
     }
 
     static func when(_ d: Date) -> String {
@@ -249,8 +292,8 @@ final class PhoneMenu: NSObject, NSMenuDelegate, NSSearchFieldDelegate {
             DispatchQueue.main.async {
                 guard let self else { return }
                 self.thumbs[i.id] = image
+                // Only the row's own view takes it: a new image on the menu item has the open menu lay itself out again.
                 let row = self.filled?.items.first { $0.representedObject as? UUID == i.id }
-                row?.image = image
                 (row?.view as? PhoneMenuRow)?.image = image
             }
         }
@@ -318,45 +361,91 @@ final class PhoneMenu: NSObject, NSMenuDelegate, NSSearchFieldDelegate {
         guard let i = item(sender) else { return }
         NSWorkspace.shared.activateFileViewerSelecting(PhoneSync.shared.history.urls(i))
     }
+
+    // MARK: Clear All
+
+    /// Beside the search field. It deletes every copy kept on this Mac, which can't be undone, so it asks first: the menu
+    /// closes (macOS shows no window over an open menu) and the question comes up.
+    @objc private func clearAll(_ sender: Any?) {
+        guard !PhoneSync.shared.history.items.isEmpty else { return }
+        var menu = list ?? filled
+        while let up = menu?.supermenu { menu = up }
+        menu?.cancelTracking()
+        DispatchQueue.main.async { [weak self] in self?.askToClear() }
+    }
+
+    private func askToClear() {
+        let n = PhoneSync.shared.history.items.count
+        guard n > 0 else { return }
+        let alert = NSAlert()
+        alert.messageText = "Clear All Copies?"
+        alert.informativeText = n == 1 ? "The copy in the iPhone list is deleted from this Mac." : "The \(n) copies in the iPhone list are deleted from this Mac."
+        alert.alertStyle = .warning
+        alert.addButton(withTitle: "Clear All").hasDestructiveAction = true
+        alert.addButton(withTitle: "Cancel")
+        NSApp.activate(ignoringOtherApps: true)
+        if alert.runModal() == .alertFirstButtonReturn { clearConfirmed() }
+    }
+
+    /// The files the Clothesline and the shelves show now, by path. Self-tests swap it.
+    static var held: () -> Set<String> = {
+        Set((Clothesline.shared.files + ShelfManager.shared.savedFiles + ShelfManager.shared.shelves.flatMap(\.model.urls))
+            .map(\.standardizedFileURL.path))
+    }
+
+    /// Clear All, once confirmed: the list goes, and its files, except those still on the Clothesline or a shelf.
+    func clearConfirmed() {
+        PhoneSync.shared.history.removeAll(keeping: Self.held())
+        thumbs = [:]
+        expanded = nil
+        if let menu = list ?? filled { fill(menu) }
+    }
 }
 
-/// The search field's place at the top of the iPhone list. It takes the list's full width (NSMenu widens a view that
-/// resizes with its width; the old fixed 280 pt box left the field short of the rows' right edge), and draws a quiet
-/// filled shape whose edges are the rows' highlight: 5 pt in on both sides, 6 pt corners, 28 pt tall like the rows'
-/// pictures, in a row as tall as theirs. The field inside has no bezel: its grey line read as a form field dropped into
-/// the menu (the user, 5 Dec 2026: "ugly"). System fills follow light, dark and Increase Contrast, which adds an outline.
+/// The top of the iPhone list: the search field and, beside it, Clear All. Both are quiet filled shapes whose edges line
+/// up with the rows' highlight (5 pt in on the sides, 6 pt corners, 28 pt tall like the rows' pictures), in a row as tall
+/// as theirs, and the row takes the list's full width.
+///
+/// The field is drawn here, not by NSSearchField: a search field without its bezel drew its own background, and on other
+/// Macs that came out as a black bar across the menu (the user, 21 Dec 2026: "ugly"). So: a plain text field with no
+/// border or background, the system's magnifier in grey before it, and a clear button after it while there is text.
+/// System fills follow light, dark and Increase Contrast, which adds an outline.
 final class SearchWell: NSView {
-    static let height: CGFloat = 36, inset: CGFloat = 5, side: CGFloat = 28, radius: CGFloat = 6
-    let field: NSSearchField
+    static let height: CGFloat = 36, inset: CGFloat = 5, side: CGFloat = 28, radius: CGFloat = 6, gap: CGFloat = 6
+    let field = PlainField(string: "")
+    let clear = WellButton(title: "Clear All")
+    private let magnifier = NSImageView()
+    private let erase = NSButton()
     private var observer: NSObjectProtocol?
 
-    init(_ field: NSSearchField) {
-        self.field = field
-        super.init(frame: CGRect(x: 0, y: 0, width: 280, height: Self.height))
+    init() {
+        super.init(frame: CGRect(x: 0, y: 0, width: 300, height: Self.height))
         autoresizingMask = [.width]
         field.isBezeled = false
         field.isBordered = false
         field.drawsBackground = false
         field.focusRingType = .none   // the caret shows where typing goes; a ring round a fill looked boxed in
         field.font = .menuFont(ofSize: 13)
-        // Without a bezel the cell draws its magnifier and Clear button in solid black (lost in dark mode): the system's
-        // greys instead, as a bezelled search field shows them.
-        if let cell = field.cell as? NSSearchFieldCell {
-            func symbol(_ name: String, _ color: NSColor, _ label: String?) -> NSImage? {
-                NSImage(systemSymbolName: name, accessibilityDescription: label)?.withSymbolConfiguration(
-                    NSImage.SymbolConfiguration(pointSize: 13, weight: .regular).applying(NSImage.SymbolConfiguration(paletteColors: [color])))
-            }
-            // The alternate images too: the cell shows those once there is text (and while Clear is pressed).
-            for (button, name, color, pressed, label) in [(cell.searchButtonCell, "magnifyingglass", NSColor.secondaryLabelColor, NSColor.secondaryLabelColor, nil),
-                                                          (cell.cancelButtonCell, "xmark.circle.fill", .tertiaryLabelColor, .secondaryLabelColor, "Clear")] {
-                button?.image = symbol(name, color, label)
-                button?.alternateImage = symbol(name, pressed, label)
-            }
-        }
-        addSubview(field)
+        field.placeholderString = "Search"
+        field.lineBreakMode = .byTruncatingTail
+        field.cell?.isScrollable = true
+        field.cell?.wraps = false
+        field.setAccessibilityLabel("Search copies")
+        magnifier.image = NSImage(systemSymbolName: "magnifyingglass", accessibilityDescription: nil)?
+            .withSymbolConfiguration(.init(pointSize: 12, weight: .medium))
+        magnifier.contentTintColor = .secondaryLabelColor
+        erase.image = NSImage(systemSymbolName: "xmark.circle.fill", accessibilityDescription: "Clear Search")?
+            .withSymbolConfiguration(.init(pointSize: 12, weight: .regular))
+        erase.isBordered = false
+        erase.contentTintColor = .tertiaryLabelColor
+        erase.target = self
+        erase.action = #selector(eraseText)
+        erase.isHidden = true
+        for v in [magnifier, field, erase, clear] as [NSView] { addSubview(v) }
         observer = NSWorkspace.shared.notificationCenter.addObserver(
             forName: NSWorkspace.accessibilityDisplayOptionsDidChangeNotification, object: nil, queue: .main) { [weak self] _ in
             self?.needsDisplay = true
+            self?.clear.needsDisplay = true
         }
     }
 
@@ -364,24 +453,137 @@ final class SearchWell: NSView {
 
     deinit { observer.map(NSWorkspace.shared.notificationCenter.removeObserver) }
 
-    /// The filled shape, in the row: the rows' highlight's edges, centred top to bottom.
+    /// The typing changed: the clear button shows only while there is something to clear.
+    func textChanged() { erase.isHidden = field.stringValue.isEmpty }
+
+    /// The list opens again: nothing typed, no clear button, Clear All not lit (the pointer may have left it as the
+    /// menu closed, which no tracking area hears).
+    func reset() {
+        textChanged()
+        clear.resetHover()
+    }
+
+    @objc private func eraseText() {
+        field.stringValue = ""
+        textChanged()
+        // As typing would: the list follows.
+        field.delegate?.controlTextDidChange?(Notification(name: NSControl.textDidChangeNotification, object: field))
+        window?.makeFirstResponder(field)
+    }
+
+    /// Clear All's shape, at the right end of the row.
+    var buttonShape: CGRect {
+        let w = clear.fittingWidth
+        return CGRect(x: bounds.width - Self.inset - w, y: ((bounds.height - Self.side) / 2).rounded(), width: w, height: Self.side)
+    }
+
+    /// The search field's filled shape: from the rows' highlight edge to just before Clear All.
     var shape: CGRect {
-        CGRect(x: Self.inset, y: ((bounds.height - Self.side) / 2).rounded(), width: bounds.width - 2 * Self.inset, height: Self.side)
+        let b = buttonShape
+        return CGRect(x: Self.inset, y: b.minY, width: b.minX - Self.gap - Self.inset, height: Self.side)
     }
 
     override func layout() {
         super.layout()
-        // The field at its own height, centred in the shape, so its text and magnifier sit on the shape's middle.
-        let h = ceil(field.intrinsicContentSize.height), s = shape
-        field.frame = CGRect(x: s.minX + 2, y: (s.midY - h / 2).rounded(), width: s.width - 4, height: h)
+        let s = shape
+        clear.frame = buttonShape
+        magnifier.frame = CGRect(x: s.minX + 7, y: s.midY - 8, width: 16, height: 16)
+        erase.frame = CGRect(x: s.maxX - 22, y: s.midY - 8, width: 16, height: 16)
+        // The field at its own height, centred in the shape, so its text sits on the shape's middle.
+        let h = ceil(field.intrinsicContentSize.height), x = magnifier.frame.maxX + 4
+        field.frame = CGRect(x: x, y: (s.midY - h / 2).rounded(), width: erase.frame.minX - 4 - x, height: h)
     }
 
+    override func draw(_ dirtyRect: NSRect) { WellButton.fillShape(shape, pressed: false, hovered: false) }
+}
+
+/// The search field's text field: while typing, macOS edits it in a shared text view that draws its own white
+/// background (black in dark mode), which showed as a box inside the grey shape. In a menu macOS turns that background
+/// on again after the field takes the keyboard, so it is turned off whenever the field is about to draw, and as it
+/// takes the keyboard.
+final class PlainField: NSTextField {
+    override class var cellClass: AnyClass? { get { PlainFieldCell.self } set {} }
+
+    override func becomeFirstResponder() -> Bool {
+        let took = super.becomeFirstResponder()
+        clearEditor()
+        return took
+    }
+
+    override func viewWillDraw() {
+        clearEditor()
+        super.viewWillDraw()
+    }
+
+    /// The editor's background off, if it is on.
+    func clearEditor() {
+        guard let editor = currentEditor() as? NSTextView, editor.drawsBackground else { return }
+        editor.drawsBackground = false
+        editor.backgroundColor = .clear
+    }
+}
+
+final class PlainFieldCell: NSTextFieldCell {
+    override func setUpFieldEditorAttributes(_ textObj: NSText) -> NSText {
+        let editor = super.setUpFieldEditorAttributes(textObj)
+        editor.drawsBackground = false
+        editor.backgroundColor = .clear
+        return editor
+    }
+}
+
+/// Clear All: a button drawn as the search field's shape is, its words in the menu's font. It darkens a little under the
+/// pointer and a little more while pressed; with nothing to clear it rests, its words dimmed.
+final class WellButton: NSButton {
+    private var hovered = false { didSet { if hovered != oldValue { needsDisplay = true } } }
+    private var area: NSTrackingArea?
+
+    convenience init(title: String) {
+        self.init(frame: .zero)
+        self.title = title
+        isBordered = false
+        setButtonType(.momentaryChange)
+        font = .menuFont(ofSize: 13)
+        setAccessibilityLabel(title)
+    }
+
+    /// The words and 10 pt either side.
+    var fittingWidth: CGFloat {
+        ceil((title as NSString).size(withAttributes: [.font: font ?? .menuFont(ofSize: 13)]).width) + 20
+    }
+
+    override var isEnabled: Bool { didSet { needsDisplay = true } }
+
+    override func updateTrackingAreas() {
+        super.updateTrackingAreas()
+        if let area { removeTrackingArea(area) }
+        let a = NSTrackingArea(rect: .zero, options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect], owner: self)
+        addTrackingArea(a)
+        area = a
+    }
+    override func mouseEntered(with event: NSEvent) { hovered = true }
+    override func mouseExited(with event: NSEvent) { hovered = false }
+    func resetHover() { hovered = false }
+
     override func draw(_ dirtyRect: NSRect) {
-        let path = NSBezierPath(roundedRect: shape, xRadius: Self.radius, yRadius: Self.radius)
-        if #available(macOS 14, *) { NSColor.tertiarySystemFill.setFill() } else { NSColor.quaternaryLabelColor.setFill() }
+        Self.fillShape(bounds, pressed: isHighlighted && isEnabled, hovered: hovered && isEnabled)
+        let ink: NSColor = isEnabled ? .labelColor : .tertiaryLabelColor
+        let s = title as NSString, attrs: [NSAttributedString.Key: Any] = [.font: font ?? .menuFont(ofSize: 13), .foregroundColor: ink]
+        let size = s.size(withAttributes: attrs)
+        s.draw(at: CGPoint(x: (bounds.width - size.width) / 2, y: (bounds.height - size.height) / 2), withAttributes: attrs)
+    }
+
+    /// The quiet filled shape the search field and Clear All share (an outline too with Increase Contrast).
+    static func fillShape(_ rect: CGRect, pressed: Bool, hovered: Bool) {
+        let r = SearchWell.radius, path = NSBezierPath(roundedRect: rect, xRadius: r, yRadius: r)
+        if #available(macOS 14, *) {
+            (pressed ? NSColor.systemFill : hovered ? NSColor.secondarySystemFill : NSColor.tertiarySystemFill).setFill()
+        } else {
+            NSColor.labelColor.withAlphaComponent(pressed ? 0.2 : hovered ? 0.14 : 0.08).setFill()
+        }
         path.fill()
         if NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast {
-            let line = NSBezierPath(roundedRect: shape.insetBy(dx: 0.5, dy: 0.5), xRadius: Self.radius - 0.5, yRadius: Self.radius - 0.5)
+            let line = NSBezierPath(roundedRect: rect.insetBy(dx: 0.5, dy: 0.5), xRadius: r - 0.5, yRadius: r - 0.5)
             line.lineWidth = 1
             NSColor.separatorColor.setStroke()
             line.stroke()

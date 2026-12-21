@@ -69,7 +69,7 @@ final class MacNear: Near, CBCentralManagerDelegate, CBPeripheralDelegate {
             switch h?.first {
             case UInt8(ascii: "M"):
                 DispatchQueue.main.async {
-                    self.line?.cancel(); self.line = c; self.sync.wired = Near.wired(c); self.linked.insert(.wifi); self.push(self.hello())
+                    self.line?.cancel(); self.line = c; let w = Near.wired(c); if self.sync.wired != w { self.sync.wired = w }; self.linked.insert(.wifi); self.push(self.hello())
                     c.stateUpdateHandler = { s in if case .failed = s { self.lost(c) } else if case .cancelled = s { self.lost(c) } }
                 }
                 self.read(c, Joiner())
@@ -105,7 +105,7 @@ final class MacNear: Near, CBCentralManagerDelegate, CBPeripheralDelegate {
             if end || e != nil { c.cancel(); self.lost(c) } else { self.read(c, j) }
         }
     }
-    private func lost(_ c: NWConnection) { DispatchQueue.main.async { if self.line === c { self.line = nil; self.linked.remove(.wifi); self.sync.wired = false } } }
+    private func lost(_ c: NWConnection) { DispatchQueue.main.async { if self.line === c { self.line = nil; self.linked.remove(.wifi); if self.sync.wired { self.sync.wired = false } } } }
     override func introduce() { push(hello()) }
     private func hello() -> Msg { var m = intro("hello"); m.hosts = hosts(); m.port = listener?.port?.rawValue; return m }
 

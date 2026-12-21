@@ -286,7 +286,7 @@ enum PhoneSyncModule: FeatureModule {
     static var commands: [WheelCommand] { [] }
     static func appDidLaunch() { PhoneSync.shared.launched() }
 
-    /// `--snapshot phone-menu <out.png> [--opt dark=true] [--opt search=<words>] [--opt empty=true]`: the menu with Sync
+    /// `--snapshot phone-menu <out.png> [--opt dark=true] [--opt search=<words>] [--opt empty=true] [--opt long=true]`: the menu with Sync
     /// with iPhone on and its iPhone list open, holding made-up copies (a temporary folder; nothing real is read or saved).
     static func snapshot(_ id: String, files: [URL], options: ToolOptions) -> NSView? {
         if id == "phone-offer" { return PhoneOffer.snapshotView(dark: options.bool("dark", false)) }
@@ -298,6 +298,7 @@ enum PhoneSyncModule: FeatureModule {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent("YummyOrange phone-menu \(UUID().uuidString)", isDirectory: true)
         sync.history = PhoneHistory(folder: dir)
         if !options.bool("empty", false) { PhoneSamples.fill(sync.history) }
+        if options.bool("long", false) { PhoneSamples.longName(sync.history) }
         let menu = AppDelegate.makeMenu(target: nil)
         guard let row = menu.item(withTag: PhoneMenu.rowTag), let list = row.submenu else { return nil }
         list.delegate?.menuNeedsUpdate?(list)

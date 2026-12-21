@@ -29,6 +29,8 @@ final class PhoneHistory {
     private(set) var items: [Item] = []
     /// Being linked in now, so a row that finishes twice is kept once.
     private var busy: Set<UUID> = []
+    /// Cleared with Clear All: a row that finishes again later (waiting, then arrived) doesn't come back.
+    private var cleared: Set<UUID> = []
     private var list: URL { folder.appendingPathComponent("items.json") }
 
     init(folder: URL) {
@@ -40,7 +42,7 @@ final class PhoneHistory {
         prune()
     }
 
-    func has(_ id: UUID) -> Bool { busy.contains(id) || items.contains { $0.id == id } }
+    func has(_ id: UUID) -> Bool { busy.contains(id) || cleared.contains(id) || items.contains { $0.id == id } }
 
     /// Keeps a finished copy: its files linked in off the main thread, then the item on the main thread.
     /// `then` gets the item once it is kept (not for a copy already kept, or one with nothing left to keep).
@@ -104,6 +106,18 @@ final class PhoneHistory {
             let hay = ([i.text, i.name] + i.files.map(Optional.some)).compactMap { $0 }.joined(separator: "\n")
             return words.allSatisfy { hay.range(of: $0, options: [.caseInsensitive, .diacriticInsensitive]) != nil }
         }
+    }
+
+    /// Clear All: every copy goes from the list at once, its files right after, off the main thread, except files
+    /// something else still shows (`held`: the Clothesline's cards and the shelves' files point at them where they are,
+    /// and a card whose file is gone falls off the line).
+    func removeAll(keeping held: Set<String> = []) {
+        cleared.formUnion(items.map(\.id))
+        let gone = items.filter { i in !urls(i).contains { held.contains($0.standardizedFileURL.path) } }
+            .map { folder.appendingPathComponent($0.id.uuidString) }
+        items = []
+        save()
+        DispatchQueue.global(qos: .utility).async { gone.forEach { try? FileManager.default.removeItem(at: $0) } }
     }
 
     /// Over 200, or older than 30 days: gone, with their files.

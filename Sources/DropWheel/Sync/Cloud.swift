@@ -52,7 +52,7 @@ final class Cloud {
         } onCancel: { t.cancel() }
     }
     static func short(_ e: Error) -> String { (e as? CKError).map { "iCloud error \($0.code.rawValue)" } ?? "\((e as NSError).domain) \((e as NSError).code)" }
-    private func note(_ s: String) { DispatchQueue.main.async { if self.sync.cloudNote != s { self.sync.cloudNote = s; self.sync.say("iCloud: \(s)") }; if s == "Ready" { self.sync.ways.insert(.icloud) } else { self.sync.ways.remove(.icloud) } } }
+    private func note(_ s: String) { DispatchQueue.main.async { if self.sync.cloudNote != s { self.sync.cloudNote = s; self.sync.say("iCloud: \(s)") }; if (s == "Ready") != self.sync.ways.contains(.icloud) { if s == "Ready" { self.sync.ways.insert(.icloud) } else { self.sync.ways.remove(.icloud) } } } }   // only a real change: each set told the menu to rebuild (every 2-5 s)
     private func main(_ w: @escaping () -> Void) { DispatchQueue.main.async(execute: w) }
     /// Waits between tries. Each ends early the moment this device is back online, so nothing sits out a long wait once it could go.
     private var sleepers: [UUID: CheckedContinuation<Void, Never>] = [:]

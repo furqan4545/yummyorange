@@ -15,6 +15,9 @@ final class PhoneMenuRow: NSView, NSDraggingSource {
     private static let titleFont = NSFont.menuFont(ofSize: 13), detailFont = NSFont.menuFont(ofSize: 11)
     /// Past this many points with the button down, it's a drag (less is a click).
     private static let threshold: CGFloat = 4
+    /// The widest a row asks the list to be. A longer name is shortened with "…" (a file's in the middle, so its
+    /// extension shows) instead of widening the list: a long file name once made it nearly as wide as the screen.
+    static let widest: CGFloat = 380
 
     let id: UUID
     private let title: String, detail: String, isFile: Bool
@@ -29,11 +32,11 @@ final class PhoneMenuRow: NSView, NSDraggingSource {
         didSet { guard highlighted != oldValue else { return }; selection.isHidden = !highlighted; content.needsDisplay = true }
     }
     private let selection = NSVisualEffectView(), content = Content()
-    private var downAt: NSPoint?, dragging = false
+    private var downAt: NSPoint?, dragging = false, area: NSTrackingArea?
 
     init(id: UUID, title: String, detail: String, image: NSImage?, isFile: Bool, payload: @escaping () -> (urls: [URL], text: String?)) {
         self.id = id; self.title = title; self.detail = detail; self.image = image; self.isFile = isFile; self.payload = payload
-        let width = Self.textX + max(Self.width(title, Self.titleFont), Self.width(detail, Self.detailFont)) + 24
+        let width = min(Self.widest, Self.textX + max(Self.width(title, Self.titleFont), Self.width(detail, Self.detailFont)) + 24)
         super.init(frame: CGRect(x: 0, y: 0, width: ceil(width), height: Self.height))
         autoresizingMask = [.width]
         // The menu's own selection: the accent colour, emphasized, as on every other row.
@@ -69,15 +72,27 @@ final class PhoneMenuRow: NSView, NSDraggingSource {
 
     // MARK: Highlight
 
-    /// The menu marks a row's view for drawing when its highlight changes: the selection follows it here.
-    override func viewWillDraw() {
-        super.viewWillDraw()
-        highlighted = enclosingMenuItem?.isHighlighted ?? false
-    }
     override func draw(_ dirtyRect: NSRect) {}
 
-    /// Told by the list (NSMenuDelegate willHighlight), so the row changes at once.
+    /// Told by the list (NSMenuDelegate willHighlight) as the arrow keys move, and by the row itself as the pointer comes.
     func setHighlighted(_ on: Bool) { highlighted = on }
+
+    /// The pointer lights the row the moment it enters, by the row's own tracking area: nothing waits for the menu's
+    /// own highlight to catch up. The rows beside it go dark.
+    override func updateTrackingAreas() {
+        super.updateTrackingAreas()
+        if let area { removeTrackingArea(area) }
+        let a = NSTrackingArea(rect: .zero, options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect], owner: self)
+        addTrackingArea(a)
+        area = a
+    }
+
+    override func mouseEntered(with event: NSEvent) {
+        guard let menu = enclosingMenuItem?.menu else { return setHighlighted(true) }
+        for i in menu.items { (i.view as? PhoneMenuRow)?.setHighlighted(i.view === self) }
+    }
+
+    override func mouseExited(with event: NSEvent) { setHighlighted(false) }
 
     // MARK: Drawing
 
