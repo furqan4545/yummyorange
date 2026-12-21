@@ -1,12 +1,12 @@
 {
-  "build" : "28",
-  "length" : 4990793,
+  "build" : "29",
+  "length" : 5001225,
   "minimumSystemVersion" : "13.0",
-  "published" : "2026-12-16T06:18:09Z",
-  "releaseNotes" : "Detect Colors reads cloth and dark things: anything covering the camera now gives its color. No more It kept moving, and the screen stays at a steady brightness while it measures.",
+  "published" : "2026-12-21T07:57:25Z",
+  "releaseNotes" : "The iPhone list keeps up with the pointer, has Clear All beside its search, and shortens long names.",
   "releaseNotesURL" : "../release-notes.html",
-  "sha256" : "affacad5725cb4f5322c0c870efa784e07610a2e8de6ceedda723d52066b29fe",
-  "signature" : "gymOIDCiO1tA0Rp3kID/tflXwV662uOeVKvSGMyKU9D77GgCkxx45GajhZuO70sAjSG5T6T6iET7/XbE0WInAg==",
-  "url" : "../downloads/YummyOrange-1.0.24-28.zip",
-  "version" : "1.0.24"
+  "sha256" : "c41ecb6e7b0ab008d58c2411c9b5350169fffd033e24955de1270d4d5aa39b59",
+  "signature" : "RpzBgLw+vQy9ZKH4b/qVqcdKT119pKE4dAfEaNWZDbXjywcZwHYtLdU/lZT5WfOXxJkxhVUHJmcDXX6cvvTtAQ==",
+  "url" : "../downloads/YummyOrange-1.0.25-29.zip",
+  "version" : "1.0.25"
 }
