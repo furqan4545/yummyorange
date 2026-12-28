@@ -229,6 +229,80 @@ public class WheelTests
         }
     }
 
+    [Fact]
+    public void Clicking_a_cut_again_removes_it_and_marks_remain_sorted()
+    {
+        Assert.Equal("1.125, 3",MediaStrip.ToggleCut("0:03",1.125,5));
+        Assert.Equal("3",MediaStrip.ToggleCut("1.125, 3",1.12,5));
+        Assert.Equal("",MediaStrip.ToggleCut("",5,5));
+    }
+
+    [Theory]
+    [InlineData("clip.mp4",false)]
+    [InlineData("tone.wav",true)]
+    public async System.Threading.Tasks.Task Media_strip_contains_eight_frames_or_a_waveform(string name,bool sound)
+    {
+        if (ExternalTools.Find("ffmpeg")==null) return;
+        var source=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../../Tests/fixtures/core",name));
+        using var limit=new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        var preview=await MediaStrip.Preview(source,sound,limit.Token);
+        Assert.True(preview.Duration>0);
+        Assert.True(preview.Image.IsFrozen);
+        Assert.Equal(1056, preview.Image.PixelWidth);
+        Assert.Equal(128, preview.Image.PixelHeight);
+    }
+
+    sealed class PreviewPages : IProgress<(int Page,BitmapSource Image)>
+    {
+        public readonly System.Collections.Generic.List<int> Numbers = [];
+        public void Report((int Page,BitmapSource Image) item)
+        {
+            Assert.True(item.Image.IsFrozen);
+            Assert.InRange(item.Image.PixelWidth,1,164);
+            Assert.InRange(item.Image.PixelHeight,1,208);
+            Numbers.Add(item.Page);
+        }
+    }
+
+    [Fact]
+    public async System.Threading.Tasks.Task Page_thumbnails_reorder_without_replacing_source_pages()
+    {
+        var file=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../../Tests/fixtures/core/report.pdf"));
+        var previews=new PreviewPages();
+        var original=File.ReadAllBytes(file);
+        await PageStrip.Render(file,previews,CancellationToken.None);
+        Assert.Equal(new[]{1,2,3},previews.Numbers);
+        PageStrip.Reorder(previews.Numbers,2,0);
+        PageStrip.Reorder(previews.Numbers,0,-1);
+        Assert.Equal(new[]{3,1,2},PdfTools.ParsePages(string.Join(", ",previews.Numbers),3));
+        Assert.Equal(original,File.ReadAllBytes(file));
+    }
+
+    [Fact]
+    public void Fast_drags_keep_the_native_drop_surface_under_the_pointer()
+    {
+        var press=new Native.POINT { X=-1740,Y=-150 };
+        var current=new Native.POINT { X=-1590,Y=-150 };
+        Assert.Equal(current,WheelWindow.ProbeCenter(press,current,1));
+        Assert.Equal(press,WheelWindow.ProbeCenter(press,current,1.5));
+        Assert.Equal(press,WheelWindow.ProbeCenter(press,new Native.POINT { X=-1680,Y=-210 },1));
+    }
+
+    [Fact]
+    public async System.Threading.Tasks.Task Rendering_from_a_file_stream_keeps_the_three_pdf_pages_in_order()
+    {
+        var file=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../../Tests/fixtures/core/report.pdf"));
+        var dir=OutputPaths.TempDir();
+        try
+        {
+            var pages=await new WindowsPlatform().RenderPdf(file,"png",.25,dir,null,CancellationToken.None)!;
+            Assert.Equal(3,pages.Count);
+            Assert.Equal("page00001.png",Path.GetFileName(pages[0]));
+            Assert.All(pages,page=>Assert.True(new FileInfo(page).Length>0));
+        }
+        finally { OutputPaths.TryDeleteDir(dir); }
+    }
+
     static void Sta(Action f)
     {
         Exception? error = null;

@@ -83,11 +83,19 @@ internal sealed class WheelWindow : Window
             Native.GetSystemMetrics(77) - 3200, 0, 0, Native.SWP_NOSIZE | Native.SWP_NOZORDER | Native.SWP_NOACTIVATE);
     }
 
+    internal static Native.POINT ProbeCenter(Native.POINT requested, Native.POINT current, double scale)
+    {
+        // A busy dispatcher can receive the hook after the pointer has already left the OLE probe.
+        // Keep normal gestures fixed at the key press. Only recenter before the first DragEnter.
+        double x = current.X - (double)requested.X, y = current.Y - (double)requested.Y;
+        return x*x + y*y > Math.Pow(120 * scale, 2) ? current : requested;
+    }
+
     public void OpenForDrag(Wheel mode, Native.POINT at)
     {
         if (IsOpen) Dismiss();
         clickMode = false;
-        anchor = at;
+        anchor = ProbeCenter(at, Native.Cursor(), VisualTreeHelper.GetDpi(face).DpiScaleX);
         Mode = mode;
         items = [];
         face.Present(mode, [], probe: true);

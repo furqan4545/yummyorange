@@ -227,7 +227,7 @@ public static class PdfTools
     {
         using var src = Open(pdf, PdfDocumentOpenMode.Import);
         var list = ParsePages(pages, src.PageCount);
-        var output = OutputPaths.Next(pdf, "pdf", "pages " + pages.Replace(" ", ""));
+        var output = OutputPaths.Next(pdf, "pdf", pages.Length > 42 ? "organized" : "pages " + pages.Replace(" ", ""));
         using var outDoc = new PdfDocument();
         foreach (var p in list)
             outDoc.AddPage(src.Pages[p - 1]);

@@ -32,13 +32,28 @@ internal sealed class JobController(ResultsShelf shelf)
         var fields = await Task.Run(()=>command.Fields?.Invoke(items));
         if (fields is { Count: > 0 })
         {
+            if (command.Id is "crop-video" or "redact-video" or "trim" or "snapshot" or "bleep" or "split"
+                && await Task.Run(() => ExternalTools.Find("ffmpeg")) == null)
+            {
+                using var prepare = new CancellationTokenSource();
+                var setup = shelf.Start("ffmpeg", prepare);
+                try
+                {
+                    bool ready = await InstallAsync("ffmpeg", setup, prepare.Token);
+                    setup.SetTitle(ready ? "ffmpeg is ready" : "Cancelled");
+                    setup.Finish([], [], quick: true);
+                    if (!ready || prepare.IsCancellationRequested) return;
+                }
+                catch (OperationCanceledException) { return; }
+                catch (Exception ex) { setup.Fail(ex.Message); return; }
+            }
             ToolOptions? answers;
             if (command.Id is "redact" or "crop" or "crop-video" or "redact-video")
             {
                 var editor = new RegionEditor(command, items[0]);
                 answers = editor.ShowDialog()==true ? editor.Result : null;
             }
-            else answers = AskWindow.Ask(command.PlainTitle, fields, items);
+            else answers = AskWindow.Ask(command, fields, items);
             if (answers == null)
                 return;
             options = answers;
@@ -149,8 +164,9 @@ internal sealed class JobController(ResultsShelf shelf)
         var card = shelf.Start($"Downloading {tool}…", cts);
         try
         {
+            var progress = new Progress<double>(card.Report);
             await Task.Run(() =>
-                ToolInstaller.InstallAsync(tool, new Progress<double>(card.Report), cts.Token)
+                ToolInstaller.InstallAsync(tool, progress, cts.Token)
             );
             card.SetTitle($"{tool} is ready");
             card.Finish([], []);

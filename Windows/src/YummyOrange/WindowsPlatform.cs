@@ -37,13 +37,12 @@ public sealed partial class WindowsPlatform : IPlatform, ITextBoxes
         CancellationToken ct
     )
     {
+        using var source = File.OpenRead(pdf);
+        using var input = source.AsRandomAccessStream();
         WinPdf.PdfDocument doc;
         try
         {
-            var file = await Windows.Storage.StorageFile.GetFileFromPathAsync(
-                Path.GetFullPath(pdf)
-            );
-            doc = await WinPdf.PdfDocument.LoadFromFileAsync(file);
+            doc = await WinPdf.PdfDocument.LoadFromStreamAsync(input);
         }
         catch (Exception ex) when (ex.HResult == unchecked((int)0x8007052B)) // wrong password
         {

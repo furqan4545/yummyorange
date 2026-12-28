@@ -13,8 +13,9 @@ internal sealed class AskWindow : Window
     readonly Dictionary<string, Control> inputs = [];
     bool ok;
 
-    AskWindow(string title, IReadOnlyList<OptionField> fields, IReadOnlyList<string> items)
+    AskWindow(Command command, IReadOnlyList<OptionField> fields, IReadOnlyList<string> items)
     {
+        var title = command.PlainTitle;
         Title = title;
         SizeToContent = SizeToContent.WidthAndHeight;
         ResizeMode = ResizeMode.NoResize;
@@ -83,6 +84,7 @@ internal sealed class AskWindow : Window
                     Margin = new Thickness(0, 4, 0, 4),
                     Padding = new Thickness(4, 3, 4, 3),
                 };
+                box.MaxWidth = 415;
                 box.GotKeyboardFocus += (_, _) => box.SelectAll();
                 input = box;
             }
@@ -108,6 +110,10 @@ internal sealed class AskWindow : Window
                 row++;
             }
         }
+        if (command.Id is "trim" or "snapshot" or "bleep" or "split")
+            root.Children.Add(new MediaStrip(command.Id, items[0], inputs));
+        if (command.Id == "organize" && items.Count == 1)
+            root.Children.Add(new PageStrip(items[0], (TextBox)inputs["order"]));
         root.Children.Add(grid);
 
         var buttons = new StackPanel
@@ -151,12 +157,12 @@ internal sealed class AskWindow : Window
 
     /// <summary>Asks, and returns the answers (null when cancelled).</summary>
     public static ToolOptions? Ask(
-        string title,
+        Command command,
         IReadOnlyList<OptionField> fields,
         IReadOnlyList<string> items
     )
     {
-        var w = new AskWindow(title, fields, items);
+        var w = new AskWindow(command, fields, items);
         w.ShowDialog();
         if (!w.ok)
             return null;
