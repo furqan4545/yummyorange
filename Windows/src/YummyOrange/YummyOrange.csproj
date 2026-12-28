@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>YummyOrange</AssemblyName>
+    <RootNamespace>YummyOrange</RootNamespace>
+    <ApplicationIcon>Assets\YummyOrange.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- WinForms is here only for the tray icon; keep WPF's types unambiguous. -->
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!-- The manifest sets per-monitor DPI for WPF; this WinForms-only analyzer doesn't apply. -->
+    <NoWarn>$(NoWarn);WFAC010;WFO0003</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="TesseractOCR" Version="5.5.11" />
+    <PackageReference Include="Tesseract.Data.English" Version="4.0.0" GeneratePathProperty="true" ExcludeAssets="all" />
+    <Content Include="$(PkgTesseract_Data_English)/build/tessdata/eng.traineddata" Link="tessdata/eng.traineddata" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Resource Include="Assets\icon-256.png" />
+    <EmbeddedResource Include="Assets\YummyOrange.ico" LogicalName="YummyOrange.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="YummyOrange.Windows.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\YummyOrange.Core\YummyOrange.Core.csproj" />
+  </ItemGroup>
+</Project>

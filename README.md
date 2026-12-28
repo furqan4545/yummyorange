@@ -1,5 +1,23 @@
 <p align="center"><a href="https://yummyorange.com"><img src="Website/public/assets/icon-256.webp" width="112" alt="YummyOrange"></a></p>
 <h1 align="center">YummyOrange</h1>
+
+## Windows x64
+
+The [Windows port](Windows/) uses WPF and Win32 OLE. Drag a file in Explorer, tap **Shift** to convert, **Ctrl** for tools or **Alt** for actions, then drop on a petal. **Esc** cancels. Click the tray icon for a drop area, or use **Win + Alt + V** for the clipboard.
+
+Build on Windows with the .NET 10 SDK and PowerShell 7.
+
+```powershell
+dotnet test Windows/YummyOrange.sln -c Release
+pwsh -File Windows/publish.ps1
+```
+
+Extract the ZIP in `Windows/publish` and run `YummyOrange.exe`. Run `yo.exe --list` for CLI commands. Some operations need FFmpeg, LibreOffice or yt-dlp. The app asks before downloading a missing helper.
+
+Based on [YummyOrange for Mac](https://github.com/furqan4545/yummyorange) and [YummyOrange for PC](https://github.com/untamed-jr/YummyOrange-PC/tree/a1c5efb841abf2e07740f9e2531f9c165ab317c7) · [MIT](Windows/LICENSE)
+
+## macOS
+
 <p align="center"><b>Drag a file. Tap a key. Drop it on the wheel.</b></p>
 <p align="center"><a href="https://github.com/furqan4545/yummyorange/releases/latest/download/YummyOrange.dmg"><img src="https://img.shields.io/badge/Download_for_Mac-E2669C?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac"></a></p>
 <h2 align="center">⚡ Only a 4.8 MB download. 8 MB on your Mac.</h2>

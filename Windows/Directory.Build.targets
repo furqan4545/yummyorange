@@ -1,0 +1,7 @@
+<Project>
+  <!-- Select a runtime servicing release without overriding the Windows SDK reference pack. -->
+  <ItemGroup Condition="'$(YoRuntimePatch)' != ''">
+    <KnownFrameworkReference Update="Microsoft.NETCore.App;Microsoft.WindowsDesktop.App;Microsoft.WindowsDesktop.App.WPF;Microsoft.WindowsDesktop.App.WindowsForms"
+        LatestRuntimeFrameworkVersion="$(YoRuntimePatch)" />
+  </ItemGroup>
+</Project>

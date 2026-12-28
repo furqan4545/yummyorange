@@ -1,0 +1,57 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{083DB425-BAF4-4BDC-B0C2-607022F30D90}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "YummyOrange.Core", "src\YummyOrange.Core\YummyOrange.Core.csproj", "{26F0A0AD-D73F-49FA-BD6B-10A719DC79D6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "YummyOrange.Cli", "src\YummyOrange.Cli\YummyOrange.Cli.csproj", "{75F10EA8-ADD6-44E7-9714-64C45770D530}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "YummyOrange", "src\YummyOrange\YummyOrange.csproj", "{BC3AFB99-18FB-483E-AF11-FF47AFC113EC}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{1CE4625C-B304-4591-8221-DE809670BED0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "YummyOrange.Core.Tests", "tests\YummyOrange.Core.Tests\YummyOrange.Core.Tests.csproj", "{3C0AE68E-123F-419D-AB33-41CA9EE28184}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "YummyOrange.Windows.Tests", "tests\YummyOrange.Windows.Tests\YummyOrange.Windows.Tests.csproj", "{7C51BDE1-2DCF-4F70-AC5A-C149B6370325}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{26F0A0AD-D73F-49FA-BD6B-10A719DC79D6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{26F0A0AD-D73F-49FA-BD6B-10A719DC79D6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{26F0A0AD-D73F-49FA-BD6B-10A719DC79D6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{26F0A0AD-D73F-49FA-BD6B-10A719DC79D6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{75F10EA8-ADD6-44E7-9714-64C45770D530}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{75F10EA8-ADD6-44E7-9714-64C45770D530}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{75F10EA8-ADD6-44E7-9714-64C45770D530}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{75F10EA8-ADD6-44E7-9714-64C45770D530}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BC3AFB99-18FB-483E-AF11-FF47AFC113EC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BC3AFB99-18FB-483E-AF11-FF47AFC113EC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BC3AFB99-18FB-483E-AF11-FF47AFC113EC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BC3AFB99-18FB-483E-AF11-FF47AFC113EC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3C0AE68E-123F-419D-AB33-41CA9EE28184}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3C0AE68E-123F-419D-AB33-41CA9EE28184}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3C0AE68E-123F-419D-AB33-41CA9EE28184}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3C0AE68E-123F-419D-AB33-41CA9EE28184}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7C51BDE1-2DCF-4F70-AC5A-C149B6370325}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7C51BDE1-2DCF-4F70-AC5A-C149B6370325}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7C51BDE1-2DCF-4F70-AC5A-C149B6370325}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7C51BDE1-2DCF-4F70-AC5A-C149B6370325}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{26F0A0AD-D73F-49FA-BD6B-10A719DC79D6} = {083DB425-BAF4-4BDC-B0C2-607022F30D90}
+		{75F10EA8-ADD6-44E7-9714-64C45770D530} = {083DB425-BAF4-4BDC-B0C2-607022F30D90}
+		{BC3AFB99-18FB-483E-AF11-FF47AFC113EC} = {083DB425-BAF4-4BDC-B0C2-607022F30D90}
+		{3C0AE68E-123F-419D-AB33-41CA9EE28184} = {1CE4625C-B304-4591-8221-DE809670BED0}
+		{7C51BDE1-2DCF-4F70-AC5A-C149B6370325} = {1CE4625C-B304-4591-8221-DE809670BED0}
+	EndGlobalSection
+EndGlobal
