@@ -73,6 +73,7 @@ Key facts:
 - [How to Convert M4A to MP3 on a Mac: 4 Free Ways](https://yummyorange.com/m4a-to-mp3-on-mac): Convert M4A to MP3 on a Mac for free with the Music app, a drag-and-drop app, Audacity or FFmpeg, without uploading your audio. Plus when to keep the M4A.
 - [How to Remove Audio from a Video on a Mac: 4 Free Ways](https://yummyorange.com/remove-audio-from-video-on-mac): Remove audio from a video on a Mac with QuickTime, iMovie, a free drag-and-drop app or one ffmpeg command, and see which ways keep MP4 and full quality.
 - [Detect a Real Object's Color on a Mac and Get Its Hex Code](https://yummyorange.com/detect-color-of-real-objects-on-mac): Hold a real object to your MacBook's screen to read its color and copy its hex code. Plus phone apps, color sensors and Digital Color Meter, compared.
+- [How to Make a Talking AI Avatar from One Photo, Free](https://yummyorange.com/talking-ai-avatar-from-photo): Turn one photo and your voice into a video of you talking, for $0. Exact steps for LongCat on Kaggle or your own Mac, real run times, and fixes for bad results.
 
 ## More
 

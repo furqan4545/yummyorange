@@ -1907,6 +1907,15 @@ GUIDES = [
         "updated": "2026-12-16",
         "related": ["transfer-photos-from-iphone-to-mac", "best-free-photo-editor-for-mac", "crop-image-on-mac"],
     },
+    {
+        "slug": "talking-ai-avatar-from-photo", "group": "AI",
+        "title": "Make a talking AI avatar from one photo, free – YummyOrange",
+        "desc": "Turn one photo and your voice into a video of you talking, for $0, on Kaggle or your own Mac.",
+        "h1": "Make a talking AI avatar from one photo",
+        "tile": "Talking AI avatar",
+        "updated": "2026-12-29",
+        "related": ["crop-image-on-mac", "trim-audio-on-mac", "compress-files-on-mac"],
+    },
 ]
 BY_SLUG = {g["slug"]: g for g in GUIDES}
 
@@ -1920,7 +1929,7 @@ TILE = {
     "download-videos-from-links-on-mac": "Save YouTube, X, Threads",
 }
 # The hub's sections, in order; every guide's "group" is one of these.
-GROUPS = ["PDF", "Converting", "Images", "Colors", "Video and audio", "Saving videos from links", "Comparisons"]
+GROUPS = ["PDF", "Converting", "Images", "Colors", "Video and audio", "Saving videos from links", "AI", "Comparisons"]
 # The home page shows a dozen (it fills its grid of 2, 3 or 4 across); the rest are on the hub.
 HOME = ["edit-pdf-on-mac", "pdf-to-word-on-mac", "convert-files-on-mac", "heic-to-jpg-on-mac", "mov-to-mp4-on-mac",
         "compress-files-on-mac", "trim-video-on-mac", "split-video-into-parts-on-mac", "video-to-mp3-on-mac",

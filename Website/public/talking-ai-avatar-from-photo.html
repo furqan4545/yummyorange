@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d9488" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18181b" media="(prefers-color-scheme: dark)">
+<title>How to Make a Talking AI Avatar from One Photo, Free</title>
+<meta name="description" content="Turn one photo and your voice into a video of you talking, for $0. Exact steps for LongCat on Kaggle or your own Mac, real run times, and fixes for bad results.">
+<link rel="canonical" href="https://yummyorange.com/talking-ai-avatar-from-photo">
+<meta name="author" content="YummyOrange Team">
+<meta name="blog-source-sha256" content="ac738eb4efe616cd8eb0e231378d4257ea5c7d3e93a96a07cda1cf0d4defe564">
+<meta name="blog-body-sha256" content="97d07a89a763eb4a0ec29c7e00d30c91156cabb1c9f92805f8e12a052fb3848d">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Make a Talking AI Avatar from One Photo, Free">
+<meta property="og:description" content="Turn one photo and your voice into a video of you talking, for $0. Exact steps for LongCat on Kaggle or your own Mac, real run times, and fixes for bad results.">
+<meta property="og:url" content="https://yummyorange.com/talking-ai-avatar-from-photo">
+<meta property="og:image" content="https://yummyorange.com/assets/blog/talking-ai-avatar-from-photo/hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A face torn down the middle like a photo: the left half is a real video frame of a man, the right half is the AI avatar made from one photo of him.">
+<meta property="og:site_name" content="YummyOrange">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="article:author" content="YummyOrange Team">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Make a Talking AI Avatar from One Photo, Free">
+<meta name="twitter:description" content="Turn one photo and your voice into a video of you talking, for $0. Exact steps for LongCat on Kaggle or your own Mac, real run times, and fixes for bad results.">
+<meta name="twitter:image" content="https://yummyorange.com/assets/blog/talking-ai-avatar-from-photo/hero.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Make a Talking AI Avatar from One Photo, Free", "description": "Turn one photo and your voice into a video of you talking, for $0. Exact steps for LongCat on Kaggle or your own Mac, real run times, and fixes for bad results.", "image": "https://yummyorange.com/assets/blog/talking-ai-avatar-from-photo/hero.jpg", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "author": {"@type": "Organization", "@id": "https://yummyorange.com/#team", "name": "YummyOrange Team", "url": "https://yummyorange.com/about", "logo": "https://yummyorange.com/assets/apple-touch-icon.png"}, "wordCount": 1363, "keywords": "AI avatar, lip sync, LongCat, Kaggle, Claude Code", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://yummyorange.com/talking-ai-avatar-from-photo"}, "publisher": {"@id": "https://yummyorange.com/#team"}, "isPartOf": {"@id": "https://yummyorange.com/#site"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "YummyOrange", "item": "https://yummyorange.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://yummyorange.com/guides"}, {"@type": "ListItem", "position": 3, "name": "How to Make a Talking AI Avatar from One Photo, Free", "item": "https://yummyorange.com/talking-ai-avatar-from-photo"}]}</script>
+<style>
+:root{--bg:#fafaf9;--surface:#fff;--text:#1c1917;--muted:#57534e;--soft:#78716c;--accent:#0f766e;--accent-soft:#ccfbf1;--accent-deep:#115e59;--border:#e7e5e4;--code-bg:#f5f5f4;--warn:#b91c1c;--shadow:0 1px 3px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.04)}
+@media (prefers-color-scheme:dark){:root{--bg:#18181b;--surface:#27272a;--text:#fafafa;--muted:#a1a1aa;--soft:#92929c;--accent:#2dd4bf;--accent-soft:#134e4a;--accent-deep:#99f6e4;--border:#3f3f46;--code-bg:#1f1f23;--warn:#fca5a5;--shadow:0 1px 3px rgba(0,0,0,.4),0 4px 12px rgba(0,0,0,.3)}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65;margin:0;font-size:17px;-webkit-font-smoothing:antialiased}
+article{max-width:740px;margin:0 auto;padding:3rem 1.5rem 5rem}
+.kicker{font-family:ui-monospace,"SF Mono",Monaco,monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 .85rem;font-weight:600}
+h1{font-size:clamp(2rem,5vw,2.85rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 1.1rem;font-weight:800}
+.dek{color:var(--muted);font-size:clamp(1.05rem,2.5vw,1.2rem);line-height:1.5;margin:0 0 1.75rem;max-width:60ch}
+.byline{color:var(--soft);font-size:.875rem;font-family:ui-monospace,monospace;margin:0 0 2.5rem}
+.updated{color:var(--soft);font-size:.875rem;font-family:ui-monospace,monospace;margin:0 0 2.5rem}
+.byline + .updated{margin-top:-2rem}
+.byline strong{color:var(--text);font-weight:600}
+.hero{margin:0 0 2.5rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
+h2{font-size:clamp(1.4rem,3vw,1.75rem);line-height:1.22;letter-spacing:-.015em;margin:3rem 0 1rem;font-weight:700;scroll-margin-top:1rem}
+h3{font-size:1.2rem;margin:2rem 0 .75rem;font-weight:700}
+p{margin:0 0 1.25rem}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--accent-deep)}
+code{font-family:ui-monospace,"SF Mono",Monaco,monospace;font-size:.9em;background:var(--code-bg);border:1px solid var(--border);padding:.1em .4em;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:1rem;overflow-x:auto;font-size:.875rem}
+pre code{background:none;border:none;padding:0}
+blockquote{border-left:3px solid var(--accent);padding:.4rem 0 .4rem 1.25rem;margin:0 0 1.5rem;color:var(--muted)}
+ul,ol{margin:0 0 1.25rem;padding-left:1.5rem}
+li{margin:.35rem 0}
+strong{font-weight:700;color:var(--text)}
+img{max-width:100%;height:auto}
+svg{max-width:100%;height:auto}
+figure{margin:0 0 1.75rem}
+figure svg{display:block;margin:0 auto}
+figcaption{color:var(--muted);font-size:.875rem;margin-top:.5rem}
+.table-wrap{max-width:100%;overflow-x:auto;margin:0 0 1.5rem;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--border);padding:.5rem .75rem;text-align:left;vertical-align:top}
+th{background:var(--code-bg);font-weight:700}
+.post-footer{margin-top:4rem;padding-top:2rem;border-top:1px solid var(--border);font-size:.875rem;color:var(--muted);font-family:ui-monospace,monospace;display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between}
+.post-footer a{color:var(--accent);text-decoration:none}
+::selection{background:var(--accent);color:var(--bg)}
+@media print{body{background:#fff;color:#000;font-size:11pt}article{max-width:none;padding:0 1rem}.hero{box-shadow:none}.table-wrap{overflow:visible}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We paid $0 on Kaggle and $0 on our own Mac. On Kaggle you pay with time: the free hours run out for the week, and you wait about half an hour for 11 seconds in best quality."}}, {"@type": "Question", "name": "Can it run on a Mac with 16 GB of memory?", "acceptedAnswer": {"@type": "Answer", "text": "We wouldn't try it. It used about 30 GB on our Mac, so 16 GB is far too little. Use Kaggle instead."}}, {"@type": "Question", "name": "Can I make an avatar of someone else?", "acceptedAnswer": {"@type": "Answer", "text": "Only if they said yes. A video of a person saying words they never said can hurt them, and many apps have rules against it."}}, {"@type": "Question", "name": "Do I need to tell people it's AI?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, tell them. Instagram, TikTok and YouTube all have an AI label for realistic videos like this one. Turn it on when you post."}}]}</script>
+<style>.yo-demo{margin:1.75rem 0}.yo-demo video{display:block;width:100%;height:auto;border-radius:12px}.yo-clip{margin:1.75rem 0}.yo-clip video{display:block;width:auto;height:auto;max-width:100%;max-height:min(620px,80vh);margin-inline:auto;border-radius:12px;background:#000}.hero figcaption{padding:.55rem .9rem;font-size:.8125rem;line-height:1.45;color:var(--muted)}.hero figcaption a{color:inherit}article img[src*='/meme-']{display:block;width:auto;max-width:100%;max-height:min(560px,80vh);margin-inline:auto}.yo-bar{border-bottom:1px solid var(--border)}.yo-bar-in,.yo-foot-in{max-width:740px;margin:0 auto;padding:0 1.5rem}.yo-bar-in{display:flex;align-items:center;gap:4px;min-height:60px}.yo-brand{display:inline-flex;align-items:center;gap:10px;margin-right:auto;min-height:44px;color:var(--text);font-weight:600;font-size:1rem;text-decoration:none}.yo-brand img{border-radius:6px}.yo-bar a.yo-nav{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:var(--muted);font-size:.9375rem;text-decoration:none}.yo-bar a.yo-nav:hover{color:var(--text);background:var(--code-bg)}.yo-bar a.yo-get{color:var(--bg);background:var(--accent);font-weight:600}.yo-bar a.yo-get:hover{color:var(--bg);background:var(--accent-deep)}.yo-foot{border-top:1px solid var(--border);padding:2rem 0 calc(2.5rem + env(safe-area-inset-bottom,0px));font-size:.9375rem;color:var(--muted)}.yo-foot nav{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin-bottom:.5rem}.yo-foot nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none}.yo-foot nav a:hover{color:var(--text);text-decoration:underline}.yo-foot .yo-foot-label{display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-weight:600}.yo-foot p{margin:1rem 0 0;font-size:.8125rem}.yo-foot p a{color:inherit}@media (max-width:600px){article pre code{white-space:pre-wrap;overflow-wrap:anywhere}}@media (max-width:420px){.yo-bar-in{padding:0 1rem}.yo-bar a.yo-nav{padding:0 10px}}</style>
+</head>
+<body>
+<header class="yo-bar"><div class="yo-bar-in"><a class="yo-brand" href="/"><img src="/assets/icon-256.webp" width="28" height="28" alt="">YummyOrange</a><a class="yo-nav" href="/guides">Guides</a><a class="yo-nav yo-get" href="/#download">Get the app</a></div></header>
+<main id="main">
+<article>
+<header>
+<p class="kicker">AI avatar</p>
+<h1>How to Make a Talking AI Avatar from One Photo, Free</h1>
+<p class="dek">Turn one photo and your voice into a video of you talking, for $0. Exact steps for LongCat on Kaggle or your own Mac, real run times, and fixes for bad results.</p>
+<p class="byline"><strong>By YummyOrange Team</strong> &middot; 2026-12-29 &middot; 6 min read &middot; 1363 words</p>
+</header>
+<figure class="hero"><img src="/assets/blog/talking-ai-avatar-from-photo/hero.jpg" fetchpriority="high" alt="A face torn down the middle like a photo: the left half is a real video frame of a man, the right half is the AI avatar made from one photo of him." width="1200" height="630"></figure>
+<!--bs-body:start--><p>To make a talking AI avatar for free, give LongCat-Video-Avatar 1.6 one photo of your face and one recording of your voice. It's an open-source model that draws a video of you saying those words. Without a strong computer, run it on Kaggle, which lends you a graphics card (GPU) for free in the browser.</p>
+<p>We made this 11-second clip that way. The person in it never said these words on camera:</p>
+<figure class="yo-clip"><video src="/assets/blog/talking-ai-avatar-from-photo/ai-clip.mp4" poster="/assets/blog/talking-ai-avatar-from-photo/ai-clip.webp" width="608" height="1080" controls playsinline preload="none" aria-label="An 11-second AI video of a man in a white t-shirt who says the video is not the real him. It was made from one photo and a voice file."></video></figure>
+<blockquote>
+<p><strong>Key Takeaways</strong></p>
+<ul>
+<li><strong>You need two files:</strong> one photo with your teeth showing, and one voice recording with a little silence at the start.</li>
+<li><strong>No strong computer? Use Kaggle.</strong> It cost $0. Our 11-second clip took 29 minutes in best quality, or 12 minutes in fast mode, plus about 6 minutes of setup.</li>
+<li><strong>On a Mac, it needs a lot of memory.</strong> It used about 30 GB on our 48 GB Mac. We haven't tested a smaller one.</li>
+<li><strong>The photo decides the result.</strong> The avatar keeps the pose and the teeth it sees in the photo.</li>
+<li><strong>Use only your own face and voice,</strong> or ask first, and label the video as AI when you post it.</li>
+</ul>
+</blockquote>
+<h2 id="which-free-way-should-you-use">Which free way should you use?</h2>
+<p>Use Kaggle, unless you have a Mac with 48 GB of memory. We tried the free ways in December 2026, and this is what happened.</p>
+<div class="table-wrap" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Way</th>
+<th>What's free</th>
+<th>What happened in our test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kaggle</td>
+<td>30 GPU hours a week</td>
+<td>Worked. 11 seconds took 29 minutes (best) or 12 minutes (fast), plus about 6 minutes of setup</td>
+</tr>
+<tr>
+<td>Your own Mac</td>
+<td>Everything</td>
+<td>Worked on a Mac with 48 GB of memory. 11 seconds took 52 minutes, or 24 minutes in fast mode</td>
+</tr>
+<tr>
+<td>Hugging Face Space</td>
+<td>5 GPU minutes a day</td>
+<td>Did not finish. Our 5-second video stopped at step 7 of 8</td>
+</tr>
+<tr>
+<td>Google Colab</td>
+<td>A free plan with limits</td>
+<td>Not tested. We found nobody showing this model running there for free</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 30 hours come from Kaggle's own settings screen when we used it. The 5 minutes a day is Hugging Face's published limit for free accounts (<a href="https://huggingface.co/docs/hub/spaces-zerogpu">Hugging Face</a>).</p>
+<h2 id="step-1-take-the-right-photo">Step 1: Take the right photo</h2>
+<p>The avatar copies your photo, so this step matters most.</p>
+<ol>
+<li>Hold the phone at eye level and look straight into the lens.</li>
+<li>Keep your head level. The avatar holds that pose for the whole video. Our first photo had the chin up, and the avatar stared at the ceiling from start to end.</li>
+<li>Let your teeth show, like when you talk. With a closed mouth, the AI has to make up your teeth.</li>
+<li>Use soft daylight, and keep your hands out of the picture.</li>
+</ol>
+<p><img alt="Two close-ups of the same man&#x27;s mouth. On the left, the AI gave him straight, perfect teeth because his mouth was closed in the photo. On the right, his real teeth with a small gap." src="/assets/blog/talking-ai-avatar-from-photo/teeth.webp" width="1400" height="747" loading="lazy" decoding="async"></p>
+<p><strong>Tip:</strong> film yourself talking for a minute and pick one good frame. It looks more natural than a posed smile. If there's too much room around you, <a href="https://yummyorange.com/crop-image-on-mac">crop the photo</a> so your head and shoulders fill it.</p>
+<h2 id="step-2-record-your-voice">Step 2: Record your voice</h2>
+<p>Record your voice in a quiet room, and leave about 0.4 seconds of silence before the first word. Without that gap, the lips start too late.</p>
+<p><img alt="A sound wave of the voice file. The first 0.4 seconds are flat and marked in yellow, then the voice begins." src="/assets/blog/talking-ai-avatar-from-photo/silence.webp" width="1400" height="513" loading="lazy" decoding="async"></p>
+<ul>
+<li>Save it as WAV or MP3. If you filmed yourself, you can <a href="https://yummyorange.com/video-to-mp3-on-mac">take the sound out of the video</a>.</li>
+<li>Cut away noise at the end by <a href="https://yummyorange.com/trim-audio-on-mac">trimming the audio</a>, but keep the silence at the start.</li>
+<li>Make a 3 or 4 second test first. If the face looks wrong, change the photo before you wait for the long video.</li>
+</ul>
+<h2 id="step-3-make-the-video-on-kaggle">Step 3: Make the video on Kaggle</h2>
+<p>Kaggle runs the model on its own computers, so your laptop can be old. You need a free account.</p>
+<ol>
+<li>Open the <a href="https://www.kaggle.com/code/unlockbulk/longcat-video-avatar-1-6-talking-singing-vi">LongCat Video Avatar 1.6 notebook</a> by Unlock Bulk and sign in.</li>
+<li>
+<p>Press <strong>Copy &amp; Edit</strong>. This makes your own copy.</p>
+<p><img alt="The LongCat Video Avatar 1.6 notebook page on Kaggle, with the Copy &amp; Edit button circled in red." src="/assets/blog/talking-ai-avatar-from-photo/kaggle.webp" width="1400" height="1137" loading="lazy" decoding="async"></p>
+</li>
+<li>
+<p>Verify your phone number when Kaggle asks. We had to do this before we could turn on the GPU and the internet.</p>
+</li>
+<li>In the settings on the right, set <strong>Accelerator</strong> to <strong>GPU T4 x2</strong> and turn <strong>Internet</strong> on.</li>
+<li>Press <strong>Run All</strong>. Setup took about 6 minutes for us. It downloads about 37 GB to Kaggle, not to your computer.</li>
+<li>Open the link the notebook prints at the end. That's the app where you make the video.</li>
+<li>Add your photo and your voice, then paste the prompt from below.</li>
+<li>Set the longest video length a little above your voice. It starts at 10 seconds and cuts off the rest.</li>
+<li>Pick the fast mode for a test and <strong>Best (8 steps)</strong> for the final video, then start it.</li>
+<li>Download the video and stop the session. A running session keeps using your free hours.</li>
+</ol>
+<p><strong>Check:</strong> play the video with sound. The lips should close on "m", "b" and "p".</p>
+<p>The app link works for anyone who has it while the session runs, so don't share it.</p>
+<h3 id="the-prompt-we-used">The prompt we used</h3>
+<p>Change the clothes and the room so they match your photo:</p>
+<pre><code>Close-up selfie video of a person in a plain white t-shirt, sitting in a bright room.
+The phone is at eye level. The chin stays down and the head stays level, and they look
+straight into the lens with calm open eyes. They talk to a friend in a relaxed voice,
+with small calm mouth movements. While they talk they nod, turn and tilt the head a
+little and lean in, like in a real phone video. Only the head and shoulders are visible,
+the arms stay out of view. Soft daylight, static camera, sharp focus on the face.
+</code></pre>
+<h2 id="or-run-it-on-your-mac-with-claude-code">Or run it on your Mac with Claude Code</h2>
+<p>If your Mac has 48 GB of memory, you can keep everything on your own computer. We asked Claude Code to do the setup. Keep about 30 GB of disk space free, close other big apps, and paste this into Claude Code:</p>
+<pre><code>Set up LongCat Video Avatar 1.6 on this Mac in one new folder, and make my photo talk.
+Project: https://github.com/meituan-longcat/LongCat-Video
+Small Mac version of the model: https://huggingface.co/mlx-community/LongCat-Video-Avatar-1.6-q4
+Mac code that uses less memory: https://huggingface.co/SarthakRawool/LongCat-Video-Avatar-1.6-MLX-8bit-LowMem
+That code expects the 8-bit files, so change it to read the 4-bit files.
+My photo: PATH/photo.png
+My voice: PATH/voice.wav
+First check how much memory I have and tell me if it will fit.
+Then make a 3.7 second test and show it to me before the long video.
+</code></pre>
+<p>Replace the two PATH lines with your own files.</p>
+<h2 id="what-to-do-if-it-looks-wrong">What to do if it looks wrong</h2>
+<p>Most problems come from the photo or the start of the sound.</p>
+<div class="table-wrap" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fake, perfect teeth</td>
+<td>Use a photo where your real teeth show</td>
+</tr>
+<tr>
+<td>Lips start late</td>
+<td>Add 0.4 seconds of silence before the voice</td>
+</tr>
+<tr>
+<td>Looks up or down the whole time</td>
+<td>Use a photo with a level head</td>
+</tr>
+<tr>
+<td>Mouth moves too much</td>
+<td>Use Best (8 steps), not the fast mode</td>
+</tr>
+<tr>
+<td>A hand pops up</td>
+<td>Crop the photo tighter, or try another seed number</td>
+</tr>
+<tr>
+<td>The end is cut off</td>
+<td>Raise the longest video length</td>
+</tr>
+<tr>
+<td>Looks a bit soft</td>
+<td>It's made at 480p, so make it bigger afterwards with an upscaler</td>
+</tr>
+</tbody>
+</table></div>
+<p>Even a good result isn't perfect. In our clip, the head moves less than a real person's, and the mouth is a little too fast.</p>
+<h2 id="how-does-it-get-the-lips-right">How does it get the lips right?</h2>
+<p>LongCat listens to your voice and draws 25 new pictures of you for every second. It draws the whole face each time, not only the mouth, so the cheeks and the chin move with the lips. That's why it needs so much memory and time.</p>
+<p>The code and the model are both under the MIT license (<a href="https://github.com/meituan-longcat/LongCat-Video">GitHub</a>; <a href="https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6">Hugging Face</a>), which allows business use too.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-it-really-free">Is it really free?</h3>
+<p>Yes. We paid $0 on Kaggle and $0 on our own Mac. On Kaggle you pay with time: the free hours run out for the week, and you wait about half an hour for 11 seconds in best quality.</p>
+<h3 id="can-it-run-on-a-mac-with-16-gb-of-memory">Can it run on a Mac with 16 GB of memory?</h3>
+<p>We wouldn't try it. It used about 30 GB on our Mac, so 16 GB is far too little. Use Kaggle instead.</p>
+<h3 id="can-i-make-an-avatar-of-someone-else">Can I make an avatar of someone else?</h3>
+<p>Only if they said yes. A video of a person saying words they never said can hurt them, and many apps have rules against it.</p>
+<h3 id="do-i-need-to-tell-people-its-ai">Do I need to tell people it's AI?</h3>
+<p>Yes, tell them. Instagram, TikTok and YouTube all have an AI label for realistic videos like this one. Turn it on when you post.</p>
+<h2 id="the-bottom-line">The bottom line</h2>
+<p>Take one level photo with your teeth showing, record your voice with a short silence at the start, and let Kaggle do the heavy work. Test 3 or 4 seconds first, then make the long one.</p>
+<p>Related guides:</p>
+<ul>
+<li><a href="https://yummyorange.com/crop-image-on-mac">Crop an image on a Mac</a>, to get your photo ready</li>
+<li><a href="https://yummyorange.com/trim-audio-on-mac">Trim audio on a Mac</a>, to clean up your voice file</li>
+<li><a href="https://yummyorange.com/compress-files-on-mac">Compress files on a Mac</a>, to make the finished video smaller</li>
+</ul>
+<hr>
+<p><strong>About this guide.</strong> Written by the YummyOrange Team at Epoxlab LLC, who make YummyOrange. The steps, times and pictures come from our own runs on 29 December 2026. Drafted with AI (Anthropic’s Claude). LongCat is made by Meituan, and we're not connected to Meituan, Kaggle or the notebook's author. <a href="https://yummyorange.com/about#how-we-write">How the YummyOrange Team writes and checks guides</a>. Spotted a mistake? <a href="https://github.com/furqan4545/yummyorange/issues">Report it on GitHub</a>.</p><!--bs-body:end-->
+<footer class="post-footer"><span>Published at <a href="https://yummyorange.com" data-bs-generated="1">YummyOrange</a></span><span>2026-12-29 &middot; YummyOrange Team</span></footer>
+</article>
+</main>
+<footer class="yo-foot"><div class="yo-foot-in"><nav aria-label="Footer"><a href="/">YummyOrange</a><a href="/guides">Guides</a><a href="/release-notes">Release notes</a><a href="/about">About</a><a href="/privacy">Privacy policy</a><a href="https://github.com/furqan4545/yummyorange">GitHub</a></nav><nav aria-label="Compare"><span class="yo-foot-label">Compare</span><a href="/tangerine-vs-yummyorange">Tangerine vs YummyOrange</a><a href="/tangerine-alternative">Tangerine alternatives</a><a href="/permute-alternative">Permute alternatives</a><a href="/best-free-file-converter-for-mac">Best free converters</a></nav><p>© 2026 <a href="https://epoxlab.com">Epoxlab LLC</a>, maker of YummyOrange. Mac and macOS are trademarks of Apple Inc.</p></div></footer>
+</body>
+</html>

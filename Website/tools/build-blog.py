@@ -11,6 +11,7 @@ After rendering, the page is adjusted only where the site needs it:
 - Images move to /assets/blog/<slug>/, since every page sits at the site root (the renderer assumes <canonical>/hero.jpg).
 - app-demo.gif becomes the app's real looping MP4 (/assets/guides/<slug>.mp4), app-demo-<other>.gif another guide's loop,
   app-still.webp the existing still.
+- An image that is an .mp4 becomes a player with sound; its poster is the .webp of the same name.
 - Body images get lazy loading and their pixel size, as claude-blog's reviewer asked.
 - A site bar (home, Guides, Get the app) goes above the article and a site footer (with the Compare links) below it.
 - The BlogPosting's author and publisher become the YummyOrange Team Organization, and a BreadcrumbList is added.
@@ -35,6 +36,8 @@ SITE = "https://yummyorange.com"
 RENDER = pathlib.Path.home() / ".claude/scripts/blog_render.py"
 IMG_EXT = (".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".avif")
 EXTRA_CSS = ("<style>.yo-demo{margin:1.75rem 0}.yo-demo video{display:block;width:100%;height:auto;border-radius:12px}"
+             ".yo-clip{margin:1.75rem 0}.yo-clip video{display:block;width:auto;height:auto;max-width:100%;max-height:min(620px,80vh);"
+             "margin-inline:auto;border-radius:12px;background:#000}"
              ".hero figcaption{padding:.55rem .9rem;font-size:.8125rem;line-height:1.45;color:var(--muted)}"
              ".hero figcaption a{color:inherit}"
              "article img[src*='/meme-']{display:block;width:auto;max-width:100%;max-height:min(560px,80vh);margin-inline:auto}"
@@ -56,6 +59,7 @@ EXTRA_CSS = ("<style>.yo-demo{margin:1.75rem 0}.yo-demo video{display:block;widt
              ".yo-foot nav a:hover{color:var(--text);text-decoration:underline}"
              ".yo-foot .yo-foot-label{display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-weight:600}"
              ".yo-foot p{margin:1rem 0 0;font-size:.8125rem}.yo-foot p a{color:inherit}"
+             "@media (max-width:600px){article pre code{white-space:pre-wrap;overflow-wrap:anywhere}}"
              "@media (max-width:420px){.yo-bar-in{padding:0 1rem}.yo-bar a.yo-nav{padding:0 10px}}</style>")
 
 # Pages that compare YummyOrange with other apps: listed in every article's footer
@@ -215,6 +219,16 @@ def build(slug):
                 sys.exit(f"{slug}: no /assets/guides/{loop}.mp4 for {name}")
             return (f'<figure class="yo-demo"><video src="/assets/guides/{loop}.mp4" width="800" height="500" autoplay muted '
                     f'loop playsinline preload="metadata" aria-label="{alt}"></video></figure>')
+        if name.endswith(".mp4") and "/" not in name:
+            for f in (src / name, (src / name).with_suffix(".webp")):
+                if not f.exists():
+                    sys.exit(f"{slug}: {f.name} is missing from blog/{slug}/")
+                shutil.copy2(f, assets / f.name)
+            with Image.open((src / name).with_suffix(".webp")) as im:
+                size = f'width="{im.width}" height="{im.height}"'
+            url = f"/assets/blog/{slug}/{name}"
+            return (f'<figure class="yo-clip"><video src="{url}" poster="{url[:-4]}.webp" {size} controls playsinline '
+                    f'preload="none" aria-label="{alt}"></video></figure>')
         if name == "app-still.webp":
             path, url = PUBLIC / "assets/guides" / f"{slug}.webp", f"/assets/guides/{slug}.webp"
         elif "://" in name or name.startswith("/"):
@@ -233,7 +247,7 @@ def build(slug):
                 size = f' width="{im.width}" height="{im.height}"'
         return f'<img alt="{alt}" src="{url}"{size} loading="lazy" decoding="async">'
 
-    page = re.sub(r'<p>(<img\b[^>]*src="app-demo(?:-[a-z0-9-]+)?\.gif"[^>]*>)</p>', r"\1", page)
+    page = re.sub(r'<p>(<img\b[^>]*src="(?:app-demo(?:-[a-z0-9-]+)?\.gif|[a-z0-9-]+\.mp4)"[^>]*>)</p>', r"\1", page)
     page = re.sub(r'<img\b(?![^>]*fetchpriority)[^>]*>', image, page)
     page = schema(page, slug)
     page = page.replace("</head>", faq_ld(page) + EXTRA_CSS + "\n</head>", 1)
