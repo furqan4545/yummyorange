@@ -1916,6 +1916,15 @@ GUIDES = [
         "updated": "2026-12-29",
         "related": ["crop-image-on-mac", "trim-audio-on-mac", "compress-files-on-mac"],
     },
+    {
+        "slug": "edit-video-with-claude", "group": "AI",
+        "title": "Edit a talking video with Claude, free skill – YummyOrange",
+        "desc": "Give Claude your raw talking video and get back a finished vertical reel, with cuts, captions and a clean voice.",
+        "h1": "Edit a talking video with Claude",
+        "tile": "Edit a video with Claude",
+        "updated": "2027-01-01",
+        "related": ["trim-video-on-mac", "compress-video-for-email-on-mac", "talking-ai-avatar-from-photo"],
+    },
 ]
 BY_SLUG = {g["slug"]: g for g in GUIDES}
 
