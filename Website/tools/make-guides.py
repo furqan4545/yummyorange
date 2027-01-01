@@ -1925,6 +1925,15 @@ GUIDES = [
         "updated": "2027-01-01",
         "related": ["trim-video-on-mac", "compress-video-for-email-on-mac", "talking-ai-avatar-from-photo"],
     },
+    {
+        "slug": "pattern-interrupt-shots", "group": "Video and audio",
+        "title": "30 pattern interrupt shots for Reels, free list – YummyOrange",
+        "desc": "30 places to put your phone so people stop scrolling, with how to film each one and a line to put on screen.",
+        "h1": "30 pattern interrupt shots for Reels",
+        "tile": "30 shots for Reels",
+        "updated": "2027-01-01",
+        "related": ["edit-video-with-claude", "crop-video-on-mac", "trim-video-on-mac"],
+    },
 ]
 BY_SLUG = {g["slug"]: g for g in GUIDES}
 
