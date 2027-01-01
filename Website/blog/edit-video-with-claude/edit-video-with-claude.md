@@ -3,7 +3,7 @@ title: "How to Edit a Talking Video with Claude (Free Skill)"
 description: "Give Claude your raw talking video and get back a finished vertical reel. How to install the free skill, what to give Claude, and prompts to copy."
 date: "2027-01-01"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/blog/edit-video-with-claude"
+canonical: "https://yummyorange.com/edit-video-with-claude"
 slug: "edit-video-with-claude"
 site_name: "YummyOrange"
 lang: "en"
@@ -186,9 +186,9 @@ Install the skill once. After that, film, drop the video in a folder, and say "e
 
 Related guides:
 
-- [Trim a video on a Mac](https://yummyorange.com/blog/trim-video-on-mac), for a quick cut without Claude
-- [Compress a video for email](https://yummyorange.com/blog/compress-video-for-email-on-mac), if the finished file is too big
-- [Make a talking AI avatar](https://yummyorange.com/blog/talking-ai-avatar-from-photo), if you don't want to be on camera
+- [Trim a video on a Mac](https://yummyorange.com/trim-video-on-mac), for a quick cut without Claude
+- [Compress a video for email](https://yummyorange.com/compress-video-for-email-on-mac), if the finished file is too big
+- [Make a talking AI avatar](https://yummyorange.com/talking-ai-avatar-from-photo), if you don't want to be on camera
 
 ---
 

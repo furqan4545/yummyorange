@@ -3,7 +3,7 @@ title: "How to Transfer Photos from iPhone to Mac (5 Free Ways)"
 description: "Transfer photos from iPhone to Mac with AirDrop for a few, a cable and Photos or Image Capture for many, or iCloud Photos for all. Steps and fixes."
 date: "2026-12-07"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/blog/transfer-photos-from-iphone-to-mac"
+canonical: "https://yummyorange.com/transfer-photos-from-iphone-to-mac"
 slug: "transfer-photos-from-iphone-to-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -143,7 +143,7 @@ Copy photos on your iPhone and they hang on your Mac's Clothesline, the line of 
 - **You tapped Don't Trust:** on the iPhone, go to **Settings > General > Transfer or Reset iPhone > Reset > Reset Location & Privacy**, then plug it in again ([Apple Support](https://support.apple.com/en-us/109054)).
 - **AirDrop can't see the Mac:** turn on Wi-Fi and Bluetooth on both, come closer, and set the Mac's AirDrop to **Contacts Only** or **Everyone**. A VPN that blocks local networking can get in the way, Apple warns. Still stuck? Restart both.
 - **The Mac is short on space:** import with Image Capture straight to an external drive, or turn on **Optimize Mac Storage** in iCloud Photos.
-- **HEIC photos won't open on a Windows PC:** [convert HEIC to JPG on a Mac](https://yummyorange.com/blog/heic-to-jpg-on-mac) first. For iPhone videos, see [why iPhone videos won't play on Windows](https://yummyorange.com/blog/iphone-video-wont-play-on-windows).
+- **HEIC photos won't open on a Windows PC:** [convert HEIC to JPG on a Mac](https://yummyorange.com/heic-to-jpg-on-mac) first. For iPhone videos, see [why iPhone videos won't play on Windows](https://yummyorange.com/iphone-video-wont-play-on-windows).
 
 ## FAQ
 
@@ -169,13 +169,13 @@ The same way. Photos, Image Capture and AirDrop come with every Mac.
 
 ### Can I transfer videos from an iPhone to a Mac the same way?
 
-Yes. AirDrop, Photos, Image Capture and iCloud Photos all move videos too. Only want part of one? [Trim or cut it on the Mac](https://yummyorange.com/blog/trim-video-on-mac). Too big to email after that? See [compress a video for email](https://yummyorange.com/blog/compress-video-for-email-on-mac).
+Yes. AirDrop, Photos, Image Capture and iCloud Photos all move videos too. Only want part of one? [Trim or cut it on the Mac](https://yummyorange.com/trim-video-on-mac). Too big to email after that? See [compress a video for email](https://yummyorange.com/compress-video-for-email-on-mac).
 
 ## Next steps
 
-- [Remove location data](https://yummyorange.com/blog/remove-metadata-on-mac) from photos before you share them.
-- [Crop a photo on a Mac](https://yummyorange.com/blog/crop-image-on-mac) or [resize it](https://yummyorange.com/blog/resize-images-on-mac) for the web.
-- [Pick a free photo editor for Mac](https://yummyorange.com/blog/best-free-photo-editor-for-mac).
+- [Remove location data](https://yummyorange.com/remove-metadata-on-mac) from photos before you share them.
+- [Crop a photo on a Mac](https://yummyorange.com/crop-image-on-mac) or [resize it](https://yummyorange.com/resize-images-on-mac) for the web.
+- [Pick a free photo editor for Mac](https://yummyorange.com/best-free-photo-editor-for-mac).
 
 *Steps follow Apple's Mac, iPhone, Photos and Image Capture guides for macOS Golden Gate (27) and iOS 27, as of December 2026.*
 

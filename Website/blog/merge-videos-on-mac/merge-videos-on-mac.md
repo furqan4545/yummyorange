@@ -3,7 +3,7 @@ title: "How to Merge Videos on a Mac: Combine Clips for Free"
 description: "Merge videos on a Mac for free with QuickTime's Add Clip to End, iMovie, Terminal or one drag in a free app. Plus clip order, black bars and quality."
 date: "2026-12-07"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/blog/merge-videos-on-mac"
+canonical: "https://yummyorange.com/merge-videos-on-mac"
 slug: "merge-videos-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-07"
 
 To merge videos on a Mac, open the first clip in QuickTime Player and choose **View > Show Clips**. With nothing selected, choose **Edit > Add Clip to End**, pick the next clip and click **Choose media** ([Apple](https://support.apple.com/guide/quicktime-player/qtp00386594f/mac)). Repeat for each clip, click **Done**, then save with **File > Export As**. QuickTime comes with macOS, so there's nothing to install or upload.
 
-These steps are for macOS Golden Gate (27), the newest version in Apple's QuickTime guide. Want the opposite? See [how to split a video into parts](https://yummyorange.com/blog/split-video-into-parts-on-mac).
+These steps are for macOS Golden Gate (27), the newest version in Apple's QuickTime guide. Want the opposite? See [how to split a video into parts](https://yummyorange.com/split-video-into-parts-on-mac).
 
 > **Key Takeaways**
 >
@@ -51,7 +51,7 @@ QuickTime adds whole movies to the one you have open ([Apple](https://support.ap
 - **Add to the start:** hold Option and choose **Edit > Add Clip to Beginning**.
 - **Add to the middle:** select a clip in the strip, then choose **Edit > Insert Clip After Selection**.
 - **Wrong order?** Drag clips in the strip before you click Done.
-- **No MP4:** Apple says QuickTime "doesn't export movies as MP4 videos." Need one? [Convert the MOV to MP4](https://yummyorange.com/blog/mov-to-mp4-on-mac).
+- **No MP4:** Apple says QuickTime "doesn't export movies as MP4 videos." Need one? [Convert the MOV to MP4](https://yummyorange.com/mov-to-mp4-on-mac).
 - **Smaller file:** at 4K and 1080p, choose Smaller File Size (HEVC). Greater Compatibility (H.264) plays on more devices.
 
 ## Method 2: Merge clips in iMovie
@@ -68,7 +68,7 @@ iMovie is free in the Mac App Store. Version 10.4.6 needs macOS 26.6 or later an
 
 - **Shapes:** Apple says that if you add 4:3 video to a 16:9 project, iMovie "automatically crops the video to fit the full 16:9 frame." Check the edges of any clip with a different shape.
 - **MP4:** Apple says you "can export your iMovie video as an MP4."
-- **Want more than joining?** Compare iMovie with the other [free video editors for Mac](https://yummyorange.com/blog/best-free-video-editor-for-mac).
+- **Want more than joining?** Compare iMovie with the other [free video editors for Mac](https://yummyorange.com/best-free-video-editor-for-mac).
 
 ## Method 3: Merge videos in one drag with a free app
 
@@ -147,12 +147,12 @@ We joined two short clips made for this page (4 s and 3.5 s, AAC sound) with the
 ## Something went wrong?
 
 - **Clips in the wrong order:** in QuickTime or iMovie, drag them into place. With the free app, delete the merged file, number the clip names and merge again.
-- **Black bars:** your clips have different shapes. In the free app, the result takes the first clip's shape, so put a clip of the shape you want first, or [crop the clips](https://yummyorange.com/blog/crop-video-on-mac) to one shape before you merge.
+- **Black bars:** your clips have different shapes. In the free app, the result takes the first clip's shape, so put a clip of the shape you want first, or [crop the clips](https://yummyorange.com/crop-video-on-mac) to one shape before you merge.
 - **Merge isn't on the wheel:** drag two or more files, all videos or all sounds. A video plus an MP3 isn't offered.
 - **"Read-only" message:** the app saves next to the first clip. Move the clips to a folder you can write to, such as Movies.
-- **Need MP4, got MOV:** QuickTime only exports .mov. Export from iMovie as MP4, or [convert MOV to MP4](https://yummyorange.com/blog/mov-to-mp4-on-mac).
-- **Too big to send:** [shrink the video for email](https://yummyorange.com/blog/compress-video-for-email-on-mac).
-- **Extra footage at the start or end:** [trim the video](https://yummyorange.com/blog/trim-video-on-mac) before or after merging.
+- **Need MP4, got MOV:** QuickTime only exports .mov. Export from iMovie as MP4, or [convert MOV to MP4](https://yummyorange.com/mov-to-mp4-on-mac).
+- **Too big to send:** [shrink the video for email](https://yummyorange.com/compress-video-for-email-on-mac).
+- **Extra footage at the start or end:** [trim the video](https://yummyorange.com/trim-video-on-mac) before or after merging.
 
 ## FAQ
 
@@ -174,9 +174,9 @@ QuickTime, iMovie, ffmpeg and the free app add no watermark. Kapwing's free plan
 
 ## Next steps
 
-- [Split a video into parts](https://yummyorange.com/blog/split-video-into-parts-on-mac), the opposite job.
-- [Trim a video](https://yummyorange.com/blog/trim-video-on-mac) to cut the start or end.
-- [Trim an audio file](https://yummyorange.com/blog/trim-audio-on-mac) before you join voice memos.
+- [Split a video into parts](https://yummyorange.com/split-video-into-parts-on-mac), the opposite job.
+- [Trim a video](https://yummyorange.com/trim-video-on-mac) to cut the start or end.
+- [Trim an audio file](https://yummyorange.com/trim-audio-on-mac) before you join voice memos.
 
 *Steps follow Apple's QuickTime Player guide for macOS Golden Gate (27) and its iMovie guide for iMovie 10.4.6, as of December 2026.*
 

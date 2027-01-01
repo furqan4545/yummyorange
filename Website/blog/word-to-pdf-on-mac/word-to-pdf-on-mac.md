@@ -3,7 +3,7 @@ title: "How to Convert Word to PDF on Mac (Even Without Word)"
 description: "Convert Word to PDF on a Mac with File > Save As > PDF in Word, or free in Pages if you have no Word. PowerPoint and Excel too, with steps for each."
 date: "2026-12-07"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/blog/word-to-pdf-on-mac"
+canonical: "https://yummyorange.com/word-to-pdf-on-mac"
 slug: "word-to-pdf-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-07"
 
 To convert a Word document to PDF on a Mac, open it in Word, choose **File > Save As**, set **File Format** to **PDF** and click **Export** ([Microsoft](https://support.microsoft.com/en-us/office/save-or-convert-to-pdf-on-your-mac-aa183751-1f09-4b8b-88a4-099a0c7528da)). No Word? Drag the file onto the Pages icon and choose **File > Export To > PDF** ([Apple](https://support.apple.com/guide/pages/export-to-word-pdf-or-another-file-format-tance1161f26/mac)). Pages comes free with every new Mac ([Apple](https://support.apple.com/en-us/125029)).
 
-These steps are for macOS Golden Gate (27). Apple's Mac guide shows the same Print menu on Tahoe (26) and Sequoia (15). Microsoft's Word and Excel steps cover Microsoft 365, 2024 and 2021 for Mac. Other formats? See [how to convert files on a Mac](https://yummyorange.com/blog/convert-files-on-mac).
+These steps are for macOS Golden Gate (27). Apple's Mac guide shows the same Print menu on Tahoe (26) and Sequoia (15). Microsoft's Word and Excel steps cover Microsoft 365, 2024 and 2021 for Mac. Other formats? See [how to convert files on a Mac](https://yummyorange.com/convert-files-on-mac).
 
 > **Key Takeaways**
 >
@@ -179,7 +179,7 @@ Online converters upload your file first. Here's what their own pages said on De
 - **Fonts look different:** this Mac lacks the document's fonts. In Pages, choose **Format > Font > Replace Fonts**, or make the PDF in Word on a Mac that has them.
 - **A private sheet showed up:** the free app prints hidden sheets. Delete them in a copy, then convert the copy.
 - **Letterhead or footer gone:** the free app doesn't keep headers or footers. Use Word's Save As.
-- **Need to edit it again:** keep the Word file. Lost it? [Convert the PDF back to Word](https://yummyorange.com/blog/pdf-to-word-on-mac).
+- **Need to edit it again:** keep the Word file. Lost it? [Convert the PDF back to Word](https://yummyorange.com/pdf-to-word-on-mac).
 
 ## FAQ
 
@@ -209,10 +209,10 @@ They upload your file. Adobe deletes it unless you sign in to save it; iLovePDF 
 
 ## Next steps
 
-- [Merge the PDFs into one](https://yummyorange.com/blog/merge-pdf-on-mac) to send a single file.
-- [Sign the PDF](https://yummyorange.com/blog/sign-pdf-on-mac) before you send it back.
-- [Password protect the PDF](https://yummyorange.com/blog/password-protect-pdf-on-mac) if it holds private details.
-- [Shrink it under 1 MB](https://yummyorange.com/blog/compress-pdf-to-1mb-on-mac) for an upload form.
+- [Merge the PDFs into one](https://yummyorange.com/merge-pdf-on-mac) to send a single file.
+- [Sign the PDF](https://yummyorange.com/sign-pdf-on-mac) before you send it back.
+- [Password protect the PDF](https://yummyorange.com/password-protect-pdf-on-mac) if it holds private details.
+- [Shrink it under 1 MB](https://yummyorange.com/compress-pdf-to-1mb-on-mac) for an upload form.
 
 *Steps follow Microsoft's Word, PowerPoint and Excel for Mac help and Apple's Pages, Keynote, Numbers, TextEdit and Mac User Guides, as of December 2026.*
 

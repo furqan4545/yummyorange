@@ -3,7 +3,7 @@ title: "JPG to PDF on Mac: Combine Images Into One PDF for Free"
 description: "Combine JPGs into one PDF on a Mac with Finder's built-in Create PDF, use Preview to reorder pages or add a password, and fix HEIC photos and big files."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/blog/jpg-to-pdf-on-mac"
+canonical: "https://yummyorange.com/jpg-to-pdf-on-mac"
 slug: "jpg-to-pdf-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-05"
 
 Your Mac turns JPGs into one PDF with nothing to install. In Finder, **select the pictures, Control-click and choose Quick Actions > Create PDF**. The pages follow the order you selected the files ([Apple Mac User Guide](https://support.apple.com/guide/mac-help/mchl21ac2368/mac)).
 
-Converting other files too? See [how to convert any file on a Mac](https://yummyorange.com/blog/convert-files-on-mac).
+Converting other files too? See [how to convert any file on a Mac](https://yummyorange.com/convert-files-on-mac).
 
 > **Key Takeaways**
 >
@@ -67,7 +67,7 @@ Preview shows the pictures as thumbnails you can drag into order, then saves the
 
 **Check:** page through the print preview before you save. Every picture should be there, the right way up.
 
-- **Add a password:** in the Save as PDF window, click **Security Options** to require a password to open, copy or print the PDF ([Apple Mac User Guide](https://support.apple.com/guide/mac-help/save-a-document-as-a-pdf-on-mac-mchlp1531/mac)). More ways: [password-protect a PDF on a Mac](https://yummyorange.com/blog/password-protect-pdf-on-mac).
+- **Add a password:** in the Save as PDF window, click **Security Options** to require a password to open, copy or print the PDF ([Apple Mac User Guide](https://support.apple.com/guide/mac-help/save-a-document-as-a-pdf-on-mac-mchlp1531/mac)). More ways: [password-protect a PDF on a Mac](https://yummyorange.com/password-protect-pdf-on-mac).
 
 ## Method 3: Drag and drop with a free app
 
@@ -101,7 +101,7 @@ Drag the pictures, press Command, drop on Make PDF. That's the whole job in Yumm
 
 iPhone photos are often HEIC, not JPG. Apple says HEIF photos use less storage space at the same visual quality ([Apple](https://support.apple.com/en-us/116944), December 2025).
 
-- **Apple doesn't list which file types Create PDF accepts.** If it isn't offered for your photos, [convert HEIC to JPG](https://yummyorange.com/blog/heic-to-jpg-on-mac) first, or use Method 3, which takes HEIC.
+- **Apple doesn't list which file types Create PDF accepts.** If it isn't offered for your photos, [convert HEIC to JPG](https://yummyorange.com/heic-to-jpg-on-mac) first, or use Method 3, which takes HEIC.
 - **Shoot JPG from now on:** on the iPhone, open **Settings > Camera > Formats** and tap **Most Compatible** (new photos only).
 
 ## Make the PDF small enough to email
@@ -117,8 +117,8 @@ Shrink the PDF in Preview ([Apple Preview User Guide](https://support.apple.com/
 
 **Check:** zoom in on a page. Apple warns: "When compressed, the PDF may be of lower quality than the original."
 
-- **Need an exact size, like 1 MB?** See [compress a PDF to 1 MB on a Mac](https://yummyorange.com/blog/compress-pdf-to-1mb-on-mac). In the drag-and-drop app, **Compress to…** shrinks a file to a size in MB.
-- **Smaller pictures, smaller PDF:** [resize the images](https://yummyorange.com/blog/resize-images-on-mac) before you combine them.
+- **Need an exact size, like 1 MB?** See [compress a PDF to 1 MB on a Mac](https://yummyorange.com/compress-pdf-to-1mb-on-mac). In the drag-and-drop app, **Compress to…** shrinks a file to a size in MB.
+- **Smaller pictures, smaller PDF:** [resize the images](https://yummyorange.com/resize-images-on-mac) before you combine them.
 
 ## Why skip online JPG to PDF sites?
 
@@ -134,16 +134,16 @@ No. Finder's Create PDF and Preview come with macOS, cost nothing and make the P
 
 ### Can I put several photos on one page?
 
-The steps above give each picture its own page. For several on one page, [make a photo collage](https://yummyorange.com/blog/make-photo-collage-on-mac) first, then turn the collage into a PDF.
+The steps above give each picture its own page. For several on one page, [make a photo collage](https://yummyorange.com/make-photo-collage-on-mac) first, then turn the collage into a PDF.
 
 ### How do I get the JPGs back out of a PDF?
 
-That's the reverse job. See [convert a PDF to JPG on a Mac, every page](https://yummyorange.com/blog/pdf-to-jpg-on-mac).
+That's the reverse job. See [convert a PDF to JPG on a Mac, every page](https://yummyorange.com/pdf-to-jpg-on-mac).
 
 ## Next steps
 
-- [Remove location data](https://yummyorange.com/blog/remove-metadata-on-mac) from your photos before you share the originals.
-- [Convert WebP to JPG](https://yummyorange.com/blog/webp-to-jpg-on-mac) for pictures saved from the web.
+- [Remove location data](https://yummyorange.com/remove-metadata-on-mac) from your photos before you share the originals.
+- [Convert WebP to JPG](https://yummyorange.com/webp-to-jpg-on-mac) for pictures saved from the web.
 
 ---
 

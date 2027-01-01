@@ -3,7 +3,7 @@ title: "How to Remove Audio from a Video on a Mac: 4 Free Ways"
 description: "Remove audio from a video on a Mac with QuickTime, iMovie, a free drag-and-drop app or one ffmpeg command, and see which ways keep MP4 and full quality."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/blog/remove-audio-from-video-on-mac"
+canonical: "https://yummyorange.com/remove-audio-from-video-on-mac"
 slug: "remove-audio-from-video-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -44,8 +44,8 @@ QuickTime Player comes with macOS. Use it for a one-off when a .mov file is fine
 
 **Check:** play the exported .mov. The picture runs in silence.
 
-- **.mov only.** Apple says "QuickTime Player doesn't export movies as MP4 videos" ([Apple](https://support.apple.com/guide/quicktime-player/export-movies-qtp20e395859/mac)). Need MP4? [Convert the MOV to MP4](https://yummyorange.com/blog/mov-to-mp4-on-mac).
-- Sending it to a Windows PC? Greater Compatibility (H.264) is the safer pick. See [why iPhone videos won't play on Windows](https://yummyorange.com/blog/iphone-video-wont-play-on-windows).
+- **.mov only.** Apple says "QuickTime Player doesn't export movies as MP4 videos" ([Apple](https://support.apple.com/guide/quicktime-player/export-movies-qtp20e395859/mac)). Need MP4? [Convert the MOV to MP4](https://yummyorange.com/mov-to-mp4-on-mac).
+- Sending it to a Windows PC? Greater Compatibility (H.264) is the safer pick. See [why iPhone videos won't play on Windows](https://yummyorange.com/iphone-video-wont-play-on-windows).
 - QuickTime won't offer a size bigger than the original, so pick the video's own resolution.
 - No export options showing? Apple says the movie may be copy-protected.
 - Apple doesn't say whether the export changes picture quality.
@@ -147,7 +147,7 @@ Barely. The picture holds almost all the data. These figures are our math from Y
 
 *Source: [YouTube Help, recommended upload encoding settings](https://support.google.com/youtube/answer/1722171). Our math, not a measurement of your file.*
 
-Need a smaller file? [Compress the video](https://yummyorange.com/blog/compress-video-for-email-on-mac) instead.
+Need a smaller file? [Compress the video](https://yummyorange.com/compress-video-for-email-on-mac) instead.
 
 ## FAQ
 
@@ -157,11 +157,11 @@ Not with a stream copy. ffmpeg's `-c copy` and the drag-and-drop app copy the pi
 
 ### Can I mute just one part of a video?
 
-QuickTime's Remove Audio, ffmpeg's `-an` and the app's Mute all drop every second of sound. To hide a few words, [bleep them out](https://yummyorange.com/blog/bleep-out-words-in-video-on-mac). To lose a whole section, [trim it out](https://yummyorange.com/blog/trim-video-on-mac).
+QuickTime's Remove Audio, ffmpeg's `-an` and the app's Mute all drop every second of sound. To hide a few words, [bleep them out](https://yummyorange.com/bleep-out-words-in-video-on-mac). To lose a whole section, [trim it out](https://yummyorange.com/trim-video-on-mac).
 
 ### How do I keep only the audio instead?
 
-In QuickTime, choose **File > Export As > Audio Only** for an AAC file ([Apple](https://support.apple.com/guide/quicktime-player/export-movies-qtp20e395859/mac)). For MP3, see [convert a video to MP3 on a Mac](https://yummyorange.com/blog/video-to-mp3-on-mac).
+In QuickTime, choose **File > Export As > Audio Only** for an AAC file ([Apple](https://support.apple.com/guide/quicktime-player/export-movies-qtp20e395859/mac)). For MP3, see [convert a video to MP3 on a Mac](https://yummyorange.com/video-to-mp3-on-mac).
 
 ### Can I mute a video that's already on YouTube?
 
@@ -169,9 +169,9 @@ If it has a copyright claim, yes. YouTube Studio's Erase song can mute "just the
 
 ## More video fixes
 
-- [Blur part of a video on a Mac](https://yummyorange.com/blog/blur-part-of-video-on-mac)
-- [Crop a video on a Mac](https://yummyorange.com/blog/crop-video-on-mac)
-- [Speed up a video on a Mac](https://yummyorange.com/blog/speed-up-video-on-mac)
+- [Blur part of a video on a Mac](https://yummyorange.com/blur-part-of-video-on-mac)
+- [Crop a video on a Mac](https://yummyorange.com/crop-video-on-mac)
+- [Speed up a video on a Mac](https://yummyorange.com/speed-up-video-on-mac)
 
 *Steps checked against Apple's QuickTime Player, iMovie and Photos guides, the ffmpeg documentation and YouTube Help in December 2026.*
 

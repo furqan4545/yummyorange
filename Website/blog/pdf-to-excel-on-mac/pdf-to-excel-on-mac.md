@@ -3,7 +3,7 @@ title: "How to Convert a PDF to Excel on a Mac (Free, Even Scans)"
 description: "Convert a PDF to Excel on a Mac: copy table columns in Preview for free, or drag the whole PDF onto a free offline app that reads scans too."
 date: "2026-12-07"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/blog/pdf-to-excel-on-mac"
+canonical: "https://yummyorange.com/pdf-to-excel-on-mac"
 slug: "pdf-to-excel-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-07"
 
 To convert a PDF to Excel on a Mac without a converter, copy the table one column at a time. In Preview, choose **Tools > Text Selection**, hold **Option** and drag down a column, then paste it into Numbers or Excel. Apple says Option-drag "is useful for copying a column in a table" ([Apple Preview User Guide](https://support.apple.com/guide/preview/prvw1020/mac)). Preview can't save a PDF as Excel: its export formats stop at HEIC, JPEG, JPEG-2000, OpenEXR, PDF, PNG and TIFF ([Apple](https://support.apple.com/guide/preview/convert-image-file-types-prvw1012/mac)).
 
-These steps are for macOS Golden Gate (27), checked in December 2026. Need a Word file instead? See [how to convert a PDF to Word on a Mac](https://yummyorange.com/blog/pdf-to-word-on-mac).
+These steps are for macOS Golden Gate (27), checked in December 2026. Need a Word file instead? See [how to convert a PDF to Word on a Mac](https://yummyorange.com/pdf-to-word-on-mac).
 
 > **Key Takeaways**
 >
@@ -115,7 +115,7 @@ Adobe, Smallpdf and iLovePDF convert PDFs to Excel in a browser. All three uploa
 
 *Sources: [Adobe](https://www.adobe.com/acrobat/online/pdf-to-excel.html), [Smallpdf](https://smallpdf.com/pdf-to-excel), iLovePDF's [tool](https://www.ilovepdf.com/pdf_to_excel), [pricing](https://www.ilovepdf.com/pricing) and [security](https://www.ilovepdf.com/help/security) pages.*
 
-- **Bank statements, pay slips, medical bills:** keep them offline with Methods 1 to 3. Fake converter sites exist too. Read [is it safe to convert a PDF online?](https://yummyorange.com/blog/pdf-to-word-on-mac#is-it-safe-to-convert-a-pdf-online) first.
+- **Bank statements, pay slips, medical bills:** keep them offline with Methods 1 to 3. Fake converter sites exist too. Read [is it safe to convert a PDF online?](https://yummyorange.com/pdf-to-word-on-mac#is-it-safe-to-convert-a-pdf-online) first.
 - **Prefer open source?** Tabula is a free download that exports CSV or Excel, but "only works on text-based PDFs, not scanned documents" ([Tabula](https://tabula.technology/)). Its last release, 1.2.1, came out in June 2018 ([GitHub](https://github.com/tabulapdf/tabula/releases)). We didn't test it here.
 
 ## Fix the spreadsheet after converting
@@ -129,7 +129,7 @@ Every converter guesses where the cells are. These are the Excel problems to che
 - **A table split over Page 1 and Page 2 sheets:** copy the rows from Page 2, skip its repeated header, and paste them under the last row of Page 1.
 - **Titles, addresses and "Page 1 of 2" in cells:** delete those rows before you sort or total.
 - **A scan with gaps:** OCR can miss a single digit. Compare each column's total with the PDF.
-- **Only some pages hold the table:** [split the PDF](https://yummyorange.com/blog/split-pdf-on-mac) first and convert just those pages, so you get fewer sheets.
+- **Only some pages hold the table:** [split the PDF](https://yummyorange.com/split-pdf-on-mac) first and convert just those pages, so you get fewer sheets.
 
 ## FAQ
 
@@ -143,7 +143,7 @@ No. Preview exports HEIC, JPEG, JPEG-2000, OpenEXR, PDF, PNG and TIFF ([Apple](h
 
 ### How do I convert a scanned PDF to Excel?
 
-You need text recognition (OCR). Excel for Microsoft 365 reads a screenshot of the table with Data From Picture. The free app reads scanned pages on its own. Smallpdf and iLovePDF only do it on paid plans. To pull plain text out of a scan instead, see [how to copy text from a scanned PDF on a Mac](https://yummyorange.com/blog/copy-text-from-scanned-pdf-on-mac).
+You need text recognition (OCR). Excel for Microsoft 365 reads a screenshot of the table with Data From Picture. The free app reads scanned pages on its own. Smallpdf and iLovePDF only do it on paid plans. To pull plain text out of a scan instead, see [how to copy text from a scanned PDF on a Mac](https://yummyorange.com/copy-text-from-scanned-pdf-on-mac).
 
 ### Can Excel for Mac import a PDF?
 
@@ -159,9 +159,9 @@ No. Preview only copies text, Excel reads a screenshot, and the free app writes 
 
 ## More PDF jobs on a Mac
 
-- Need a document, not a sheet? [Convert the PDF to Word](https://yummyorange.com/blog/pdf-to-word-on-mac).
-- Sending the spreadsheet's source PDF? [Password protect the PDF](https://yummyorange.com/blog/password-protect-pdf-on-mac).
-- Other formats? See [how to convert files on a Mac](https://yummyorange.com/blog/convert-files-on-mac).
+- Need a document, not a sheet? [Convert the PDF to Word](https://yummyorange.com/pdf-to-word-on-mac).
+- Sending the spreadsheet's source PDF? [Password protect the PDF](https://yummyorange.com/password-protect-pdf-on-mac).
+- Other formats? See [how to convert files on a Mac](https://yummyorange.com/convert-files-on-mac).
 
 *Steps follow Apple's Preview and Numbers guides for macOS Golden Gate (27) and Microsoft's Excel support pages, as of December 2026. App results come from our own test files, converted on December 7, 2026.*
 

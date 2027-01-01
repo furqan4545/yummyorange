@@ -3,7 +3,7 @@ title: "Tangerine Alternatives for Mac: Free, Open-Source and Intel Picks"
 description: "Tangerine is $14.99 after 20 free files and needs an M1 or later. Compare 10 Mac alternatives by price, Intel support and privacy (December 2026)."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/blog/tangerine-alternative"
+canonical: "https://yummyorange.com/tangerine-alternative"
 slug: "tangerine-alternative"
 site_name: "YummyOrange"
 lang: "en"
@@ -16,7 +16,7 @@ lastUpdated: "2026-12-07"
 
 Tangerine: File Converter, from Leap Studio, works by gesture. You drag a file and press Shift to get a wheel of formats. Command brings up tools, and Control brings up actions such as AirDrop and Copy Path ([tangerineformac.com](https://tangerineformac.com)).
 
-As of December 2026 it's free for your first 20 files, then $14.99 once, and it only runs on Macs with an Apple M1 chip or later ([Mac App Store](https://apps.apple.com/us/app/tangerine-file-converter/id6813034065)). If the price or the chip rules it out, here are 10 other ways to convert files on a Mac, with the catch for each. For a wider list, see [the best free file converters for Mac](https://yummyorange.com/blog/best-free-file-converter-for-mac).
+As of December 2026 it's free for your first 20 files, then $14.99 once, and it only runs on Macs with an Apple M1 chip or later ([Mac App Store](https://apps.apple.com/us/app/tangerine-file-converter/id6813034065)). If the price or the chip rules it out, here are 10 other ways to convert files on a Mac, with the catch for each. For a wider list, see [the best free file converters for Mac](https://yummyorange.com/best-free-file-converter-for-mac).
 
 *Looking for the Tangerine self-care app? This page is about the file converter.*
 
@@ -90,7 +90,7 @@ Here are the 10 Tangerine alternatives for Mac, from free and built in to paid a
 **Preview.** File > Export saves HEIC, JPEG, JPEG-2000, OpenEXR, PDF, PNG and TIFF. Option-click the Format menu to see more ([Apple Preview User Guide](https://support.apple.com/guide/preview/prvw1012)).
 
 - **Catch:** no audio or video format conversion, no documents, no archives.
-- Step by step: [convert HEIC to JPG on a Mac](https://yummyorange.com/blog/heic-to-jpg-on-mac).
+- Step by step: [convert HEIC to JPG on a Mac](https://yummyorange.com/heic-to-jpg-on-mac).
 
 ### YummyOrange: free, open source, same gesture
 
@@ -98,9 +98,9 @@ Disclosure: we make it.
 
 - Drag files, press ⇧ Shift, let go on a format. The original stays as it was. ⌘ Command opens tools; ⌥ Option or ⌃ Control opens actions.
 - Free, open source (MIT), no file limit, no account. It converts on your Mac, and nothing is uploaded.
-- Extras: compress (or compress to a size in MB), trim, split, merge, crop, speed, bleep, redact, strip metadata, [edit PDF text](https://yummyorange.com/blog/edit-pdf-on-mac) and [save videos from links](https://yummyorange.com/blog/download-videos-from-links-on-mac).
+- Extras: compress (or compress to a size in MB), trim, split, merge, crop, speed, bleep, redact, strip metadata, [edit PDF text](https://yummyorange.com/edit-pdf-on-mac) and [save videos from links](https://yummyorange.com/download-videos-from-links-on-mac).
 - **Catch:** macOS 13 or later on Apple silicon only. No Intel.
-- Feature by feature: [Tangerine vs YummyOrange compared](https://yummyorange.com/blog/tangerine-vs-yummyorange).
+- Feature by feature: [Tangerine vs YummyOrange compared](https://yummyorange.com/tangerine-vs-yummyorange).
 - [Download it free](https://yummyorange.com/#download) (about 7 MB) or [read the code on GitHub](https://github.com/furqan4545/yummyorange).
 
 ![A dragged photo opens a ring of format buttons under the pointer on a Mac, with WebP highlighted and JPG, HEIC, TIFF, AVIF, GIF, BMP, PDF and PPTX around it.](app-demo.gif)
@@ -134,14 +134,14 @@ Disclosure: we make it.
 - Video (MKV, WebM, HEVC, AV1, ProRes), audio, images including RAW, and PDF pages to images.
 - $14.99 once with a free trial, also available through Setapp ([Mac App Store](https://apps.apple.com/us/app/permute-4/id6774079417)).
 - **Catch:** macOS 26 or later on an M1 or later. Per its App Store listing, it collects usage and crash data that isn't linked to you.
-- More choices: [free Permute alternatives](https://yummyorange.com/blog/permute-alternative).
+- More choices: [free Permute alternatives](https://yummyorange.com/permute-alternative).
 
 ### HandBrake: free, video only
 
 - Free and open source (GPL-2.0, per [Homebrew](https://formulae.brew.sh/formula/handbrake)).
 - Universal download for Intel and Apple silicon, macOS 10.13 or later ([HandBrake](https://handbrake.fr/downloads.php), version 1.11.2).
 - **Catch:** video only.
-- Just need an MP4? See [convert MKV, WebM or AVI to MP4](https://yummyorange.com/blog/convert-video-to-mp4-on-mac).
+- Just need an MP4? See [convert MKV, WebM or AVI to MP4](https://yummyorange.com/convert-video-to-mp4-on-mac).
 
 ### Clop: for shrinking files
 
@@ -149,7 +149,7 @@ Disclosure: we make it.
 - Free tier, with Pro features capped at 5 files per session. Pro is €15 lifetime, with a 14-day trial ([lowtechguys](https://lowtechguys.com/clop/)).
 - macOS 14 or later.
 - **Catch:** built for compression. No document or archive conversion listed.
-- Related: [compress files on a Mac](https://yummyorange.com/blog/compress-files-on-mac).
+- Related: [compress files on a Mac](https://yummyorange.com/compress-files-on-mac).
 
 ### FileHop: free, window-based
 
@@ -203,7 +203,7 @@ Tangerine says no: "Everything happens locally on your Mac." Its App Store priva
 - We didn't run speed or quality tests.
 - We make YummyOrange, one of the options above.
 
-Want step-by-step guides for specific files? Start with [how to convert any file on your Mac](https://yummyorange.com/blog/convert-files-on-mac).
+Want step-by-step guides for specific files? Start with [how to convert any file on your Mac](https://yummyorange.com/convert-files-on-mac).
 
 ---
 

@@ -3,7 +3,7 @@ title: "How to Resize Images on a Mac: 7 Free Ways"
 description: "Resize images on a Mac with Finder, Preview, Photos, Mail, Terminal or a free app, plus batch resizing, the Resample trap and how to drop location data."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/blog/resize-images-on-mac"
+canonical: "https://yummyorange.com/resize-images-on-mac"
 slug: "resize-images-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-05"
 
 The fastest way to resize images on a Mac is already in Finder. Select the photos, Control-click, choose **Quick Actions > Convert Image** and pick a size. Resized copies land next to the originals ([Apple Mac User Guide](https://support.apple.com/guide/mac-help/mchl97ff9142/mac), [MacRumors](https://www.macrumors.com/how-to/convert-images-macos-finder/)).
 
-Need an exact pixel width, a whole folder, or a copy without your location? Pick a method below. Changing the format as well? See [how to convert files on a Mac](https://yummyorange.com/blog/convert-files-on-mac).
+Need an exact pixel width, a whole folder, or a copy without your location? Pick a method below. Changing the format as well? See [how to convert files on a Mac](https://yummyorange.com/convert-files-on-mac).
 
 > **Key Takeaways**
 >
@@ -191,7 +191,7 @@ A resized copy can still carry the photo's GPS location. Apple warns that people
 - **Photos:** choose **Image > Location > Hide Location** ([Apple](https://support.apple.com/guide/personal-safety/manage-location-metadata-in-photos-ips0d7a5df82/web)).
 - **The drag-and-drop app:** keeps location by default. Use Strip Metadata for a clean copy.
 
-Full walkthrough: [remove location and metadata on a Mac](https://yummyorange.com/blog/remove-metadata-on-mac).
+Full walkthrough: [remove location and metadata on a Mac](https://yummyorange.com/remove-metadata-on-mac).
 
 ## FAQ
 
@@ -201,19 +201,19 @@ Shrink rather than enlarge, and keep Resample image ticked in Preview. Adjust Si
 
 ### Can I resize HEIC photos?
 
-Yes. Macs handle HEIF/HEIC on macOS High Sierra 10.13 and later ([Apple](https://support.apple.com/en-us/116944)). Convert Image can resize and switch to JPEG in one step, which helps when the person you're sending to can't open HEIC. Apple notes that AirDrop, Messages and email may convert to JPEG on their own when the receiving device can't read HEIF. To change only the format, see [convert HEIC photos to JPG on a Mac](https://yummyorange.com/blog/heic-to-jpg-on-mac).
+Yes. Macs handle HEIF/HEIC on macOS High Sierra 10.13 and later ([Apple](https://support.apple.com/en-us/116944)). Convert Image can resize and switch to JPEG in one step, which helps when the person you're sending to can't open HEIC. Apple notes that AirDrop, Messages and email may convert to JPEG on their own when the receiving device can't read HEIF. To change only the format, see [convert HEIC photos to JPG on a Mac](https://yummyorange.com/heic-to-jpg-on-mac).
 
 ### How do I make an image smaller in MB, not pixels?
 
-Lower the JPEG quality: in Preview, choose File > Export and move the Quality slider down. Fewer pixels also means a smaller file, as the 2976 to 2000 px example above shows. The drag-and-drop app's Compress to… aims at a size in MB directly. More ways: [compress files on a Mac](https://yummyorange.com/blog/compress-files-on-mac).
+Lower the JPEG quality: in Preview, choose File > Export and move the Quality slider down. Fewer pixels also means a smaller file, as the 2976 to 2000 px example above shows. The drag-and-drop app's Compress to… aims at a size in MB directly. More ways: [compress files on a Mac](https://yummyorange.com/compress-files-on-mac).
 
 ## The short version
 
 Work on copies, keep Resample ticked and size for where the picture is going.
 
-- [Make a photo collage on a Mac](https://yummyorange.com/blog/make-photo-collage-on-mac)
-- [Combine images into one PDF](https://yummyorange.com/blog/jpg-to-pdf-on-mac)
-- [Convert WebP to JPG on a Mac](https://yummyorange.com/blog/webp-to-jpg-on-mac)
+- [Make a photo collage on a Mac](https://yummyorange.com/make-photo-collage-on-mac)
+- [Combine images into one PDF](https://yummyorange.com/jpg-to-pdf-on-mac)
+- [Convert WebP to JPG on a Mac](https://yummyorange.com/webp-to-jpg-on-mac)
 
 *Written by the team behind the drag-and-drop app in Method 5. Steps follow Apple's current Mac, Preview, Photos and Mail user guides, checked December 2026.*
 

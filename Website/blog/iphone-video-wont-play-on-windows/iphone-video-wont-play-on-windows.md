@@ -3,7 +3,7 @@ title: "iPhone Video Not Playing on Windows? Fix It From Your Mac"
 description: "iPhone videos recorded in HEVC often won't play on Windows. Make an H.264 copy on your Mac, or fix the PC with Microsoft's $0.99 extension or free VLC."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/blog/iphone-video-wont-play-on-windows"
+canonical: "https://yummyorange.com/iphone-video-wont-play-on-windows"
 slug: "iphone-video-wont-play-on-windows"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-05"
 
 An iPhone video that won't play on Windows is most likely HEVC (H.265). iPhone 7 and later record HEVC when the camera is set to High Efficiency ([Apple](https://support.apple.com/en-us/116944)), and Windows needs Microsoft's HEVC Video Extension to play it ([Microsoft](https://support.microsoft.com/en-us/windows/codecs-in-media-player-d5c2cdcd-83a2-4805-abb0-c6888138e456)).
 
-The fix that needs nothing on the PC: make an H.264 copy on your Mac before you send it. Already sent? The PC can play HEVC with a $0.99 extension or the free VLC player. Other files giving Windows trouble? See [how to convert any file on a Mac](https://yummyorange.com/blog/convert-files-on-mac).
+The fix that needs nothing on the PC: make an H.264 copy on your Mac before you send it. Already sent? The PC can play HEVC with a $0.99 extension or the free VLC player. Other files giving Windows trouble? See [how to convert any file on a Mac](https://yummyorange.com/convert-files-on-mac).
 
 > **Key Takeaways**
 >
@@ -110,7 +110,7 @@ YummyOrange, a free, open-source (MIT) Mac app, turns the video into an H.264 MP
 - Runs on your Mac. Nothing is uploaded.
 - Needs macOS 13 Ventura or later on an Apple silicon Mac. About 7 MB.
 - [Download the free app](https://yummyorange.com/#download) or [read the source on GitHub](https://github.com/furqan4545/yummyorange).
-- Comparing options? See these [free file converters for Mac](https://yummyorange.com/blog/best-free-file-converter-for-mac).
+- Comparing options? See these [free file converters for Mac](https://yummyorange.com/best-free-file-converter-for-mac).
 
 ## Fix it on the Windows PC instead
 
@@ -140,7 +140,7 @@ Installing something on a PC fixes only that PC. It suits your own computer, not
 - Videos you already shot stay HEVC.
 - New files take more space.
 - Importing to a PC over USB? Apple says the iPhone might convert videos to H.264 on the way, unless **Keep Originals** is selected in Settings > Apps > Photos.
-- Old photos stuck as HEIC? [Convert HEIC to JPG on a Mac](https://yummyorange.com/blog/heic-to-jpg-on-mac).
+- Old photos stuck as HEIC? [Convert HEIC to JPG on a Mac](https://yummyorange.com/heic-to-jpg-on-mac).
 
 ## Colours look washed out on Windows?
 
@@ -154,7 +154,7 @@ A little worse, and often bigger.
 
 - Re-encoding can't add detail back. Convert from the original and keep its resolution.
 - H.264 needs about twice the bitrate of HEVC for the same look ([Fraunhofer HHI](https://www.hhi.fraunhofer.de/en/departments/vca/research-groups/video-coding-technologies/research-topics/past-research-topics/hevc-high-efficiency-video-coding.html)), so an H.264 copy of equal quality comes out bigger.
-- Too big to email? The app's **Compress to…** fits the video to a size in MB. See [how to email a video that's too large](https://yummyorange.com/blog/compress-video-for-email-on-mac).
+- Too big to email? The app's **Compress to…** fits the video to a size in MB. See [how to email a video that's too large](https://yummyorange.com/compress-video-for-email-on-mac).
 
 ![Bar chart: for the same picture quality, HEVC needs a bitrate of 1x and H.264 about 2x. Approximate, varies by video.](hevc-vs-h264-bitrate.svg)
 
@@ -165,7 +165,7 @@ Uploading a video to an online converter hands a copy to a third party. All thre
 - **Location rides along:** Apple says location is embedded in each photo and video ([Apple Personal Safety guide](https://support.apple.com/guide/personal-safety/manage-location-metadata-in-photos-ips0d7a5df82/web)).
 - **On iPhone:** tap Share > Options and turn off Location before sending.
 - **In Photos on a Mac:** choose Image > Location > Hide Location.
-- **Already a file?** [Remove location and metadata on a Mac](https://yummyorange.com/blog/remove-metadata-on-mac).
+- **Already a file?** [Remove location and metadata on a Mac](https://yummyorange.com/remove-metadata-on-mac).
 
 ## FAQ
 
@@ -187,9 +187,9 @@ Send an H.264 MP4 and the person on Windows 11 doesn't need to install anything.
 
 Related guides:
 
-- [Convert MOV to MP4 on a Mac](https://yummyorange.com/blog/mov-to-mp4-on-mac)
-- [Trim a video before sending it](https://yummyorange.com/blog/trim-video-on-mac)
-- [Convert MKV, WebM or AVI to MP4](https://yummyorange.com/blog/convert-video-to-mp4-on-mac)
+- [Convert MOV to MP4 on a Mac](https://yummyorange.com/mov-to-mp4-on-mac)
+- [Trim a video before sending it](https://yummyorange.com/trim-video-on-mac)
+- [Convert MKV, WebM or AVI to MP4](https://yummyorange.com/convert-video-to-mp4-on-mac)
 
 *Menu paths and prices checked against Apple and Microsoft pages, December 2026.*
 

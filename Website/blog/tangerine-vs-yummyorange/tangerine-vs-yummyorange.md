@@ -3,7 +3,7 @@ title: "Tangerine vs YummyOrange: Same Wheel, Different Price"
 description: "Tangerine gives 20 free files, then costs $14.99 once (Dec 2026). YummyOrange is free and open source. Same wheel: formats, tools and keys compared."
 date: "2026-12-06"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/blog/tangerine-vs-yummyorange"
+canonical: "https://yummyorange.com/tangerine-vs-yummyorange"
 slug: "tangerine-vs-yummyorange"
 site_name: "YummyOrange"
 lang: "en"
@@ -12,7 +12,7 @@ tags: ["Tangerine", "YummyOrange", "file converter", "Mac apps", "comparison"]
 lastUpdated: "2026-12-06"
 ---
 
-Tangerine: File Converter, from Leap Studio, and YummyOrange work the same way. You start dragging a file, press ⇧ Shift, and let go on a format in the wheel under your pointer ([how the wheel converts files](https://yummyorange.com/blog/convert-files-on-mac)). Both need macOS 13 or later on Apple silicon. The differences are price, where you get each app, and a few tools.
+Tangerine: File Converter, from Leap Studio, and YummyOrange work the same way. You start dragging a file, press ⇧ Shift, and let go on a format in the wheel under your pointer ([how the wheel converts files](https://yummyorange.com/convert-files-on-mac)). Both need macOS 13 or later on Apple silicon. The differences are price, where you get each app, and a few tools.
 
 **Short verdict:** Already paid for Tangerine, and it handles your files? Keep it. Hit the 20-file limit, or want to edit PDF text or save videos from links? YummyOrange uses the same gesture, free. Want to buy through the Mac App Store, or need Pages files? Pick Tangerine.
 
@@ -109,7 +109,7 @@ We checked 10 App Store countries on 6 December 2026 and found 20 reviews. They 
 ## Who should pick Tangerine
 
 - **You'd rather buy through the Mac App Store.** Apple handles the payment, updates and refund requests.
-- **You need Pages files.** Tangerine turns PDFs into Pages documents. YummyOrange reads Pages files but only writes [Word or PDF](https://yummyorange.com/blog/pages-to-word-on-mac).
+- **You need Pages files.** Tangerine turns PDFs into Pages documents. YummyOrange reads Pages files but only writes [Word or PDF](https://yummyorange.com/pages-to-word-on-mac).
 - **You edit metadata** rather than only removing it.
 - **You've already paid** and it handles your files. It's a one-time unlock with no subscription, so unless you need a feature it lacks, there's no reason to move.
 - **You like its polish.** App Store reviewers praise its design and speed.
@@ -119,9 +119,9 @@ We checked 10 App Store countries on 6 December 2026 and found 20 reviews. They 
 
 - **You've used your 20 free files** and don't want to pay. YummyOrange is free, with no file limit, no account and no paid tier.
 - **You want to read the code.** It's open source under MIT, [on GitHub](https://github.com/furqan4545/yummyorange).
-- **You edit PDF text.** [Edit PDF](https://yummyorange.com/blog/edit-pdf-on-mac) changes a line in place, in the PDF's own font, or adds new text.
-- **You save videos from links.** Drag a post's address out of the browser and press ⇧ for an MP4, or an MP3, M4A or WAV of the sound. It works with YouTube, X, Instagram, TikTok and Threads ([saving videos from links on a Mac](https://yummyorange.com/blog/download-videos-from-links-on-mac)). Only save your own posts or ones whose owner allows it.
-- **You need files under a size limit.** Compress to… takes a size in MB, which helps when you need [a PDF under 1 MB](https://yummyorange.com/blog/compress-pdf-to-1mb-on-mac).
+- **You edit PDF text.** [Edit PDF](https://yummyorange.com/edit-pdf-on-mac) changes a line in place, in the PDF's own font, or adds new text.
+- **You save videos from links.** Drag a post's address out of the browser and press ⇧ for an MP4, or an MP3, M4A or WAV of the sound. It works with YouTube, X, Instagram, TikTok and Threads ([saving videos from links on a Mac](https://yummyorange.com/download-videos-from-links-on-mac)). Only save your own posts or ones whose owner allows it.
+- **You need files under a size limit.** Compress to… takes a size in MB, which helps when you need [a PDF under 1 MB](https://yummyorange.com/compress-pdf-to-1mb-on-mac).
 - **You want a small download.** It's about 7 MB. If your Mac doesn't have ffmpeg, it downloads it (about 12 MB) for audio and video. It gets yt-dlp (about 37 MB) only if you save links, and only after you agree.
 - **Skip it if** you have an Intel Mac, need Pages output or want an App Store purchase.
 
@@ -164,7 +164,7 @@ Tangerine is a Mac App Store app from Leap Studio, with a paid unlock. Open Tang
 
 ### Does Tangerine run on Intel Macs, Windows or Linux?
 
-It doesn't run on Intel Macs: it needs macOS 13 and an M1 or later. Its site's only download link goes to the Mac App Store. YummyOrange has the same Apple silicon requirement. For Intel Macs, see [Tangerine alternatives that run on Intel](https://yummyorange.com/blog/tangerine-alternative).
+It doesn't run on Intel Macs: it needs macOS 13 and an M1 or later. Its site's only download link goes to the Mac App Store. YummyOrange has the same Apple silicon requirement. For Intel Macs, see [Tangerine alternatives that run on Intel](https://yummyorange.com/tangerine-alternative).
 
 ### Can I get a refund on Tangerine?
 
@@ -176,7 +176,7 @@ Request one from Apple at [reportaproblem.apple.com](https://reportaproblem.appl
 - **Not tested:** we didn't use Tangerine hands-on or run speed or quality tests.
 - **YummyOrange:** facts come from the source code of version 1.0.20. Epoxlab LLC makes it, and we're its team.
 
-Comparing more free tools? See [the best free file converters for Mac](https://yummyorange.com/blog/best-free-file-converter-for-mac).
+Comparing more free tools? See [the best free file converters for Mac](https://yummyorange.com/best-free-file-converter-for-mac).
 
 *Cover photo: [“Orange and mandarin 2026-02-28”](https://commons.wikimedia.org/wiki/File:Orange_and_mandarin_2026-02-28.jpg) by Renée Kools, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0), via Wikimedia Commons.*
 

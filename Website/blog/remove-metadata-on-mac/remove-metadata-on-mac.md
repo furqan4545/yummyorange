@@ -3,7 +3,7 @@ title: "How to Remove Metadata and Location From Photos on a Mac"
 description: "Remove GPS location and other metadata from photos on a Mac with Preview, Photos, ExifTool or a free app. Also covers videos, PDFs and how to check it's gone."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/blog/remove-metadata-on-mac"
+canonical: "https://yummyorange.com/remove-metadata-on-mac"
 slug: "remove-metadata-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -121,8 +121,8 @@ Videos can carry a location too, sometimes in separate data tracks.
 - **Check:** `exiftool -ee -G3 "-gps*" video.mov` lists the GPS tags, including ones in embedded tracks.
 - **Strip without re-encoding:** in the app from Method 3, drag the videos, press ⌘ Command and let go on Strip Metadata. The copy loses the location, the date and data tracks such as GoPro's GPS. The video isn't re-encoded.
 - **Drone footage:** subtitles stay, and some DJI drones store GPS in them. Those clips can still show where they were shot.
-- **Converting too?** [Convert MOV to MP4](https://yummyorange.com/blog/mov-to-mp4-on-mac) first, then strip the MP4.
-- **Faces or number plates in shot?** Metadata covers only the hidden details, so [blur part of the video](https://yummyorange.com/blog/blur-part-of-video-on-mac) as well.
+- **Converting too?** [Convert MOV to MP4](https://yummyorange.com/mov-to-mp4-on-mac) first, then strip the MP4.
+- **Faces or number plates in shot?** Metadata covers only the hidden details, so [blur part of the video](https://yummyorange.com/blur-part-of-video-on-mac) as well.
 
 ## PDFs: remove the author's name and more
 
@@ -140,8 +140,8 @@ macOS can do part of the job. When you save a PDF from the Print dialog, you can
 - **Acrobat:** File > Document Properties lets you edit or delete the fields ([Adobe](https://www.adobe.com/acrobat/hub/remove-metadata-pdf.html)). Sanitize and Remove Hidden Information need Acrobat Pro, Premium or Studio ([Adobe Experience League](https://experienceleague.adobe.com/en/docs/document-cloud-learn/acrobat-learning/advanced-tasks/redact?lang=en)).
 - **The free app:** Strip Metadata removes the title, author, subject, keywords, the app the PDF came from, and the names and dates on comments. Pages, links and bookmarks stay.
 - **ExifTool trap:** ExifTool edits PDFs with an "incremental update technique", so the old metadata stays in the file and the edit can be reversed. Its docs call this a "potential security problem" ([ExifTool PDF tags](https://exiftool.org/TagNames/PDF.html)). Afterwards, rewrite the file with `qpdf --linearize in.pdf out.pdf`. qpdf doesn't come with macOS, so install it first with `brew install qpdf` ([Homebrew](https://formulae.brew.sh/formula/qpdf)).
-- **Visible text stays:** names typed on the pages aren't metadata. To change them, [edit the PDF text](https://yummyorange.com/blog/edit-pdf-on-mac).
-- **Sending it?** [Add a password](https://yummyorange.com/blog/password-protect-pdf-on-mac) as well.
+- **Visible text stays:** names typed on the pages aren't metadata. To change them, [edit the PDF text](https://yummyorange.com/edit-pdf-on-mac).
+- **Sending it?** [Add a password](https://yummyorange.com/password-protect-pdf-on-mac) as well.
 
 ## How do you check the location is gone?
 
@@ -156,7 +156,7 @@ Open the file in Preview and choose **Tools > Show Location Info**. If it's grey
 - **Using Hide Location in Photos:** **Image > Location > Hide Location** hides the place without deleting it, and **Revert to Original Location** brings it back ([Apple Photos User Guide](https://support.apple.com/guide/photos/phta4e5a733f/mac), [Eclectic Light](https://eclecticlight.co/2026/06/04/stop-your-photos-revealing-your-location/)). Export with Location Information unticked instead.
 - **Counting on Lockdown Mode:** Apple says location is left out by default when you share photos ([Apple](https://support.apple.com/guide/platform-support/supd3139bab8)). Eclectic Light tested an iPhone 15 Pro (iOS 26.5) and a Mac (macOS 26.5.1) in Lockdown Mode. Photos shot on the iPhone still held full location data, and unmodified original exports kept all their metadata. Normal exports followed the Location Information setting and dropped the location ([Eclectic Light](https://eclecticlight.co/2026/06/08/how-does-lockdown-mode-affect-location-data/)).
 - **Trusting the app you send with:** messaging apps, social networks and websites each handle metadata differently ([Intego](https://www.intego.com/mac-security-blog/how-to-remove-gps-location-data-from-photos-on-iphone-or-mac/)). Strip the file before you send it.
-- **Assuming a converted copy is clean:** in the app from Method 3, converting to JPG, PNG or HEIC keeps the location, and so do Compress, Half Size and Rotate. Only Strip Metadata removes it. So [convert HEIC to JPG](https://yummyorange.com/blog/heic-to-jpg-on-mac) first, then strip the copy, and check converted copies from any tool.
+- **Assuming a converted copy is clean:** in the app from Method 3, converting to JPG, PNG or HEIC keeps the location, and so do Compress, Half Size and Rotate. Only Strip Metadata removes it. So [convert HEIC to JPG](https://yummyorange.com/heic-to-jpg-on-mac) first, then strip the copy, and check converted copies from any tool.
 
 ## Stop new iPhone photos from saving a location
 
@@ -185,9 +185,9 @@ Apple doesn't document one. Its personal safety guide describes the share sheet'
 
 Strip metadata last, after you resize, compress or convert. That way, the copy you share is the clean one.
 
-- [Resize images on a Mac](https://yummyorange.com/blog/resize-images-on-mac)
-- [Compress files on a Mac](https://yummyorange.com/blog/compress-files-on-mac)
-- [Convert any file on your Mac](https://yummyorange.com/blog/convert-files-on-mac)
+- [Resize images on a Mac](https://yummyorange.com/resize-images-on-mac)
+- [Compress files on a Mac](https://yummyorange.com/compress-files-on-mac)
+- [Convert any file on your Mac](https://yummyorange.com/convert-files-on-mac)
 
 ---
 

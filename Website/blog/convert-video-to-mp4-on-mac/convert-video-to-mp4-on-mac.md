@@ -3,7 +3,7 @@ title: "How to Convert MKV to MP4 on a Mac (Plus WebM and AVI)"
 description: "Renaming won't work and QuickTime can't save MP4. Convert MKV, WebM or AVI to MP4 on a Mac for free with a drag-and-drop app, HandBrake, VLC or FFmpeg."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/blog/convert-video-to-mp4-on-mac"
+canonical: "https://yummyorange.com/convert-video-to-mp4-on-mac"
 slug: "convert-video-to-mp4-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-05"
 
 To convert MKV to MP4 on a Mac, use a converter. Renaming the file changes only its name, and Apple says "QuickTime Player doesn't export movies as MP4 videos" ([Apple Support](https://support.apple.com/guide/quicktime-player/qtp20e395859/mac)). The four free methods below run on your Mac and handle WebM and AVI too.
 
-If the MKV holds H.264 video with AAC sound, a converter can copy it into an MP4 in seconds with no quality loss. Anything else, WebM included, needs a re-encode to H.264. Starting from a MOV? See [how to convert MOV to MP4](https://yummyorange.com/blog/mov-to-mp4-on-mac). Other file types? [Convert any file on your Mac](https://yummyorange.com/blog/convert-files-on-mac).
+If the MKV holds H.264 video with AAC sound, a converter can copy it into an MP4 in seconds with no quality loss. Anything else, WebM included, needs a re-encode to H.264. Starting from a MOV? See [how to convert MOV to MP4](https://yummyorange.com/mov-to-mp4-on-mac). Other file types? [Convert any file on your Mac](https://yummyorange.com/convert-files-on-mac).
 
 > **Key Takeaways**
 >
@@ -54,7 +54,7 @@ YummyOrange, a free and open-source (MIT) Mac app, turns MKV, WebM, AVI and othe
 - Also converts WMV, FLV, MPG, M4V, 3GP, MOV, VOB, TS, MTS and M2TS.
 - Everything runs on your Mac. Nothing is uploaded.
 - Needs macOS 13 Ventura or later on an Apple silicon Mac. About 7 MB.
-- [Download the free app](https://yummyorange.com/#download) or [read the source on GitHub](https://github.com/furqan4545/yummyorange). Comparing apps? See these [free file converters for Mac](https://yummyorange.com/blog/best-free-file-converter-for-mac).
+- [Download the free app](https://yummyorange.com/#download) or [read the source on GitHub](https://github.com/furqan4545/yummyorange). Comparing apps? See these [free file converters for Mac](https://yummyorange.com/best-free-file-converter-for-mac).
 
 ## Method 2: HandBrake
 
@@ -157,7 +157,7 @@ Only re-encoding does. A remux copies the video and sound into the new container
 | **Online converter** | Upload, wait, download | Depends on the site | Depends on the site | Uploaded to someone else's server |
 
 - A remux needs codecs that MP4 can carry. H.264 video with AAC sound, common in MKV, works.
-- Need it smaller? In the app, press **⌘ Command** while dragging and let go on **Compress** (at most 1080p) or **Compress to…** (a size in MB). See also how to [email a video that's too large](https://yummyorange.com/blog/compress-video-for-email-on-mac) or [compress a video for Discord](https://yummyorange.com/blog/compress-video-for-discord-on-mac).
+- Need it smaller? In the app, press **⌘ Command** while dragging and let go on **Compress** (at most 1080p) or **Compress to…** (a size in MB). See also how to [email a video that's too large](https://yummyorange.com/compress-video-for-email-on-mac) or [compress a video for Discord](https://yummyorange.com/compress-video-for-discord-on-mac).
 
 ## Will subtitles and extra audio tracks carry over?
 
@@ -192,9 +192,9 @@ Copy H.264 MKVs into MP4 without loss, re-encode WebM and the rest, and keep you
 
 More video guides:
 
-- [Trim a video on a Mac](https://yummyorange.com/blog/trim-video-on-mac)
-- [Turn a video into a GIF](https://yummyorange.com/blog/video-to-gif-on-mac)
-- [Convert a video to MP3](https://yummyorange.com/blog/video-to-mp3-on-mac)
+- [Trim a video on a Mac](https://yummyorange.com/trim-video-on-mac)
+- [Turn a video into a GIF](https://yummyorange.com/video-to-gif-on-mac)
+- [Convert a video to MP3](https://yummyorange.com/video-to-mp3-on-mac)
 
 *Written by the team that makes the app in Method 1. Apple support pages, HandBrake's download page and FFmpeg's documentation checked in December 2026; the VLC steps follow a 2018 walkthrough.*
 

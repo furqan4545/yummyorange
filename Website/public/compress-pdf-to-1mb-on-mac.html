@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d9488" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18181b" media="(prefers-color-scheme: dark)">
+<title>How to Compress a PDF to 1 MB on a Mac (Free, No Upload)</title>
+<meta name="description" content="Get a PDF under 1 MB on a Mac with Preview or a free app that takes an exact size, plus how to check the size and fix a file that&#x27;s still too big.">
+<link rel="canonical" href="https://yummyorange.com/compress-pdf-to-1mb-on-mac">
+<meta name="author" content="YummyOrange Team">
+<meta name="blog-source-sha256" content="dba1c0eb4a9182944f3cb91b478340a639f95c005a50c167b3d92c33dc81a16b">
+<meta name="blog-body-sha256" content="fcf31c55346c4316bed3503c170b3ba7f0d080f391c0bb04e7df3388f4ab020c">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Compress a PDF to 1 MB on a Mac (Free, No Upload)">
+<meta property="og:description" content="Get a PDF under 1 MB on a Mac with Preview or a free app that takes an exact size, plus how to check the size and fix a file that&#x27;s still too big.">
+<meta property="og:url" content="https://yummyorange.com/compress-pdf-to-1mb-on-mac">
+<meta property="og:image" content="https://yummyorange.com/assets/blog/compress-pdf-to-1mb-on-mac/hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An open MacBook Air seen from above on a light wooden desk, with a phone, books and a lamp.">
+<meta property="og:site_name" content="YummyOrange">
+<meta property="article:published_time" content="2026-12-05">
+<meta property="article:author" content="YummyOrange Team">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Compress a PDF to 1 MB on a Mac (Free, No Upload)">
+<meta name="twitter:description" content="Get a PDF under 1 MB on a Mac with Preview or a free app that takes an exact size, plus how to check the size and fix a file that&#x27;s still too big.">
+<meta name="twitter:image" content="https://yummyorange.com/assets/blog/compress-pdf-to-1mb-on-mac/hero.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Compress a PDF to 1 MB on a Mac (Free, No Upload)", "description": "Get a PDF under 1 MB on a Mac with Preview or a free app that takes an exact size, plus how to check the size and fix a file that's still too big.", "image": "https://yummyorange.com/assets/blog/compress-pdf-to-1mb-on-mac/hero.jpg", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Organization", "@id": "https://yummyorange.com/#team", "name": "YummyOrange Team", "url": "https://yummyorange.com/about", "logo": "https://yummyorange.com/assets/apple-touch-icon.png"}, "wordCount": 1427, "keywords": "PDF, compress PDF, Mac, Preview, file size", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://yummyorange.com/compress-pdf-to-1mb-on-mac"}, "publisher": {"@id": "https://yummyorange.com/#team"}, "isPartOf": {"@id": "https://yummyorange.com/#site"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "YummyOrange", "item": "https://yummyorange.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://yummyorange.com/guides"}, {"@type": "ListItem", "position": 3, "name": "How to Compress a PDF to 1 MB on a Mac (Free, No Upload)", "item": "https://yummyorange.com/compress-pdf-to-1mb-on-mac"}]}</script>
+<style>
+:root{--bg:#fafaf9;--surface:#fff;--text:#1c1917;--muted:#57534e;--soft:#78716c;--accent:#0f766e;--accent-soft:#ccfbf1;--accent-deep:#115e59;--border:#e7e5e4;--code-bg:#f5f5f4;--warn:#b91c1c;--shadow:0 1px 3px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.04)}
+@media (prefers-color-scheme:dark){:root{--bg:#18181b;--surface:#27272a;--text:#fafafa;--muted:#a1a1aa;--soft:#92929c;--accent:#2dd4bf;--accent-soft:#134e4a;--accent-deep:#99f6e4;--border:#3f3f46;--code-bg:#1f1f23;--warn:#fca5a5;--shadow:0 1px 3px rgba(0,0,0,.4),0 4px 12px rgba(0,0,0,.3)}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65;margin:0;font-size:17px;-webkit-font-smoothing:antialiased}
+article{max-width:740px;margin:0 auto;padding:3rem 1.5rem 5rem}
+.kicker{font-family:ui-monospace,"SF Mono",Monaco,monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 .85rem;font-weight:600}
+h1{font-size:clamp(2rem,5vw,2.85rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 1.1rem;font-weight:800}
+.dek{color:var(--muted);font-size:clamp(1.05rem,2.5vw,1.2rem);line-height:1.5;margin:0 0 1.75rem;max-width:60ch}
+.byline{color:var(--soft);font-size:.875rem;font-family:ui-monospace,monospace;margin:0 0 2.5rem}
+.updated{color:var(--soft);font-size:.875rem;font-family:ui-monospace,monospace;margin:0 0 2.5rem}
+.byline + .updated{margin-top:-2rem}
+.byline strong{color:var(--text);font-weight:600}
+.hero{margin:0 0 2.5rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
+h2{font-size:clamp(1.4rem,3vw,1.75rem);line-height:1.22;letter-spacing:-.015em;margin:3rem 0 1rem;font-weight:700;scroll-margin-top:1rem}
+h3{font-size:1.2rem;margin:2rem 0 .75rem;font-weight:700}
+p{margin:0 0 1.25rem}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--accent-deep)}
+code{font-family:ui-monospace,"SF Mono",Monaco,monospace;font-size:.9em;background:var(--code-bg);border:1px solid var(--border);padding:.1em .4em;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:1rem;overflow-x:auto;font-size:.875rem}
+pre code{background:none;border:none;padding:0}
+blockquote{border-left:3px solid var(--accent);padding:.4rem 0 .4rem 1.25rem;margin:0 0 1.5rem;color:var(--muted)}
+ul,ol{margin:0 0 1.25rem;padding-left:1.5rem}
+li{margin:.35rem 0}
+strong{font-weight:700;color:var(--text)}
+img{max-width:100%;height:auto}
+svg{max-width:100%;height:auto}
+figure{margin:0 0 1.75rem}
+figure svg{display:block;margin:0 auto}
+figcaption{color:var(--muted);font-size:.875rem;margin-top:.5rem}
+.table-wrap{max-width:100%;overflow-x:auto;margin:0 0 1.5rem;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--border);padding:.5rem .75rem;text-align:left;vertical-align:top}
+th{background:var(--code-bg);font-weight:700}
+.post-footer{margin-top:4rem;padding-top:2rem;border-top:1px solid var(--border);font-size:.875rem;color:var(--muted);font-family:ui-monospace,monospace;display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between}
+.post-footer a{color:var(--accent);text-decoration:none}
+::selection{background:var(--accent);color:var(--bg)}
+@media print{body{background:#fff;color:#000;font-size:11pt}article{max-width:none;padding:0 1rem}.hero{box-shadow:none}.table-wrap{overflow:visible}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is 1 MB 1,000 KB or 1,024 KB?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on who's counting. Your Mac counts in decimal, so 1 MB is 1,000,000 bytes. Counted in binary, 1 MB is 1,048,576 bytes, which is how OS X Leopard and earlier reported sizes (Apple). Some sites still count in binary. A file under 1,000,000 bytes passes either way, and 950 KB leaves a little room to spare."}}, {"@type": "Question", "name": "Why did Preview make my PDF bigger?", "acceptedAnswer": {"@type": "Answer", "text": "Apple doesn't publish what Reduce File Size does, so there's no official reason. It does happen: in the same Apple Community thread, another user's 19.4 MB PDF grew to 280 MB. Try the Export checkboxes or a tool that takes a target size, and keep the original either way."}}, {"@type": "Question", "name": "Does compressing replace my original PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you let it. In Preview, give the export a new name before you click Save. The app always saves a new \"compressed\" copy beside the original."}}]}</script>
+<style>.yo-demo{margin:1.75rem 0}.yo-demo video{display:block;width:100%;height:auto;border-radius:12px}.hero figcaption{padding:.55rem .9rem;font-size:.8125rem;line-height:1.45;color:var(--muted)}.hero figcaption a{color:inherit}article img[src*='/meme-']{display:block;width:auto;max-width:100%;max-height:min(560px,80vh);margin-inline:auto}.yo-bar{border-bottom:1px solid var(--border)}.yo-bar-in,.yo-foot-in{max-width:740px;margin:0 auto;padding:0 1.5rem}.yo-bar-in{display:flex;align-items:center;gap:4px;min-height:60px}.yo-brand{display:inline-flex;align-items:center;gap:10px;margin-right:auto;min-height:44px;color:var(--text);font-weight:600;font-size:1rem;text-decoration:none}.yo-brand img{border-radius:6px}.yo-bar a.yo-nav{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:var(--muted);font-size:.9375rem;text-decoration:none}.yo-bar a.yo-nav:hover{color:var(--text);background:var(--code-bg)}.yo-bar a.yo-get{color:var(--bg);background:var(--accent);font-weight:600}.yo-bar a.yo-get:hover{color:var(--bg);background:var(--accent-deep)}.yo-foot{border-top:1px solid var(--border);padding:2rem 0 calc(2.5rem + env(safe-area-inset-bottom,0px));font-size:.9375rem;color:var(--muted)}.yo-foot nav{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin-bottom:.5rem}.yo-foot nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none}.yo-foot nav a:hover{color:var(--text);text-decoration:underline}.yo-foot .yo-foot-label{display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-weight:600}.yo-foot p{margin:1rem 0 0;font-size:.8125rem}.yo-foot p a{color:inherit}@media (max-width:420px){.yo-bar-in{padding:0 1rem}.yo-bar a.yo-nav{padding:0 10px}}</style>
+</head>
+<body>
+<header class="yo-bar"><div class="yo-bar-in"><a class="yo-brand" href="/"><img src="/assets/icon-256.webp" width="28" height="28" alt="">YummyOrange</a><a class="yo-nav" href="/guides">Guides</a><a class="yo-nav yo-get" href="/#download">Get the app</a></div></header>
+<main id="main">
+<article>
+<header>
+<p class="kicker">PDF</p>
+<h1>How to Compress a PDF to 1 MB on a Mac (Free, No Upload)</h1>
+<p class="dek">Get a PDF under 1 MB on a Mac with Preview or a free app that takes an exact size, plus how to check the size and fix a file that&#x27;s still too big.</p>
+<p class="byline"><strong>By YummyOrange Team</strong> &middot; 2026-12-05 &middot; 7 min read &middot; 1427 words</p>
+</header>
+<figure class="hero"><img src="/assets/blog/compress-pdf-to-1mb-on-mac/hero.jpg" fetchpriority="high" alt="An open MacBook Air seen from above on a light wooden desk, with a phone, books and a lamp." width="1200" height="630"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Laptop_on_a_desk_(Unsplash).jpg">Laptop on a desk (Unsplash)</a> by Aleksi Tappura, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a>, via Wikimedia Commons. Cropped.</figcaption></figure>
+<!--bs-body:start--><p>Your Mac can shrink a PDF with nothing to install. Open it in Preview, choose <strong>File &gt; Export</strong>, set Quartz Filter to <strong>Reduce File Size</strong> and save (<a href="https://support.apple.com/guide/preview/prvw1509">Apple Preview User Guide</a>). Preview can't aim at a number, though. If the copy is still over 1 MB, or the text turns fuzzy, use a tool that lets you type the size.</p>
+<p>You'll usually meet a 1 MB cap on an upload portal. The UK recruitment site <a href="https://knowledge.jobtrain.co.uk/jobseeker/how-to-reduce-your-document-size-to-under-1mb">Jobtrain</a> and Malaysia's <a href="https://help.fwcms.com.my/article/what-file-formats-are-allowed-for-upload">FWCMS</a> foreign-worker system both stop at 1 MB. Need to shrink something other than a PDF? See <a href="https://yummyorange.com/compress-files-on-mac">how to compress files on a Mac</a>.</p>
+<blockquote>
+<p><strong>Key Takeaways</strong></p>
+<ul>
+<li><strong>Built in:</strong> Preview &gt; File &gt; Export &gt; Quartz Filter &gt; Reduce File Size. You can't set a target size, and text can blur.</li>
+<li><strong>Exact size:</strong> a free Mac app lets you type 1 (MB) and saves a copy at 1 MB or less, without uploading anything.</li>
+<li><strong>Check it:</strong> select the file and press Command-I. Aim for 950 KB or less.</li>
+<li><strong>Still too big?</strong> Rescan in black and white at 150 to 200 dpi, delete pages or split the file.</li>
+<li><strong>Careful with converter sites:</strong> in March 2025 the FBI warned that fake free converters spread malware and steal data from uploaded files.</li>
+</ul>
+</blockquote>
+<p><img alt="Meme of crushed cars stacked at a scrapyard, captioned &#x27;Upload portal: max 1 MB&#x27; above and &#x27;My passport scan after Reduce File Size&#x27; below." src="/assets/blog/compress-pdf-to-1mb-on-mac/meme-scrapyard-1mb.jpg" width="1200" height="848" loading="lazy" decoding="async"></p>
+<p><em>Base photo: <a href="https://commons.wikimedia.org/wiki/File:Auto_scrapyard_1.jpg">“Auto scrapyard 1”</a> by IFCAR, public domain, via Wikimedia Commons; caption added.</em></p>
+<h2 id="before-you-start-check-the-size-and-the-limit">Before you start: check the size and the limit</h2>
+<p>Check your starting size and the site's exact rule before you shrink anything.</p>
+<ul>
+<li><strong>Current size:</strong> select the PDF in Finder and press <strong>Command-I</strong>, or choose File &gt; Get Info (<a href="https://support.apple.com/guide/mac-help/mchlp1774/mac">Apple</a>).</li>
+</ul>
+
+<ul>
+<li><strong>Target:</strong> aim for <strong>950 KB or less</strong>. Sites don't all count a megabyte the same way (see the FAQ), and 950 KB fits under either count.</li>
+</ul>
+
+<ul>
+<li><strong>Per file or total?</strong> FWCMS caps each file at 1 MB. If your portal caps all uploads together, split the budget: three files get about 300 KB each.</li>
+<li><strong>Original:</strong> always shrink a copy, never your only file.</li>
+</ul>
+<h2 id="method-1-previews-reduce-file-size-built-in">Method 1: Preview's Reduce File Size (built in)</h2>
+<p>Preview comes with every Mac, so this method is free and your file stays on your computer.</p>
+<ol>
+<li>Open the PDF in Preview.</li>
+<li>Choose <strong>File &gt; Export</strong>. Don't choose Export as PDF.</li>
+<li>Click the <strong>Quartz Filter</strong> menu and choose <strong>Reduce File Size</strong>.</li>
+<li>Add something like "small" to the name, then click <strong>Save</strong>.</li>
+</ol>
+<p><strong>Check:</strong> select the new file and press Command-I.</p>
+<h3 id="where-preview-falls-short">Where Preview falls short</h3>
+<ul>
+<li><strong>No target size.</strong> You get whatever the filter makes, and Apple doesn't publish the filter's settings. The copy can still be over 1 MB, or far smaller and blurry.</li>
+<li><strong>Quality drops.</strong> Apple's own guide says, "When compressed, the PDF may be of lower quality than the original." In one <a href="https://discussions.apple.com/thread/4975061">Apple Community thread</a>, a user's 6.1 MB file dropped to 268 KB, but the text came out fuzzy.</li>
+<li><strong>The dialog varies by macOS.</strong> Apple's <a href="https://support.apple.com/en-ph/guide/preview/compress-a-pdf-prvw1509/11.0/mac/13.0">Ventura 13 guide</a> shows only the Quartz Filter. The <a href="https://support.apple.com/en-gb/guide/preview/prvw1509/11.0/mac/15.0">Sequoia 15 guide</a> lists two checkboxes, "Optimize images for screen" and "Save images as JPEG", and doesn't mention the filter. The Tahoe 26 and macOS 27 guides show both. Can't find Reduce File Size in your menu? Tick those two boxes instead.</li>
+</ul>
+<h2 id="method-2-type-an-exact-size-with-a-free-app">Method 2: Type an exact size with a free app</h2>
+<p>When the limit is a hard 1 MB, use a tool that takes a number. YummyOrange is a free, open-source (MIT) Mac app that does this on your Mac and uploads nothing. Disclosure: we make it. It needs macOS 13 Ventura or later on an Apple silicon Mac and takes about 7 MB.</p>
+<ol>
+<li>Start dragging the PDF, then press <strong>⌘ Command</strong>. A wheel of PDF tools opens under the pointer.</li>
+<li>Let go on <strong>Compress to…</strong>.</li>
+<li>In <strong>At most</strong>, type <strong>1</strong> (MB) and click <strong>Compress</strong>.</li>
+</ol>
+<p><strong>Check:</strong> a copy named "[your file name] compressed.pdf" appears beside the original, at 1 MB or less.</p>
+<figure class="yo-demo"><video src="/assets/guides/compress-pdf-to-1mb-on-mac.mp4" width="800" height="500" autoplay muted loop playsinline preload="metadata" aria-label="A PDF is dragged on a Mac and a wheel of PDF tools opens under the pointer, which rests on Compress To, with Compress, Split Pages and Edit PDF around it."></video></figure>
+<ul>
+<li><strong>How it fits:</strong> the app re-saves the pictures as JPEG, stepping from 200 down to 36 DPI until the file fits.</li>
+<li><strong>Text stays sharp:</strong> text and drawings are copied as they are, so they stay crisp and selectable. Scanned pages are pictures, so they get re-saved and lose detail as they shrink.</li>
+<li><strong>1 MB means 1,000,000 bytes</strong> here, so the copy also fits sites that count 1,048,576.</li>
+<li><strong>Other limits:</strong> type 2 for 2 MB or 0.5 for 500 KB. Anything from 0.001 MB up works.</li>
+<li><strong>Can't get there?</strong> It tells you the smallest size it managed and saves nothing. Jump to the next section.</li>
+<li><strong>Locked PDF?</strong> Run Remove Password first.</li>
+<li><strong>Not just PDFs:</strong> Compress to… also shrinks photos, videos and sound files, handy when you need to <a href="https://yummyorange.com/compress-video-for-email-on-mac">email a video that's too large</a>.</li>
+</ul>
+<p><a href="https://yummyorange.com/#download">Download the free app</a> or <a href="https://github.com/furqan4545/yummyorange">read the code on GitHub</a>.</p>
+<h2 id="still-over-1-mb-try-these-in-order">Still over 1 MB? Try these, in order</h2>
+<p>Pictures are the part of a PDF you can shrink, which is why <a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1213">IRCC</a> and <a href="https://knowledge.jobtrain.co.uk/jobseeker/how-to-reduce-your-document-size-to-under-1mb">Jobtrain</a> both point applicants at image resolution.</p>
+<ol>
+<li><strong>Rescan smaller.</strong> Jobtrain suggests black and white at 150 to 200 dpi. IRCC suggests lowering images to 96 or 150 DPI.</li>
+<li><strong>Drop images you don't need.</strong> IRCC suggests this too.</li>
+<li><strong>Delete pages</strong> the site didn't ask for. In Preview, choose View &gt; Thumbnails, select a page and press Delete. In the app, use Organize….</li>
+<li><strong>Split the file</strong> if the portal accepts several uploads. The app's Split Pages does this.</li>
+<li><strong>Start from the original.</strong> Have the Word file? In Word for Mac, choose File &gt; Save As, set File Format to PDF and click Export (<a href="https://support.microsoft.com/en-us/word/save-or-convert-to-pdf-on-your-mac">Microsoft</a>). A PDF made straight from the document holds real text instead of photos of pages.</li>
+<li><strong>Photos of documents?</strong> <a href="https://yummyorange.com/resize-images-on-mac">Resize the images</a> first, then <a href="https://yummyorange.com/jpg-to-pdf-on-mac">combine them into one PDF</a>.</li>
+</ol>
+<h2 id="all-your-options-compared">All your options, compared</h2>
+<div class="table-wrap" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Exact size?</th>
+<th>File stays on your Mac?</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preview (Reduce File Size)</td>
+<td>No</td>
+<td>Yes</td>
+<td>Free, built in</td>
+</tr>
+<tr>
+<td>ColorSync Utility</td>
+<td>No</td>
+<td>Yes</td>
+<td>Free, built in</td>
+</tr>
+<tr>
+<td>Free drag-and-drop app</td>
+<td>Yes, any size</td>
+<td>Yes</td>
+<td>Free, open source</td>
+</tr>
+<tr>
+<td>Adobe Acrobat online</td>
+<td>No (High, Medium or Low)</td>
+<td>No, it's uploaded</td>
+<td>Free use is limited</td>
+</tr>
+<tr>
+<td>Adobe Acrobat Pro</td>
+<td>No (manual image settings)</td>
+<td>Yes, desktop app</td>
+<td>Paid</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>ColorSync Utility:</strong> choose File &gt; Open, pick a filter from the pop-up menu at the bottom of the window, then click Apply (<a href="https://support.apple.com/guide/colorsync-utility/csyn39f07727/mac">Apple</a>). It's well hidden, and like Preview it can't aim at a size.</li>
+<li><strong>Adobe Acrobat online:</strong> upload the PDF and pick High, Medium or Low compression (<a href="https://www.adobe.com/acrobat/online/compress-pdf.html">Adobe</a>). Adobe says files are processed on secure servers and deleted automatically, but doesn't say how soon.</li>
+<li><strong>Adobe Acrobat Pro:</strong> Optimize PDF &gt; Reduce File Size (<a href="https://www.adobe.com/uk/acrobat/resources/how-to-compress-pdf-to-1-mb-or-lower.html">Adobe</a>).</li>
+</ul>
+<h3 id="be-careful-with-free-converter-sites">Be careful with free converter sites</h3>
+<p>In March 2025 the FBI's Denver field office warned that fake free file converters deliver malware. They also scrape uploaded files for Social Security numbers, passwords, and banking and crypto details (<a href="https://www.fbi.gov/contact-us/field-offices/denver/news/fbi-denver-warns-of-online-file-converter-scam">FBI</a>, reported by <a href="https://www.techradar.com/pro/security/fake-file-converters-are-stealing-info-pushing-ransomware-fbi-warns">TechRadar</a>). Passports, IDs and bank statements are exactly what 1 MB portals ask for, so shrink those on your Mac.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-1-mb-1000-kb-or-1024-kb">Is 1 MB 1,000 KB or 1,024 KB?</h3>
+<p>It depends on who's counting. Your Mac counts in decimal, so 1 MB is 1,000,000 bytes. Counted in binary, 1 MB is 1,048,576 bytes, which is how OS X Leopard and earlier reported sizes (<a href="https://support.apple.com/102119">Apple</a>). Some sites still count in binary. A file under 1,000,000 bytes passes either way, and 950 KB leaves a little room to spare.</p>
+<h3 id="why-did-preview-make-my-pdf-bigger">Why did Preview make my PDF bigger?</h3>
+<p>Apple doesn't publish what Reduce File Size does, so there's no official reason. It does happen: in the same <a href="https://discussions.apple.com/thread/4975061">Apple Community thread</a>, another user's 19.4 MB PDF grew to 280 MB. Try the Export checkboxes or a tool that takes a target size, and keep the original either way.</p>
+<h3 id="does-compressing-replace-my-original-pdf">Does compressing replace my original PDF?</h3>
+<p>Only if you let it. In Preview, give the export a new name before you click Save. The app always saves a new "compressed" copy beside the original.</p>
+<h2 id="the-bottom-line">The bottom line</h2>
+<p>Shrink a copy, press Command-I, and upload once it's comfortably under 1 MB. If it still won't fit, cut pages before you cut more quality.</p>
+<p>Related guides:</p>
+<ul>
+<li><a href="https://yummyorange.com/edit-pdf-on-mac">Edit PDF text on a Mac</a></li>
+<li><a href="https://yummyorange.com/pdf-to-jpg-on-mac">Convert every page of a PDF to JPG</a></li>
+<li><a href="https://yummyorange.com/remove-metadata-on-mac">Remove location and metadata before you share files</a></li>
+</ul>
+<hr>
+<p><strong>About this guide.</strong> Written by the YummyOrange Team, who make YummyOrange. Researched from the sources linked above, drafted with AI (Anthropic’s Claude) and scored by a 100-point review before publishing. <a href="https://yummyorange.com/about#how-we-write">How the YummyOrange Team writes and checks guides</a>. Spotted a mistake? <a href="https://github.com/furqan4545/yummyorange/issues">Report it on GitHub</a>.</p><!--bs-body:end-->
+<footer class="post-footer"><span>Published at <a href="https://yummyorange.com" data-bs-generated="1">YummyOrange</a></span><span>2026-12-05 &middot; YummyOrange Team</span></footer>
+</article>
+</main>
+<footer class="yo-foot"><div class="yo-foot-in"><nav aria-label="Footer"><a href="/">YummyOrange</a><a href="/guides">Guides</a><a href="/release-notes">Release notes</a><a href="/about">About</a><a href="/privacy">Privacy policy</a><a href="https://github.com/furqan4545/yummyorange">GitHub</a></nav><nav aria-label="Compare"><span class="yo-foot-label">Compare</span><a href="/tangerine-vs-yummyorange">Tangerine vs YummyOrange</a><a href="/tangerine-alternative">Tangerine alternatives</a><a href="/permute-alternative">Permute alternatives</a><a href="/best-free-file-converter-for-mac">Best free converters</a></nav><p>© 2026 <a href="https://epoxlab.com">Epoxlab LLC</a>, maker of YummyOrange. Mac and macOS are trademarks of Apple Inc.</p></div></footer>
+</body>
+</html>

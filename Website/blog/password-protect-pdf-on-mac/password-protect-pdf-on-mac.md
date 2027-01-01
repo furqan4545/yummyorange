@@ -3,7 +3,7 @@ title: "How to Password-Protect a PDF on a Mac (Free, No Upload)"
 description: "Password-protect a PDF on a Mac with Preview, the Print dialog or a free drag-and-drop app, plus which password keeps people out and how to share it safely."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/blog/password-protect-pdf-on-mac"
+canonical: "https://yummyorange.com/password-protect-pdf-on-mac"
 slug: "password-protect-pdf-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -67,7 +67,7 @@ Any Mac app that prints can save a password-protected PDF, so Pages, Word or Saf
 **Check:** open the saved PDF. Preview asks for the password.
 
 - **More locks:** the same options can also require a password to copy content or to print.
-- **Starting from photos or scans?** [Combine them into one PDF](https://yummyorange.com/blog/jpg-to-pdf-on-mac) first.
+- **Starting from photos or scans?** [Combine them into one PDF](https://yummyorange.com/jpg-to-pdf-on-mac) first.
 
 ## Method 3: A free drag-and-drop app (several PDFs at once)
 
@@ -153,9 +153,9 @@ Neither tool gets you back in. Preview needs the password to open the file, and 
 
 ## Next steps
 
-- [Edit the PDF's text](https://yummyorange.com/blog/edit-pdf-on-mac) before you lock it.
-- [Compress the PDF to 1 MB](https://yummyorange.com/blog/compress-pdf-to-1mb-on-mac) first if it's too big to email.
-- [Convert a PDF to Word](https://yummyorange.com/blog/pdf-to-word-on-mac) when someone needs to edit it, not just read it.
+- [Edit the PDF's text](https://yummyorange.com/edit-pdf-on-mac) before you lock it.
+- [Compress the PDF to 1 MB](https://yummyorange.com/compress-pdf-to-1mb-on-mac) first if it's too big to email.
+- [Convert a PDF to Word](https://yummyorange.com/pdf-to-word-on-mac) when someone needs to edit it, not just read it.
 
 *Written by the team behind the drag-and-drop app in Method 3. Steps follow Apple's Preview and Mac User Guides as of December 2026.*
 

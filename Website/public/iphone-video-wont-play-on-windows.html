@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d9488" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18181b" media="(prefers-color-scheme: dark)">
+<title>iPhone Video Not Playing on Windows? Fix It From Your Mac</title>
+<meta name="description" content="iPhone videos recorded in HEVC often won&#x27;t play on Windows. Make an H.264 copy on your Mac, or fix the PC with Microsoft&#x27;s $0.99 extension or free VLC.">
+<link rel="canonical" href="https://yummyorange.com/iphone-video-wont-play-on-windows">
+<meta name="author" content="YummyOrange Team">
+<meta name="blog-source-sha256" content="5f859cbe9a93574420bb7e906a0174f77413cdf450928cf52d8a46c4de84f5b4">
+<meta name="blog-body-sha256" content="5ba3a0de0c8ca38aa264a60c086d149b429a8d724eabbbfe847d950ef8703baf">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="iPhone Video Not Playing on Windows? Fix It From Your Mac">
+<meta property="og:description" content="iPhone videos recorded in HEVC often won&#x27;t play on Windows. Make an H.264 copy on your Mac, or fix the PC with Microsoft&#x27;s $0.99 extension or free VLC.">
+<meta property="og:url" content="https://yummyorange.com/iphone-video-wont-play-on-windows">
+<meta property="og:image" content="https://yummyorange.com/assets/blog/iphone-video-wont-play-on-windows/hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An open MacBook and a phone on a wooden table in a kitchen.">
+<meta property="og:site_name" content="YummyOrange">
+<meta property="article:published_time" content="2026-12-05">
+<meta property="article:author" content="YummyOrange Team">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="iPhone Video Not Playing on Windows? Fix It From Your Mac">
+<meta name="twitter:description" content="iPhone videos recorded in HEVC often won&#x27;t play on Windows. Make an H.264 copy on your Mac, or fix the PC with Microsoft&#x27;s $0.99 extension or free VLC.">
+<meta name="twitter:image" content="https://yummyorange.com/assets/blog/iphone-video-wont-play-on-windows/hero.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "iPhone Video Not Playing on Windows? Fix It From Your Mac", "description": "iPhone videos recorded in HEVC often won't play on Windows. Make an H.264 copy on your Mac, or fix the PC with Microsoft's $0.99 extension or free VLC.", "image": "https://yummyorange.com/assets/blog/iphone-video-wont-play-on-windows/hero.jpg", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Organization", "@id": "https://yummyorange.com/#team", "name": "YummyOrange Team", "url": "https://yummyorange.com/about", "logo": "https://yummyorange.com/assets/apple-touch-icon.png"}, "wordCount": 1543, "keywords": "iPhone video, HEVC, H.264, Windows, Mac, video conversion", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://yummyorange.com/iphone-video-wont-play-on-windows"}, "publisher": {"@id": "https://yummyorange.com/#team"}, "isPartOf": {"@id": "https://yummyorange.com/#site"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "YummyOrange", "item": "https://yummyorange.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://yummyorange.com/guides"}, {"@type": "ListItem", "position": 3, "name": "iPhone Video Not Playing on Windows? Fix It From Your Mac", "item": "https://yummyorange.com/iphone-video-wont-play-on-windows"}]}</script>
+<style>
+:root{--bg:#fafaf9;--surface:#fff;--text:#1c1917;--muted:#57534e;--soft:#78716c;--accent:#0f766e;--accent-soft:#ccfbf1;--accent-deep:#115e59;--border:#e7e5e4;--code-bg:#f5f5f4;--warn:#b91c1c;--shadow:0 1px 3px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.04)}
+@media (prefers-color-scheme:dark){:root{--bg:#18181b;--surface:#27272a;--text:#fafafa;--muted:#a1a1aa;--soft:#92929c;--accent:#2dd4bf;--accent-soft:#134e4a;--accent-deep:#99f6e4;--border:#3f3f46;--code-bg:#1f1f23;--warn:#fca5a5;--shadow:0 1px 3px rgba(0,0,0,.4),0 4px 12px rgba(0,0,0,.3)}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65;margin:0;font-size:17px;-webkit-font-smoothing:antialiased}
+article{max-width:740px;margin:0 auto;padding:3rem 1.5rem 5rem}
+.kicker{font-family:ui-monospace,"SF Mono",Monaco,monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 .85rem;font-weight:600}
+h1{font-size:clamp(2rem,5vw,2.85rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 1.1rem;font-weight:800}
+.dek{color:var(--muted);font-size:clamp(1.05rem,2.5vw,1.2rem);line-height:1.5;margin:0 0 1.75rem;max-width:60ch}
+.byline{color:var(--soft);font-size:.875rem;font-family:ui-monospace,monospace;margin:0 0 2.5rem}
+.updated{color:var(--soft);font-size:.875rem;font-family:ui-monospace,monospace;margin:0 0 2.5rem}
+.byline + .updated{margin-top:-2rem}
+.byline strong{color:var(--text);font-weight:600}
+.hero{margin:0 0 2.5rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
+h2{font-size:clamp(1.4rem,3vw,1.75rem);line-height:1.22;letter-spacing:-.015em;margin:3rem 0 1rem;font-weight:700;scroll-margin-top:1rem}
+h3{font-size:1.2rem;margin:2rem 0 .75rem;font-weight:700}
+p{margin:0 0 1.25rem}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--accent-deep)}
+code{font-family:ui-monospace,"SF Mono",Monaco,monospace;font-size:.9em;background:var(--code-bg);border:1px solid var(--border);padding:.1em .4em;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:1rem;overflow-x:auto;font-size:.875rem}
+pre code{background:none;border:none;padding:0}
+blockquote{border-left:3px solid var(--accent);padding:.4rem 0 .4rem 1.25rem;margin:0 0 1.5rem;color:var(--muted)}
+ul,ol{margin:0 0 1.25rem;padding-left:1.5rem}
+li{margin:.35rem 0}
+strong{font-weight:700;color:var(--text)}
+img{max-width:100%;height:auto}
+svg{max-width:100%;height:auto}
+figure{margin:0 0 1.75rem}
+figure svg{display:block;margin:0 auto}
+figcaption{color:var(--muted);font-size:.875rem;margin-top:.5rem}
+.table-wrap{max-width:100%;overflow-x:auto;margin:0 0 1.5rem;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--border);padding:.5rem .75rem;text-align:left;vertical-align:top}
+th{background:var(--code-bg);font-weight:700}
+.post-footer{margin-top:4rem;padding-top:2rem;border-top:1px solid var(--border);font-size:.875rem;color:var(--muted);font-family:ui-monospace,monospace;display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between}
+.post-footer a{color:var(--accent);text-decoration:none}
+::selection{background:var(--accent);color:var(--bg)}
+@media print{body{background:#fff;color:#000;font-size:11pt}article{max-width:none;padding:0 1rem}.hero{box-shadow:none}.table-wrap{overflow:visible}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I get the HEVC extension for free?", "acceptedAnswer": {"@type": "Answer", "text": "Not through a supported route for most people. A free \"from Device Manufacturer\" version exists for PC makers, and copies posted elsewhere are unofficial and may not work (Windows Latest). The Microsoft Store page lists a free trial. VLC is the free alternative."}}, {"@type": "Question", "name": "Why does Microsoft charge for HEVC?", "acceptedAnswer": {"@type": "Answer", "text": "HEVC is covered by patent pools. Via LA's HEVC program lists Microsoft as a licensee, and Access Advance took over that program on 15 December 2025. Windows Latest reads the $0.99 as Microsoft passing royalties on. That's the publication's interpretation, not a Microsoft statement."}}, {"@type": "Question", "name": "Will email or Messages convert the video for me?", "acceptedAnswer": {"@type": "Answer", "text": "They might. Apple says AirDrop, Messages and email might send a more compatible H.264 copy to devices that can't play HEVC, while iCloud Photos keeps the original format (Apple). To be sure, send an H.264 copy yourself."}}]}</script>
+<style>.yo-demo{margin:1.75rem 0}.yo-demo video{display:block;width:100%;height:auto;border-radius:12px}.hero figcaption{padding:.55rem .9rem;font-size:.8125rem;line-height:1.45;color:var(--muted)}.hero figcaption a{color:inherit}article img[src*='/meme-']{display:block;width:auto;max-width:100%;max-height:min(560px,80vh);margin-inline:auto}.yo-bar{border-bottom:1px solid var(--border)}.yo-bar-in,.yo-foot-in{max-width:740px;margin:0 auto;padding:0 1.5rem}.yo-bar-in{display:flex;align-items:center;gap:4px;min-height:60px}.yo-brand{display:inline-flex;align-items:center;gap:10px;margin-right:auto;min-height:44px;color:var(--text);font-weight:600;font-size:1rem;text-decoration:none}.yo-brand img{border-radius:6px}.yo-bar a.yo-nav{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:var(--muted);font-size:.9375rem;text-decoration:none}.yo-bar a.yo-nav:hover{color:var(--text);background:var(--code-bg)}.yo-bar a.yo-get{color:var(--bg);background:var(--accent);font-weight:600}.yo-bar a.yo-get:hover{color:var(--bg);background:var(--accent-deep)}.yo-foot{border-top:1px solid var(--border);padding:2rem 0 calc(2.5rem + env(safe-area-inset-bottom,0px));font-size:.9375rem;color:var(--muted)}.yo-foot nav{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin-bottom:.5rem}.yo-foot nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none}.yo-foot nav a:hover{color:var(--text);text-decoration:underline}.yo-foot .yo-foot-label{display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-weight:600}.yo-foot p{margin:1rem 0 0;font-size:.8125rem}.yo-foot p a{color:inherit}@media (max-width:420px){.yo-bar-in{padding:0 1rem}.yo-bar a.yo-nav{padding:0 10px}}</style>
+</head>
+<body>
+<header class="yo-bar"><div class="yo-bar-in"><a class="yo-brand" href="/"><img src="/assets/icon-256.webp" width="28" height="28" alt="">YummyOrange</a><a class="yo-nav" href="/guides">Guides</a><a class="yo-nav yo-get" href="/#download">Get the app</a></div></header>
+<main id="main">
+<article>
+<header>
+<p class="kicker">IPhone video</p>
+<h1>iPhone Video Not Playing on Windows? Fix It From Your Mac</h1>
+<p class="dek">iPhone videos recorded in HEVC often won&#x27;t play on Windows. Make an H.264 copy on your Mac, or fix the PC with Microsoft&#x27;s $0.99 extension or free VLC.</p>
+<p class="byline"><strong>By YummyOrange Team</strong> &middot; 2026-12-05 &middot; 7 min read &middot; 1543 words</p>
+</header>
+<figure class="hero"><img src="/assets/blog/iphone-video-wont-play-on-windows/hero.jpg" fetchpriority="high" alt="An open MacBook and a phone on a wooden table in a kitchen." width="1200" height="630"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Apple-iphone-desk-laptop_(23699175703).jpg">Apple-iphone-desk-laptop (23699175703)</a> by www.Pixel.la Free Stock Photos, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a>, via Wikimedia Commons. Cropped.</figcaption></figure>
+<!--bs-body:start--><p>An iPhone video that won't play on Windows is most likely HEVC (H.265). iPhone 7 and later record HEVC when the camera is set to High Efficiency (<a href="https://support.apple.com/en-us/116944">Apple</a>), and Windows needs Microsoft's HEVC Video Extension to play it (<a href="https://support.microsoft.com/en-us/windows/codecs-in-media-player-d5c2cdcd-83a2-4805-abb0-c6888138e456">Microsoft</a>).</p>
+<p>The fix that needs nothing on the PC: make an H.264 copy on your Mac before you send it. Already sent? The PC can play HEVC with a $0.99 extension or the free VLC player. Other files giving Windows trouble? See <a href="https://yummyorange.com/convert-files-on-mac">how to convert any file on a Mac</a>.</p>
+<blockquote>
+<p><strong>Key Takeaways</strong></p>
+<ul>
+<li><strong>Cause:</strong> HEVC (H.265) video. Windows' built-in players need Microsoft's $0.99 HEVC Video Extensions.</li>
+<li><strong>Fix it before sending:</strong> make an H.264 copy on your Mac with QuickTime Player, Finder or a free converter.</li>
+<li><strong>Safest file:</strong> an H.264 MP4 with AAC sound. Windows 11 plays it with nothing to install.</li>
+<li><strong>Fix it on the PC:</strong> the $0.99 extension or the free VLC player. Either one fixes only that PC.</li>
+<li><strong>Stop new HEVC videos:</strong> iPhone Settings &gt; Camera &gt; Formats &gt; Most Compatible.</li>
+</ul>
+</blockquote>
+<h2 id="why-wont-iphone-videos-play-on-windows">Why won't iPhone videos play on Windows?</h2>
+<p>HEVC fits the same picture into a smaller file, and Windows' built-in players need a paid add-on to decode it.</p>
+<ul>
+<li><strong>Half the bitrate:</strong> HEVC matches H.264's perceived quality at about 50% lower bitrate, based on viewing tests (<a href="https://www.hhi.fraunhofer.de/en/departments/vca/research-groups/video-coding-technologies/research-topics/past-research-topics/hevc-high-efficiency-video-coding.html">Fraunhofer HHI</a>; <a href="https://www.microsoft.com/en-us/research/?p=798952">Ohm, Sullivan et al., IEEE, 2012</a>).</li>
+<li><strong>Fine on your Mac:</strong> Apple devices play HEVC, so the clip looks normal before you send it (<a href="https://support.apple.com/en-us/116944">Apple</a>).</li>
+<li><strong>Extra on Windows:</strong> HEVC Video Extensions cost $0.99 in the US Microsoft Store in December 2026 (<a href="https://apps.microsoft.com/detail/9nmzlz57r3t7">Microsoft Store</a>).</li>
+</ul>
+<p><img alt="Meme of a woman holding her forehead at a laptop, captioned &#x27;Mom sent the birthday video&#x27; and &#x27;Windows: 0xc00d5212&#x27;." src="/assets/blog/iphone-video-wont-play-on-windows/meme-windows-codec-error.jpg" width="1200" height="799" loading="lazy" decoding="async"></p>
+<p><em>Base photo: <a href="https://commons.wikimedia.org/wiki/File:Frustrated_woman_working_on_laptop_in_a_bright_kitchen.jpg">“Frustrated woman working on laptop in a bright kitchen”</a> by Shixart1985, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, via Wikimedia Commons; caption added.</em></p>
+<p>What the person on Windows sees, according to users in a 2019 <a href="https://learn.microsoft.com/en-us/answers/a/5347404">Microsoft Q&amp;A thread</a>:</p>
+<ul>
+<li>Error <strong>0xc00d5212</strong>, a missing-codec error</li>
+<li>Sound, but a black picture</li>
+</ul>
+<h2 id="is-your-video-hevc-check-on-your-mac">Is your video HEVC? Check on your Mac</h2>
+<ol>
+<li>Select the video in Finder. In Photos only? Drag it to the desktop first.</li>
+<li>Choose <strong>File &gt; Get Info</strong>.</li>
+<li>Open <strong>More Info</strong> and read <strong>Codecs</strong>.</li>
+</ol>
+<ul>
+<li><strong>HEVC:</strong> pick a fix below.</li>
+<li><strong>H.264:</strong> HEVC isn't the problem, so these fixes won't help.</li>
+</ul>
+<h2 id="which-fix-should-you-use">Which fix should you use?</h2>
+<p>Fix the file on your Mac when you can't touch the PC. Fix the PC when it's yours.</p>
+
+
+<div class="table-wrap" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Fix</th>
+<th>Where</th>
+<th>Cost</th>
+<th>You get</th>
+<th>Best when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QuickTime Player export</td>
+<td>Mac</td>
+<td>Free, built in</td>
+<td>H.264 .mov</td>
+<td>One clip, nothing to install</td>
+</tr>
+<tr>
+<td>Finder Encode Selected Video Files</td>
+<td>Mac</td>
+<td>Free, built in</td>
+<td>H.264 copy</td>
+<td>Converting straight from Finder</td>
+</tr>
+<tr>
+<td>Free drag-and-drop app</td>
+<td>Mac</td>
+<td>Free, open source</td>
+<td>H.264 MP4 with AAC sound</td>
+<td>You want an MP4 that Windows 11 plays as is</td>
+</tr>
+<tr>
+<td>HEVC Video Extensions</td>
+<td>Windows PC</td>
+<td>$0.99</td>
+<td>HEVC plays in Windows' own players</td>
+<td>It's your PC</td>
+</tr>
+<tr>
+<td>VLC</td>
+<td>Windows PC</td>
+<td>Free</td>
+<td>HEVC plays in VLC</td>
+<td>It's your PC and you'd rather not pay</td>
+</tr>
+<tr>
+<td>Most Compatible</td>
+<td>iPhone</td>
+<td>Free</td>
+<td>H.264 recordings from now on</td>
+<td>Future videos</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fix-1-export-h264-from-quicktime-player">Fix 1: Export H.264 from QuickTime Player</h2>
+<p>QuickTime Player comes with every Mac and can re-export the video as H.264 (<a href="https://support.apple.com/guide/quicktime-player/export-movies-qtp20e395859/mac">Apple QuickTime guide</a>).</p>
+<ol>
+<li>Open the video in QuickTime Player.</li>
+<li>Choose <strong>File &gt; Export As</strong> and pick the video's resolution, 4K or 1080p.</li>
+<li>In the pop-up menu, change <strong>Smaller File Size (HEVC)</strong> to <strong>Greater Compatibility (H.264)</strong>.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p><strong>Check:</strong> Get Info on the copy shows H.264.</p>
+<ul>
+<li>See an HEVC checkbox instead of a menu? Untick it.</li>
+<li>720p and 480p always export as H.264 (<a href="https://support.apple.com/en-us/116944">Apple</a>).</li>
+<li>The copy is a .mov, not an MP4. Need an MP4? Use Fix 3.</li>
+</ul>
+<h2 id="fix-2-encode-it-from-finder">Fix 2: Encode it from Finder</h2>
+<p>Finder can make an H.264 copy without opening any app (<a href="https://support.apple.com/en-us/116944">Apple</a>).</p>
+<ol>
+<li>Control-click the video in Finder.</li>
+<li>Choose <strong>Services &gt; Encode Selected Video Files</strong>.</li>
+<li>Pick an <strong>H.264</strong> setting that matches the video's resolution.</li>
+<li>Confirm, and wait for the new copy.</li>
+</ol>
+<p><strong>Check:</strong> Get Info on the new file shows H.264.</p>
+<ul>
+<li>Not in the menu? Users on <a href="https://discussions.apple.com/thread/255433354">Apple Community</a> say it can be switched off in System Settings &gt; Keyboard &gt; Keyboard Shortcuts &gt; Services.</li>
+</ul>
+<h2 id="fix-3-convert-to-mp4-with-a-free-app">Fix 3: Convert to MP4 with a free app</h2>
+<p>YummyOrange, a free, open-source (MIT) Mac app, turns the video into an H.264 MP4 with AAC sound in one drag. Disclosure: we make it.</p>
+<ol>
+<li>Open the app. It runs from the menu bar.</li>
+<li>Video only in Photos? Drag it to the desktop first.</li>
+<li>Start dragging the .mov, press <strong>⇧ Shift</strong>, and let go on <strong>MP4</strong>.</li>
+<li>Copy the new <strong>name.mp4</strong> to the PC. The PC needs no add-on.</li>
+</ol>
+<p><strong>Check:</strong> Get Info lists H.264 and AAC under Codecs. Both are on Microsoft's list of formats Windows 11 plays out of the box.</p>
+<figure class="yo-demo"><video src="/assets/guides/iphone-video-wont-play-on-windows.mp4" width="800" height="500" autoplay muted loop playsinline preload="metadata" aria-label="An iPhone video is dragged on a Mac, and a wheel of formats opens under the pointer, with the pointer on MP4 and MKV, WebM, AVI, WMV, GIF, MP3, M4A and WMA around it."></video></figure>
+<ul>
+<li>Same resolution, a little quality lost.</li>
+<li>Runs on your Mac. Nothing is uploaded.</li>
+<li>Needs macOS 13 Ventura or later on an Apple silicon Mac. About 7 MB.</li>
+<li><a href="https://yummyorange.com/#download">Download the free app</a> or <a href="https://github.com/furqan4545/yummyorange">read the source on GitHub</a>.</li>
+<li>Comparing options? See these <a href="https://yummyorange.com/best-free-file-converter-for-mac">free file converters for Mac</a>.</li>
+</ul>
+<h2 id="fix-it-on-the-windows-pc-instead">Fix it on the Windows PC instead</h2>
+<p>Installing something on a PC fixes only that PC. It suits your own computer, not a relative's.</p>
+<h3 id="buy-hevc-video-extensions-099">Buy HEVC Video Extensions ($0.99)</h3>
+<ol>
+<li>On the PC, open the Microsoft Store and search for <strong>HEVC Video Extensions</strong>.</li>
+<li>Check that the publisher is <strong>Microsoft Corporation</strong>, then buy it ($0.99 in the US, December 2026).</li>
+<li>Open the video again.</li>
+</ol>
+<ul>
+<li>Needs Windows 10 build 16299 or later (<a href="https://apps.microsoft.com/detail/9nmzlz57r3t7">Microsoft Store</a>).</li>
+<li>4K needs hardware support, such as an Intel 7th-gen Core or newer. Without it, Microsoft says playback "might vary".</li>
+<li>The free "from Device Manufacturer" version is meant for PC makers. Copies on other sites are unofficial and may not work (<a href="https://windowslatest.com/2025/07/16/can-you-get-hevc-codec-for-free-on-windows-11">Windows Latest</a>). Buy only from Microsoft.</li>
+</ul>
+<h3 id="or-play-it-in-vlc-free">Or play it in VLC (free)</h3>
+<ul>
+<li>VLC plays HEVC on its own. Version 3.0 added HEVC hardware decoding on Windows (<a href="https://www.videolan.org/vlc/releases/3.0.0.html">VideoLAN</a>).</li>
+<li>Download it only from videolan.org.</li>
+</ul>
+<h2 id="stop-your-iphone-recording-hevc">Stop your iPhone recording HEVC</h2>
+<ol>
+<li>Open <strong>Settings &gt; Camera &gt; Formats</strong>.</li>
+<li>Tap <strong>Most Compatible</strong>.</li>
+</ol>
+<ul>
+<li>New videos record as H.264 and new photos save as JPEG (<a href="https://support.apple.com/en-us/116944">Apple</a>).</li>
+<li>Videos you already shot stay HEVC.</li>
+<li>New files take more space.</li>
+<li>Importing to a PC over USB? Apple says the iPhone might convert videos to H.264 on the way, unless <strong>Keep Originals</strong> is selected in Settings &gt; Apps &gt; Photos.</li>
+<li>Old photos stuck as HEIC? <a href="https://yummyorange.com/heic-to-jpg-on-mac">Convert HEIC to JPG on a Mac</a>.</li>
+</ul>
+<h2 id="colours-look-washed-out-on-windows">Colours look washed out on Windows?</h2>
+<p>HDR may be the cause. Users on <a href="https://community.adobe.com/questions-729/problem-with-viewing-hdr-video-on-windows-10-1392686">Adobe Community</a> and the <a href="https://forums.plex.tv/t/iphone13-hdr-videos-causing-stuttering-and-messed-up-colors-on-windows/838016">Plex forums</a> report iPhone HDR clips looking washed out in some Windows players and editors.</p>
+<p>To record new clips without HDR, turn off <strong>Settings &gt; Camera &gt; Record Video &gt; HDR Video</strong> (<a href="https://support.apple.com/en-us/guide/iphone/iphc1827d32f/26/ios">Apple iPhone User Guide</a>).</p>
+<h2 id="will-the-copy-look-worse-or-get-bigger">Will the copy look worse or get bigger?</h2>
+<p>A little worse, and often bigger.</p>
+<ul>
+<li>Re-encoding can't add detail back. Convert from the original and keep its resolution.</li>
+<li>H.264 needs about twice the bitrate of HEVC for the same look (<a href="https://www.hhi.fraunhofer.de/en/departments/vca/research-groups/video-coding-technologies/research-topics/past-research-topics/hevc-high-efficiency-video-coding.html">Fraunhofer HHI</a>), so an H.264 copy of equal quality comes out bigger.</li>
+<li>Too big to email? The app's <strong>Compress to…</strong> fits the video to a size in MB. See <a href="https://yummyorange.com/compress-video-for-email-on-mac">how to email a video that's too large</a>.</li>
+</ul>
+<p><img alt="Bar chart: for the same picture quality, HEVC needs a bitrate of 1x and H.264 about 2x. Approximate, varies by video." src="/assets/blog/iphone-video-wont-play-on-windows/hevc-vs-h264-bitrate.svg" width="960" height="300" loading="lazy" decoding="async"></p>
+<h2 id="keep-private-videos-off-online-converters">Keep private videos off online converters</h2>
+<p>Uploading a video to an online converter hands a copy to a third party. All three Mac fixes above work on your Mac.</p>
+<ul>
+<li><strong>Location rides along:</strong> Apple says location is embedded in each photo and video (<a href="https://support.apple.com/guide/personal-safety/manage-location-metadata-in-photos-ips0d7a5df82/web">Apple Personal Safety guide</a>).</li>
+<li><strong>On iPhone:</strong> tap Share &gt; Options and turn off Location before sending.</li>
+<li><strong>In Photos on a Mac:</strong> choose Image &gt; Location &gt; Hide Location.</li>
+<li><strong>Already a file?</strong> <a href="https://yummyorange.com/remove-metadata-on-mac">Remove location and metadata on a Mac</a>.</li>
+</ul>
+<h2 id="faq">FAQ</h2>
+<h3 id="can-i-get-the-hevc-extension-for-free">Can I get the HEVC extension for free?</h3>
+<p>Not through a supported route for most people. A free "from Device Manufacturer" version exists for PC makers, and copies posted elsewhere are unofficial and may not work (<a href="https://windowslatest.com/2025/07/16/can-you-get-hevc-codec-for-free-on-windows-11">Windows Latest</a>). The Microsoft Store page lists a free trial. VLC is the free alternative.</p>
+<h3 id="why-does-microsoft-charge-for-hevc">Why does Microsoft charge for HEVC?</h3>
+<p>HEVC is covered by patent pools. <a href="https://www.via-la.com/?p=12449">Via LA's HEVC program</a> lists Microsoft as a licensee, and <a href="https://accessadvance.com/hevc/">Access Advance</a> took over that program on 15 December 2025. Windows Latest reads the $0.99 as Microsoft passing royalties on. That's the publication's interpretation, not a Microsoft statement.</p>
+<h3 id="will-email-or-messages-convert-the-video-for-me">Will email or Messages convert the video for me?</h3>
+<p>They might. Apple says AirDrop, Messages and email might send a more compatible H.264 copy to devices that can't play HEVC, while iCloud Photos keeps the original format (<a href="https://support.apple.com/en-us/116944">Apple</a>). To be sure, send an H.264 copy yourself.</p>
+<h2 id="the-bottom-line">The bottom line</h2>
+<p>Send an H.264 MP4 and the person on Windows 11 doesn't need to install anything. If you often send videos to Windows, switch your iPhone to Most Compatible.</p>
+<p>Related guides:</p>
+<ul>
+<li><a href="https://yummyorange.com/mov-to-mp4-on-mac">Convert MOV to MP4 on a Mac</a></li>
+<li><a href="https://yummyorange.com/trim-video-on-mac">Trim a video before sending it</a></li>
+<li><a href="https://yummyorange.com/convert-video-to-mp4-on-mac">Convert MKV, WebM or AVI to MP4</a></li>
+</ul>
+<p><em>Menu paths and prices checked against Apple and Microsoft pages, December 2026.</em></p>
+<hr>
+<p><strong>About this guide.</strong> Written by the YummyOrange Team, who make YummyOrange. Researched from the sources linked above, drafted with AI (Anthropic’s Claude) and scored by a 100-point review before publishing. <a href="https://yummyorange.com/about#how-we-write">How the YummyOrange Team writes and checks guides</a>. Spotted a mistake? <a href="https://github.com/furqan4545/yummyorange/issues">Report it on GitHub</a>.</p><!--bs-body:end-->
+<footer class="post-footer"><span>Published at <a href="https://yummyorange.com" data-bs-generated="1">YummyOrange</a></span><span>2026-12-05 &middot; YummyOrange Team</span></footer>
+</article>
+</main>
+<footer class="yo-foot"><div class="yo-foot-in"><nav aria-label="Footer"><a href="/">YummyOrange</a><a href="/guides">Guides</a><a href="/release-notes">Release notes</a><a href="/about">About</a><a href="/privacy">Privacy policy</a><a href="https://github.com/furqan4545/yummyorange">GitHub</a></nav><nav aria-label="Compare"><span class="yo-foot-label">Compare</span><a href="/tangerine-vs-yummyorange">Tangerine vs YummyOrange</a><a href="/tangerine-alternative">Tangerine alternatives</a><a href="/permute-alternative">Permute alternatives</a><a href="/best-free-file-converter-for-mac">Best free converters</a></nav><p>© 2026 <a href="https://epoxlab.com">Epoxlab LLC</a>, maker of YummyOrange. Mac and macOS are trademarks of Apple Inc.</p></div></footer>
+</body>
+</html>

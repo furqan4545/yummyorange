@@ -3,7 +3,7 @@ title: "How to Make a Talking AI Avatar from One Photo, Free"
 description: "Turn one photo and your voice into a video of you talking, for $0. Exact steps for LongCat on Kaggle or your own Mac, real run times, and fixes for bad results."
 date: "2026-12-29"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/blog/talking-ai-avatar-from-photo"
+canonical: "https://yummyorange.com/talking-ai-avatar-from-photo"
 slug: "talking-ai-avatar-from-photo"
 site_name: "YummyOrange"
 lang: "en"
@@ -50,7 +50,7 @@ The avatar copies your photo, so this step matters most.
 
 ![Two close-ups of the same man's mouth. On the left, the AI gave him straight, perfect teeth because his mouth was closed in the photo. On the right, his real teeth with a small gap.](teeth.webp)
 
-**Tip:** film yourself talking for a minute and pick one good frame. It looks more natural than a posed smile. If there's too much room around you, [crop the photo](https://yummyorange.com/blog/crop-image-on-mac) so your head and shoulders fill it.
+**Tip:** film yourself talking for a minute and pick one good frame. It looks more natural than a posed smile. If there's too much room around you, [crop the photo](https://yummyorange.com/crop-image-on-mac) so your head and shoulders fill it.
 
 ## Step 2: Record your voice
 
@@ -58,8 +58,8 @@ Record your voice in a quiet room, and leave about 0.4 seconds of silence before
 
 ![A sound wave of the voice file. The first 0.4 seconds are flat and marked in yellow, then the voice begins.](silence.webp)
 
-- Save it as WAV or MP3. If you filmed yourself, you can [take the sound out of the video](https://yummyorange.com/blog/video-to-mp3-on-mac).
-- Cut away noise at the end by [trimming the audio](https://yummyorange.com/blog/trim-audio-on-mac), but keep the silence at the start.
+- Save it as WAV or MP3. If you filmed yourself, you can [take the sound out of the video](https://yummyorange.com/video-to-mp3-on-mac).
+- Cut away noise at the end by [trimming the audio](https://yummyorange.com/trim-audio-on-mac), but keep the silence at the start.
 - Make a 3 or 4 second test first. If the face looks wrong, change the photo before you wait for the long video.
 
 ## Step 3: Make the video on Kaggle
@@ -161,9 +161,9 @@ Take one level photo with your teeth showing, record your voice with a short sil
 
 Related guides:
 
-- [Crop an image on a Mac](https://yummyorange.com/blog/crop-image-on-mac), to get your photo ready
-- [Trim audio on a Mac](https://yummyorange.com/blog/trim-audio-on-mac), to clean up your voice file
-- [Compress files on a Mac](https://yummyorange.com/blog/compress-files-on-mac), to make the finished video smaller
+- [Crop an image on a Mac](https://yummyorange.com/crop-image-on-mac), to get your photo ready
+- [Trim audio on a Mac](https://yummyorange.com/trim-audio-on-mac), to clean up your voice file
+- [Compress files on a Mac](https://yummyorange.com/compress-files-on-mac), to make the finished video smaller
 
 ---
 

@@ -3,7 +3,7 @@ title: "How to Merge PDF Files on a Mac (Free, No Upload)"
 description: "Merge PDF files on a Mac for free with Preview or Finder, with nothing uploaded. Plus fixes for pages in the wrong place and online mergers' limits."
 date: "2026-12-06"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/blog/merge-pdf-on-mac"
+canonical: "https://yummyorange.com/merge-pdf-on-mac"
 slug: "merge-pdf-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-06"
 
 To merge PDF files on a Mac, open one PDF in Preview, choose **View > Thumbnails** and drag the other PDF from Finder into the sidebar ([Apple Preview User Guide](https://support.apple.com/guide/preview/prvw43696/mac)). Preview saves changes automatically, so choose **File > Duplicate** first and work in the copy. You don't need to install or upload anything.
 
-These steps are for macOS Golden Gate (27). Apple's guides show the same menus on Tahoe (26) and Sequoia (15). Combining photos rather than PDFs? See [how to turn JPGs into one PDF](https://yummyorange.com/blog/jpg-to-pdf-on-mac).
+These steps are for macOS Golden Gate (27). Apple's guides show the same menus on Tahoe (26) and Sequoia (15). Combining photos rather than PDFs? See [how to turn JPGs into one PDF](https://yummyorange.com/jpg-to-pdf-on-mac).
 
 > **Key Takeaways**
 >
@@ -108,7 +108,7 @@ Drag the PDFs, press ⌘ Command and let go on Merge PDF. That's how it works in
 - **Inserted pages landed after page 1:** Edit > Insert adds pages after the selected thumbnail. Drag the thumbnails into place (Apple: "Drag thumbnails to reorder them"). Next time, click the last thumbnail first.
 - **Finder's PDF is out of order:** Create PDF follows the order you selected the files. Delete the new PDF and Command-click the files again, in page order.
 - **Your original PDF changed:** Preview saves automatically. Next time, choose File > Duplicate first, or use Finder or the free app, which both make a new file.
-- **A PDF is password-protected:** you need its password. The free app refuses a locked PDF and says it "is password-protected. Use Remove Password first." Drag it, press ⌘ Command, let go on **Remove Password**, type the password, then merge the unlocked copy. Only unlock files you're allowed to. To lock the merged file again, see [password protect a PDF on a Mac](https://yummyorange.com/blog/password-protect-pdf-on-mac).
+- **A PDF is password-protected:** you need its password. The free app refuses a locked PDF and says it "is password-protected. Use Remove Password first." Drag it, press ⌘ Command, let go on **Remove Password**, type the password, then merge the unlocked copy. Only unlock files you're allowed to. To lock the merged file again, see [password protect a PDF on a Mac](https://yummyorange.com/password-protect-pdf-on-mac).
 - **Bookmarks missing:** Apple's Preview guide doesn't say whether combining keeps bookmarks. Open the merged PDF, choose **View > Bookmarks** and check before you delete the originals.
 
 ## Online PDF mergers: free limits and how long they keep your files
@@ -139,7 +139,7 @@ Shrink a copy in Preview ([Apple Preview User Guide](https://support.apple.com/g
 
 **Check:** zoom in on a page. Apple warns the result "may be of lower quality than the original."
 
-- **Need an exact size, like 1 MB?** See [compress a PDF to 1 MB on a Mac](https://yummyorange.com/blog/compress-pdf-to-1mb-on-mac). The free app's **Compress to…** takes a size in MB.
+- **Need an exact size, like 1 MB?** See [compress a PDF to 1 MB on a Mac](https://yummyorange.com/compress-pdf-to-1mb-on-mac). The free app's **Compress to…** takes a size in MB.
 
 ## FAQ
 
@@ -157,7 +157,7 @@ In Preview, yes: it saves changes automatically, so choose File > Duplicate firs
 
 ### Can I merge PDFs and photos into one PDF?
 
-Yes, in the free app. Drag PDFs and pictures together and let go on Merge PDF, and each picture becomes a page. Only photos? See [how to turn JPGs into one PDF on a Mac](https://yummyorange.com/blog/jpg-to-pdf-on-mac).
+Yes, in the free app. Drag PDFs and pictures together and let go on Merge PDF, and each picture becomes a page. Only photos? See [how to turn JPGs into one PDF on a Mac](https://yummyorange.com/jpg-to-pdf-on-mac).
 
 ### Do bookmarks survive when you merge PDFs?
 
@@ -169,9 +169,9 @@ Adobe's free merger takes up to 100 files, and iLovePDF's free plan takes 25 fil
 
 ## Next steps
 
-- [Edit the text](https://yummyorange.com/blog/edit-pdf-on-mac) in the merged PDF.
-- [Password protect the PDF](https://yummyorange.com/blog/password-protect-pdf-on-mac) before you send it.
-- [Turn every page into a JPG](https://yummyorange.com/blog/pdf-to-jpg-on-mac) when someone needs images instead.
+- [Edit the text](https://yummyorange.com/edit-pdf-on-mac) in the merged PDF.
+- [Password protect the PDF](https://yummyorange.com/password-protect-pdf-on-mac) before you send it.
+- [Turn every page into a JPG](https://yummyorange.com/pdf-to-jpg-on-mac) when someone needs images instead.
 
 *Steps follow Apple's Preview and Mac User Guides for macOS Golden Gate (27), as of December 2026.*
 

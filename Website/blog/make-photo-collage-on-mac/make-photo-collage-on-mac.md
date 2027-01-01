@@ -3,7 +3,7 @@ title: "How to Make a Photo Collage on a Mac: 4 Free Ways"
 description: "Make a photo collage on a Mac for free with Shortcuts, Freeform, Pages, Keynote or a drag-and-drop app. Exact steps, limits, Instagram sizes and privacy tips."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/blog/make-photo-collage-on-mac"
+canonical: "https://yummyorange.com/make-photo-collage-on-mac"
 slug: "make-photo-collage-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-05"
 
 The fastest free way to make a photo collage on a Mac is already installed (macOS Monterey or later). In the **Shortcuts** app, chain **Select Photos** to **Combine Images**, set it to **Grid**, and your photos come out as one picture ([MacMost](https://macmost.com/creating-photo-collages-and-gifs-using-mac-shortcuts.html)).
 
-The Photos app has no collage tool of its own ([MacMost](https://macmost.com/how-to-create-a-photo-collage-on-a-mac.html)). Want each photo on its own page instead of one picture? [Combine images into one PDF](https://yummyorange.com/blog/jpg-to-pdf-on-mac).
+The Photos app has no collage tool of its own ([MacMost](https://macmost.com/how-to-create-a-photo-collage-on-a-mac.html)). Want each photo on its own page instead of one picture? [Combine images into one PDF](https://yummyorange.com/jpg-to-pdf-on-mac).
 
 > **Key Takeaways**
 >
@@ -68,7 +68,7 @@ Freeform is Apple's free board app: drop photos anywhere, resize them and crop t
 - **No direct image export.** A screenshot works too: press Shift-Command-4 and drag across the board.
 - **Trim the margin.** MacMost notes the export adds one ([MacMost](https://macmost.com/creating-a-photo-collage-in-freeform.html)). In Preview, drag a selection around the board and choose Tools > Crop.
 - **Prefer video?** MacMost's [Freeform collage walkthrough](https://macmost.com/creating-a-photo-collage-in-freeform.html) shows the whole job.
-- Doing the PDF step often? [Convert a PDF to JPG](https://yummyorange.com/blog/pdf-to-jpg-on-mac) in one go.
+- Doing the PDF step often? [Convert a PDF to JPG](https://yummyorange.com/pdf-to-jpg-on-mac) in one go.
 
 ## Method 3: Pages or Keynote (exact placement)
 
@@ -119,9 +119,9 @@ Drag the photos, press ⌘ Command, let go on Collage…. That's the whole gestu
 
 Share a JPEG, sized for where it's going.
 
-- **iPhone photos:** they're HEIC by default. Your Mac opens HEIC on macOS High Sierra 10.13 or later. For a site or app that won't, export JPEG with File > Export in Photos or Preview ([Apple](https://support.apple.com/en-us/116944)), or [convert HEIC to JPG](https://yummyorange.com/blog/heic-to-jpg-on-mac) in a batch.
+- **iPhone photos:** they're HEIC by default. Your Mac opens HEIC on macOS High Sierra 10.13 or later. For a site or app that won't, export JPEG with File > Export in Photos or Preview ([Apple](https://support.apple.com/en-us/116944)), or [convert HEIC to JPG](https://yummyorange.com/heic-to-jpg-on-mac) in a batch.
 - **Instagram:** Meta's API for apps that post to Instagram accepts JPEG only, up to 8 MB, between 4:5 and 1.91:1, 320 to 1440 px wide, in sRGB ([Meta for Developers](https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media)). A 1080 x 1350 px (4:5) JPEG fits all of those. Rules inside the Instagram app may differ.
-- **Smaller file:** in Photos, File > Export lets you lower Size and JPEG Quality ([Apple Photos User Guide](https://support.apple.com/guide/photos/export-photos-videos-and-slideshows-pht6e157c5f/mac)). Need exact pixels? [Resize images on a Mac](https://yummyorange.com/blog/resize-images-on-mac).
+- **Smaller file:** in Photos, File > Export lets you lower Size and JPEG Quality ([Apple Photos User Guide](https://support.apple.com/guide/photos/export-photos-videos-and-slideshows-pht6e157c5f/mac)). Need exact pixels? [Resize images on a Mac](https://yummyorange.com/resize-images-on-mac).
 - **No quality loss:** Photos also exports TIFF and PNG, which are lossless but much bigger.
 
 ## Before you share: location, access and rights
@@ -129,7 +129,7 @@ Share a JPEG, sized for where it's going.
 A collage often holds family photos, so check three things before it leaves your Mac.
 
 - **Location:** in Photos on Mac, select the photos and choose **Image > Location > Hide Location**. On iPhone, tap Options in the Share sheet and turn off Location ([Apple Personal Safety User Guide](https://support.apple.com/guide/personal-safety/ips0d7a5df82/web)).
-- **Not sure your collage tool drops location data?** [Remove location and metadata](https://yummyorange.com/blog/remove-metadata-on-mac) from the finished file before posting.
+- **Not sure your collage tool drops location data?** [Remove location and metadata](https://yummyorange.com/remove-metadata-on-mac) from the finished file before posting.
 - **Freeform boards** live in iCloud, and a shared board can have up to 100 collaborators ([Apple Newsroom](https://www.apple.com/newsroom/2022/12/apple-launches-freeform-a-powerful-new-app-designed-for-creative-collaboration/)). Check who has access before adding family photos.
 - **Rights:** use your own or licensed photos. Under US law, copyright in a compilation covers only what its maker added, and doesn't extend to material used unlawfully ([17 U.S.C. 103](https://www.law.cornell.edu/uscode/text/17/103)).
 
@@ -153,9 +153,9 @@ Build the Shortcuts grid once and run it from Finder whenever you need a collage
 
 Related guides:
 
-- [Turn a video into a GIF on a Mac](https://yummyorange.com/blog/video-to-gif-on-mac)
-- [Convert WebP to JPG on a Mac](https://yummyorange.com/blog/webp-to-jpg-on-mac)
-- [Convert any file on your Mac](https://yummyorange.com/blog/convert-files-on-mac)
+- [Turn a video into a GIF on a Mac](https://yummyorange.com/video-to-gif-on-mac)
+- [Convert WebP to JPG on a Mac](https://yummyorange.com/webp-to-jpg-on-mac)
+- [Convert any file on your Mac](https://yummyorange.com/convert-files-on-mac)
 
 ---
 

@@ -3,7 +3,7 @@ title: "How to Convert PDF to JPG on Mac: Every Page, Free"
 description: "Preview saves only one page. Convert every page of a PDF to JPG on a Mac with Shortcuts, Automator or a free drag-and-drop app, and see when PNG is better."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/blog/pdf-to-jpg-on-mac"
+canonical: "https://yummyorange.com/pdf-to-jpg-on-mac"
 slug: "pdf-to-jpg-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-05"
 
 Preview turns a PDF page into a JPG, but **only one page**. For every page, build a Shortcuts Quick Action once, or drag the PDF onto a free app. Each page then becomes its own JPG, since a JPG holds a single image ([Adobe](https://www.adobe.com/acrobat/online/pdf-to-jpg.html), [PDF Expert](https://pdfexpert.com/how-to-convert-pdf-to-jpg)).
 
-Converting other files too? See [how to convert any file on a Mac](https://yummyorange.com/blog/convert-files-on-mac).
+Converting other files too? See [how to convert any file on a Mac](https://yummyorange.com/convert-files-on-mac).
 
 > **Key Takeaways**
 >
@@ -90,7 +90,7 @@ Drag the PDF, press Shift, drop on JPG. YummyOrange, a free, open-source (MIT) M
 - **Where they go:** next to the PDF, not in a folder. Long PDF? Put it in its own folder first.
 - **One-page PDF:** you get "name.jpg".
 - **Privacy:** it all runs on your Mac. Nothing is uploaded.
-- **Other formats:** the same wheel has SVG (each page as a drawing) and DOCX. For editable text, see [PDF to Word on a Mac](https://yummyorange.com/blog/pdf-to-word-on-mac).
+- **Other formats:** the same wheel has SVG (each page as a drawing) and DOCX. For editable text, see [PDF to Word on a Mac](https://yummyorange.com/pdf-to-word-on-mac).
 - [Download the free app](https://yummyorange.com/#download) or [read the source on GitHub](https://github.com/furqan4545/yummyorange).
 
 ## Method 4: Automator (if you already use it)
@@ -115,7 +115,7 @@ Adobe's free online tool converts every page to JPG, PNG or TIFF, but your PDF l
 - **FBI advice:** keep antivirus software current, and report incidents at IC3.gov.
 - **Our advice:** keep contracts, IDs and tax forms on your Mac, and use a method above.
 
-Comparing desktop tools? See [the best free file converters for Mac](https://yummyorange.com/blog/best-free-file-converter-for-mac).
+Comparing desktop tools? See [the best free file converters for Mac](https://yummyorange.com/best-free-file-converter-for-mac).
 
 ## JPG or PNG for PDF pages?
 
@@ -130,7 +130,7 @@ Choose PNG for text, diagrams and line art. Choose JPG for photo-heavy pages or 
 
 ### Can Finder's Convert Image turn a PDF into JPGs?
 
-Not that Apple documents. Apple describes Finder's Convert Image Quick Action for image files, such as HEIC to JPEG, and doesn't mention PDFs ([Apple Mac User Guide](https://support.apple.com/guide/mac-help/mchl97ff9142/mac)). The "Convert Image" in Cult of Mac's guide is a separate shortcut you download, and it does split a PDF into one image per page ([Cult of Mac](https://www.cultofmac.com/how-to/pdf-to-jpg)). For photos, see [HEIC to JPG on a Mac](https://yummyorange.com/blog/heic-to-jpg-on-mac).
+Not that Apple documents. Apple describes Finder's Convert Image Quick Action for image files, such as HEIC to JPEG, and doesn't mention PDFs ([Apple Mac User Guide](https://support.apple.com/guide/mac-help/mchl97ff9142/mac)). The "Convert Image" in Cult of Mac's guide is a separate shortcut you download, and it does split a PDF into one image per page ([Cult of Mac](https://www.cultofmac.com/how-to/pdf-to-jpg)). For photos, see [HEIC to JPG on a Mac](https://yummyorange.com/heic-to-jpg-on-mac).
 
 ### How do I convert a password-protected PDF?
 
@@ -146,13 +146,13 @@ It depends on the method.
 
 ### How do I turn the JPGs back into one PDF?
 
-Follow [how to combine images into one PDF on a Mac](https://yummyorange.com/blog/jpg-to-pdf-on-mac). In the drag-and-drop app, Make PDF turns the pictures back into one PDF.
+Follow [how to combine images into one PDF on a Mac](https://yummyorange.com/jpg-to-pdf-on-mac). In the drag-and-drop app, Make PDF turns the pictures back into one PDF.
 
 ## Next steps
 
-- [Resize the images](https://yummyorange.com/blog/resize-images-on-mac) before you email or post them.
-- [Compress a PDF to 1 MB](https://yummyorange.com/blog/compress-pdf-to-1mb-on-mac) when the upload has to stay a PDF.
-- [Copy text from a scanned PDF](https://yummyorange.com/blog/copy-text-from-scanned-pdf-on-mac) when you need the words, not pictures.
+- [Resize the images](https://yummyorange.com/resize-images-on-mac) before you email or post them.
+- [Compress a PDF to 1 MB](https://yummyorange.com/compress-pdf-to-1mb-on-mac) when the upload has to stay a PDF.
+- [Copy text from a scanned PDF](https://yummyorange.com/copy-text-from-scanned-pdf-on-mac) when you need the words, not pictures.
 
 ---
 

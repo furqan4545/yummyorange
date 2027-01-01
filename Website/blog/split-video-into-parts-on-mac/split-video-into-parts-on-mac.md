@@ -3,7 +3,7 @@ title: "How to Split a Video into Parts on a Mac (4 Free Ways)"
 description: "Split a video into parts on a Mac for free with QuickTime, iMovie, ffmpeg or an app that cuts equal parts, plus WhatsApp, Instagram and Shorts limits."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/blog/split-video-into-parts-on-mac"
+canonical: "https://yummyorange.com/split-video-into-parts-on-mac"
 slug: "split-video-into-parts-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-05"
 
 QuickTime Player comes with macOS and can split a video in a few clicks. Open the video, choose **View > Show Clips**, move the playhead to the cut and press **Command-Y** ([Apple](https://support.apple.com/guide/quicktime-player/split-a-movie-into-clips-qtpa2d90df3d/mac)).
 
-There's a catch: QuickTime can't save each part as its own file, so you have to export the parts one at a time. To get equal parts saved in one go, use a free app or a single Terminal command. If you only want to keep one section, [trim the video](https://yummyorange.com/blog/trim-video-on-mac) instead.
+There's a catch: QuickTime can't save each part as its own file, so you have to export the parts one at a time. To get equal parts saved in one go, use a free app or a single Terminal command. If you only want to keep one section, [trim the video](https://yummyorange.com/trim-video-on-mac) instead.
 
 > **Key Takeaways**
 >
@@ -59,7 +59,7 @@ QuickTime can't export each clip as a separate file. Apple's advice is to "split
 
 - **Need just one part?** Trim (**Command-T**) is faster: drag the yellow handles to the part's start and end ([Apple](https://support.apple.com/guide/quicktime-player/qtpf2115f6fd/mac)).
 - **Format:** at 4K and 1080p, pick Smaller File Size (HEVC) or Greater Compatibility (H.264).
-- **No MP4:** Apple says QuickTime "doesn't export movies as MP4 videos" ([Apple](https://support.apple.com/guide/quicktime-player/qtp20e395859/mac)). If you need MP4, see [how to convert MOV to MP4 on a Mac](https://yummyorange.com/blog/mov-to-mp4-on-mac).
+- **No MP4:** Apple says QuickTime "doesn't export movies as MP4 videos" ([Apple](https://support.apple.com/guide/quicktime-player/qtp20e395859/mac)). If you need MP4, see [how to convert MOV to MP4 on a Mac](https://yummyorange.com/mov-to-mp4-on-mac).
 
 ## 2. Split a video in iMovie
 
@@ -128,7 +128,7 @@ Check the limit of the place you're posting to. Splitting is the right fix when 
 
 - **WhatsApp Status:** 90 seconds max ([WhatsApp Help](https://faq.whatsapp.com/823886715479103/)).
 - **Instagram Story:** up to 60 seconds per clip. Instagram splits longer videos for you ([Instagram](https://about.instagram.com/blog/tips-and-tricks/how-to-use-instagram-stories)).
-- **YouTube Shorts:** up to 3 minutes for square or vertical videos uploaded after October 15, 2024 ([YouTube Help](https://support.google.com/youtube/answer/15424877?hl=en)). Splitting won't make a wide video vertical, so [crop it](https://yummyorange.com/blog/crop-video-on-mac) first.
+- **YouTube Shorts:** up to 3 minutes for square or vertical videos uploaded after October 15, 2024 ([YouTube Help](https://support.google.com/youtube/answer/15424877?hl=en)). Splitting won't make a wide video vertical, so [crop it](https://yummyorange.com/crop-video-on-mac) first.
 
 One-minute parts work for all three.
 
@@ -144,7 +144,7 @@ When the limit is on file size, there's usually a better fix than cutting the vi
 | WhatsApp chat | 64 MB per video (100 MB at 720p on fast connections) | Send it as a Document, up to 2 GB ([WhatsApp Help](https://faq.whatsapp.com/823886715479103/)). |
 | USB drive formatted FAT32 | 4 GiB per file | Splitting is the fix here: keep each part under 4 GiB. Or use an exFAT drive ([Microsoft](https://learn.microsoft.com/en-us/windows/win32/fileio/filesystem-functionality-comparison)). |
 
-If you need a smaller file rather than more files, see [how to email a video that's too large](https://yummyorange.com/blog/compress-video-for-email-on-mac).
+If you need a smaller file rather than more files, see [how to email a video that's too large](https://yummyorange.com/compress-video-for-email-on-mac).
 
 ## Does splitting a video lose quality?
 
@@ -170,7 +170,7 @@ Apple says that if QuickTime shows no export options, "the recording may be copy
 
 ### Can I split an audio file the same way?
 
-Yes. In the free app, MP3, M4A, WAV and other sound files open with a waveform, and each part keeps the original format. The ffmpeg command works on audio too, as long as you keep your file's extension in the output name. If you only need the sound from a video, [convert the video to MP3](https://yummyorange.com/blog/video-to-mp3-on-mac).
+Yes. In the free app, MP3, M4A, WAV and other sound files open with a waveform, and each part keeps the original format. The ffmpeg command works on audio too, as long as you keep your file's extension in the output name. If you only need the sound from a video, [convert the video to MP3](https://yummyorange.com/video-to-mp3-on-mac).
 
 ### Do I have to upload my video to split it?
 
@@ -182,9 +182,9 @@ Decide the part length based on where the video is going, then pick the tool. Qu
 
 Related guides:
 
-- [Convert a video to a GIF on a Mac](https://yummyorange.com/blog/video-to-gif-on-mac)
-- [Speed up a video on a Mac](https://yummyorange.com/blog/speed-up-video-on-mac)
-- [Make a screen recording smaller on a Mac](https://yummyorange.com/blog/reduce-screen-recording-size-on-mac)
+- [Convert a video to a GIF on a Mac](https://yummyorange.com/video-to-gif-on-mac)
+- [Speed up a video on a Mac](https://yummyorange.com/speed-up-video-on-mac)
+- [Make a screen recording smaller on a Mac](https://yummyorange.com/reduce-screen-recording-size-on-mac)
 
 *Cover photo: [“GE - 35mm Cine Film Splicer - Kolkata 2012-09-27 1187”](https://commons.wikimedia.org/wiki/File:GE_-_35mm_Cine_Film_Splicer_-_Kolkata_2012-09-27_1187.JPG) by Biswarup Ganguly, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0), via Wikimedia Commons.*
 

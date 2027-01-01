@@ -3,7 +3,7 @@ title: "How to Copy Text from a Scanned PDF on a Mac (5 Free Ways)"
 description: "Copy text from a scanned PDF on a Mac with Preview's Live Text, Embed Text, a screenshot, Google Docs or a free offline app. Includes a macOS version table."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/blog/copy-text-from-scanned-pdf-on-mac"
+canonical: "https://yummyorange.com/copy-text-from-scanned-pdf-on-mac"
 slug: "copy-text-from-scanned-pdf-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-05"
 
 On macOS Ventura or later, Preview can copy text straight off a scan. Open the PDF in Preview, choose **Tools > Text Selection**, drag across the words and press **⌘C** ([Apple Preview User Guide](https://support.apple.com/guide/preview/prvw625a5b2c/mac)). Apple's Live Text reads the scanned page for you ([WWDC22](https://developer.apple.com/videos/play/wwdc2022/10089/)).
 
-Scans need this because a scanned PDF is a picture of a page. Until text recognition (OCR) runs, it holds no letters to copy ([Apple](https://support.apple.com/guide/preview/prvw1ddb1cdf/mac)). Need to change the words in a PDF that already has real text? See [how to edit PDF text on a Mac](https://yummyorange.com/blog/edit-pdf-on-mac).
+Scans need this because a scanned PDF is a picture of a page. Until text recognition (OCR) runs, it holds no letters to copy ([Apple](https://support.apple.com/guide/preview/prvw1ddb1cdf/mac)). Need to change the words in a PDF that already has real text? See [how to edit PDF text on a Mac](https://yummyorange.com/edit-pdf-on-mac).
 
 > **Key Takeaways**
 >
@@ -124,7 +124,7 @@ Google Docs runs OCR on Google's servers, so it works on any Mac with a browser.
 
 **Check:** a new Google Doc opens with the recognized text.
 
-- Keep the file at 2 MB or smaller. Too big? [Compress the PDF](https://yummyorange.com/blog/compress-pdf-to-1mb-on-mac) first, then make sure the text still looks sharp.
+- Keep the file at 2 MB or smaller. Too big? [Compress the PDF](https://yummyorange.com/compress-pdf-to-1mb-on-mac) first, then make sure the text still looks sharp.
 - Lists, tables, columns and footnotes usually get lost.
 
 ## How do you get cleaner text from a scan?
@@ -146,7 +146,7 @@ Preview needs macOS Ventura or later, the Text Selection tool (Tools > Text Sele
 
 ### Can I copy text from a photo of a document?
 
-Yes. Open the photo in Preview, select the text, Control-click and choose Copy Text, as in Method 4 (macOS Monterey or later). The app in Method 3 also reads JPG, PNG and HEIC photos, and every page of a multi-page TIFF. To turn photos of pages into one PDF, see [how to combine images into a PDF](https://yummyorange.com/blog/jpg-to-pdf-on-mac).
+Yes. Open the photo in Preview, select the text, Control-click and choose Copy Text, as in Method 4 (macOS Monterey or later). The app in Method 3 also reads JPG, PNG and HEIC photos, and every page of a multi-page TIFF. To turn photos of pages into one PDF, see [how to combine images into a PDF](https://yummyorange.com/jpg-to-pdf-on-mac).
 
 ### What about Adobe Acrobat?
 
@@ -165,9 +165,9 @@ Preview is the place to start: it's free, built in and keeps the file on your Ma
 
 Related guides:
 
-- [Convert a PDF to Word on a Mac](https://yummyorange.com/blog/pdf-to-word-on-mac)
-- [Password-protect a PDF on a Mac](https://yummyorange.com/blog/password-protect-pdf-on-mac)
-- [Read a QR code from an image on a Mac](https://yummyorange.com/blog/read-qr-code-from-image-on-mac)
+- [Convert a PDF to Word on a Mac](https://yummyorange.com/pdf-to-word-on-mac)
+- [Password-protect a PDF on a Mac](https://yummyorange.com/password-protect-pdf-on-mac)
+- [Read a QR code from an image on a Mac](https://yummyorange.com/read-qr-code-from-image-on-mac)
 
 *Written by the team that makes the app in Method 3. Steps checked against Apple, Google and Adobe help pages in December 2026.*
 

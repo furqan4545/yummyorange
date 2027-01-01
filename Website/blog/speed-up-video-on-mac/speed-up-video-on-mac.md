@@ -3,7 +3,7 @@ title: "How to Speed Up a Video on a Mac: 3 Free Ways to Save It"
 description: "Speed up a video on a Mac for free with iMovie, a drag-and-drop app or FFmpeg, keep voices at normal pitch, and see why QuickTime can't save the speed."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/blog/speed-up-video-on-mac"
+canonical: "https://yummyorange.com/speed-up-video-on-mac"
 slug: "speed-up-video-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-05"
 
 To speed up a video on a Mac and save it, use iMovie, Apple's free editor. Select the clip, click **Speed** and choose **Fast**, which starts at 2x ([Apple](https://support.apple.com/guide/imovie/mov6c442b2eb/mac)). Then save the faster copy with **File > Share > File** ([Apple](https://support.apple.com/guide/imovie/move6e0cb2ad/mac)).
 
-No iMovie? A free drag-and-drop app or FFmpeg in Terminal saves a faster copy too. Want the video shorter rather than faster? [Trim it instead](https://yummyorange.com/blog/trim-video-on-mac).
+No iMovie? A free drag-and-drop app or FFmpeg in Terminal saves a faster copy too. Want the video shorter rather than faster? [Trim it instead](https://yummyorange.com/trim-video-on-mac).
 
 > **Key Takeaways**
 >
@@ -79,7 +79,7 @@ YummyOrange, a free and open-source (MIT) Mac app, saves a faster copy straight 
 - An MP4 stays an MP4 and a MOV stays a MOV, at the video's own frame rate. The picture is re-encoded.
 - Drop several videos at once for a faster copy of each. It remembers your last speed.
 - Podcasts, voice memos and lectures work too.
-- Only one part? [Split the video](https://yummyorange.com/blog/split-video-into-parts-on-mac), speed up that part, then Merge the parts back.
+- Only one part? [Split the video](https://yummyorange.com/split-video-into-parts-on-mac), speed up that part, then Merge the parts back.
 - Everything runs on your Mac. Nothing is uploaded.
 - [Download the free app](https://yummyorange.com/#download) or [read the source on GitHub](https://github.com/furqan4545/yummyorange).
 
@@ -137,7 +137,7 @@ Our rule of thumb:
 
 *Base photo: [“Cheetah Run”](https://commons.wikimedia.org/wiki/File:Cheetah_Run.jpg) by Mark Dumont, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons; caption added.*
 
-Still too big to share? See how to [make a screen recording smaller](https://yummyorange.com/blog/reduce-screen-recording-size-on-mac).
+Still too big to share? See how to [make a screen recording smaller](https://yummyorange.com/reduce-screen-recording-size-on-mac).
 
 ## Can QuickTime Player speed up a video?
 
@@ -178,7 +178,7 @@ Speeding sound up like a tape raises its pitch. Each tool has a fix:
 It can. Every method that saves a faster copy re-encodes the picture, so the export settings decide how much detail survives.
 
 - **iMovie:** pick a higher Quality preset, or Custom, whose slider shows the estimated file size before you save ([Apple](https://support.apple.com/guide/imovie/move6e0cb2ad/mac)).
-- **Too big to send afterwards?** See how to [email a video that's too large](https://yummyorange.com/blog/compress-video-for-email-on-mac).
+- **Too big to send afterwards?** See how to [email a video that's too large](https://yummyorange.com/compress-video-for-email-on-mac).
 
 ### How do I slow a video down instead?
 
@@ -193,9 +193,9 @@ Save the speed with iMovie, the drag-and-drop app or FFmpeg, and keep pitch on w
 
 More video guides:
 
-- [Turn a video into a GIF](https://yummyorange.com/blog/video-to-gif-on-mac)
-- [Crop a video](https://yummyorange.com/blog/crop-video-on-mac)
-- [Remove the sound from a video](https://yummyorange.com/blog/remove-audio-from-video-on-mac)
+- [Turn a video into a GIF](https://yummyorange.com/video-to-gif-on-mac)
+- [Crop a video](https://yummyorange.com/crop-video-on-mac)
+- [Remove the sound from a video](https://yummyorange.com/remove-audio-from-video-on-mac)
 
 *Cover photo: [“Fast Forward Icon - Macro photography of a remote control”](https://commons.wikimedia.org/wiki/File:Fast_Forward_Icon_-_Macro_photography_of_a_remote_control.jpg) by Maximilian Schönherr, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0), via Wikimedia Commons.*
 

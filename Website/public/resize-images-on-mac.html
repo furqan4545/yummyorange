@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d9488" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18181b" media="(prefers-color-scheme: dark)">
+<title>How to Resize Images on a Mac: 7 Free Ways</title>
+<meta name="description" content="Resize images on a Mac with Finder, Preview, Photos, Mail, Terminal or a free app, plus batch resizing, the Resample trap and how to drop location data.">
+<link rel="canonical" href="https://yummyorange.com/resize-images-on-mac">
+<meta name="author" content="YummyOrange Team">
+<meta name="blog-source-sha256" content="6658fc13d6add67f52cc6439e6eb57cfa7de2ef648aad2a65793a1353c20f1a5">
+<meta name="blog-body-sha256" content="3731e61b4b687608223548e28670a66c78ec49d777d86c09990bcfaa89497d1e">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Resize Images on a Mac: 7 Free Ways">
+<meta property="og:description" content="Resize images on a Mac with Finder, Preview, Photos, Mail, Terminal or a free app, plus batch resizing, the Resample trap and how to drop location data.">
+<meta property="og:url" content="https://yummyorange.com/resize-images-on-mac">
+<meta property="og:image" content="https://yummyorange.com/assets/blog/resize-images-on-mac/hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An Apple Studio Display and a Mac Studio with their accessories, the kind of desktop Mac setup people use to resize photos.">
+<meta property="og:site_name" content="YummyOrange">
+<meta property="article:published_time" content="2026-12-05">
+<meta property="article:author" content="YummyOrange Team">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Resize Images on a Mac: 7 Free Ways">
+<meta name="twitter:description" content="Resize images on a Mac with Finder, Preview, Photos, Mail, Terminal or a free app, plus batch resizing, the Resample trap and how to drop location data.">
+<meta name="twitter:image" content="https://yummyorange.com/assets/blog/resize-images-on-mac/hero.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Resize Images on a Mac: 7 Free Ways", "description": "Resize images on a Mac with Finder, Preview, Photos, Mail, Terminal or a free app, plus batch resizing, the Resample trap and how to drop location data.", "image": "https://yummyorange.com/assets/blog/resize-images-on-mac/hero.jpg", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Organization", "@id": "https://yummyorange.com/#team", "name": "YummyOrange Team", "url": "https://yummyorange.com/about", "logo": "https://yummyorange.com/assets/apple-touch-icon.png"}, "wordCount": 1872, "keywords": "resize images, Mac, Preview, Finder, photos", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://yummyorange.com/resize-images-on-mac"}, "publisher": {"@id": "https://yummyorange.com/#team"}, "isPartOf": {"@id": "https://yummyorange.com/#site"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "YummyOrange", "item": "https://yummyorange.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://yummyorange.com/guides"}, {"@type": "ListItem", "position": 3, "name": "How to Resize Images on a Mac: 7 Free Ways", "item": "https://yummyorange.com/resize-images-on-mac"}]}</script>
+<style>
+:root{--bg:#fafaf9;--surface:#fff;--text:#1c1917;--muted:#57534e;--soft:#78716c;--accent:#0f766e;--accent-soft:#ccfbf1;--accent-deep:#115e59;--border:#e7e5e4;--code-bg:#f5f5f4;--warn:#b91c1c;--shadow:0 1px 3px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.04)}
+@media (prefers-color-scheme:dark){:root{--bg:#18181b;--surface:#27272a;--text:#fafafa;--muted:#a1a1aa;--soft:#92929c;--accent:#2dd4bf;--accent-soft:#134e4a;--accent-deep:#99f6e4;--border:#3f3f46;--code-bg:#1f1f23;--warn:#fca5a5;--shadow:0 1px 3px rgba(0,0,0,.4),0 4px 12px rgba(0,0,0,.3)}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65;margin:0;font-size:17px;-webkit-font-smoothing:antialiased}
+article{max-width:740px;margin:0 auto;padding:3rem 1.5rem 5rem}
+.kicker{font-family:ui-monospace,"SF Mono",Monaco,monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 .85rem;font-weight:600}
+h1{font-size:clamp(2rem,5vw,2.85rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 1.1rem;font-weight:800}
+.dek{color:var(--muted);font-size:clamp(1.05rem,2.5vw,1.2rem);line-height:1.5;margin:0 0 1.75rem;max-width:60ch}
+.byline{color:var(--soft);font-size:.875rem;font-family:ui-monospace,monospace;margin:0 0 2.5rem}
+.updated{color:var(--soft);font-size:.875rem;font-family:ui-monospace,monospace;margin:0 0 2.5rem}
+.byline + .updated{margin-top:-2rem}
+.byline strong{color:var(--text);font-weight:600}
+.hero{margin:0 0 2.5rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
+h2{font-size:clamp(1.4rem,3vw,1.75rem);line-height:1.22;letter-spacing:-.015em;margin:3rem 0 1rem;font-weight:700;scroll-margin-top:1rem}
+h3{font-size:1.2rem;margin:2rem 0 .75rem;font-weight:700}
+p{margin:0 0 1.25rem}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--accent-deep)}
+code{font-family:ui-monospace,"SF Mono",Monaco,monospace;font-size:.9em;background:var(--code-bg);border:1px solid var(--border);padding:.1em .4em;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:1rem;overflow-x:auto;font-size:.875rem}
+pre code{background:none;border:none;padding:0}
+blockquote{border-left:3px solid var(--accent);padding:.4rem 0 .4rem 1.25rem;margin:0 0 1.5rem;color:var(--muted)}
+ul,ol{margin:0 0 1.25rem;padding-left:1.5rem}
+li{margin:.35rem 0}
+strong{font-weight:700;color:var(--text)}
+img{max-width:100%;height:auto}
+svg{max-width:100%;height:auto}
+figure{margin:0 0 1.75rem}
+figure svg{display:block;margin:0 auto}
+figcaption{color:var(--muted);font-size:.875rem;margin-top:.5rem}
+.table-wrap{max-width:100%;overflow-x:auto;margin:0 0 1.5rem;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--border);padding:.5rem .75rem;text-align:left;vertical-align:top}
+th{background:var(--code-bg);font-weight:700}
+.post-footer{margin-top:4rem;padding-top:2rem;border-top:1px solid var(--border);font-size:.875rem;color:var(--muted);font-family:ui-monospace,monospace;display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between}
+.post-footer a{color:var(--accent);text-decoration:none}
+::selection{background:var(--accent);color:var(--bg)}
+@media print{body{background:#fff;color:#000;font-size:11pt}article{max-width:none;padding:0 1rem}.hero{box-shadow:none}.table-wrap{overflow:visible}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I resize a photo without losing quality?", "acceptedAnswer": {"@type": "Answer", "text": "Shrink rather than enlarge, and keep Resample image ticked in Preview. Adjust Size has no quality control, so if you export a JPEG afterwards, keep Preview's Quality slider high (MacMost)."}}, {"@type": "Question", "name": "Can I resize HEIC photos?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Macs handle HEIF/HEIC on macOS High Sierra 10.13 and later (Apple). Convert Image can resize and switch to JPEG in one step, which helps when the person you're sending to can't open HEIC. Apple notes that AirDrop, Messages and email may convert to JPEG on their own when the receiving device can't read HEIF. To change only the format, see convert HEIC photos to JPG on a Mac."}}, {"@type": "Question", "name": "How do I make an image smaller in MB, not pixels?", "acceptedAnswer": {"@type": "Answer", "text": "Lower the JPEG quality: in Preview, choose File > Export and move the Quality slider down. Fewer pixels also means a smaller file, as the 2976 to 2000 px example above shows. The drag-and-drop app's Compress to… aims at a size in MB directly. More ways: compress files on a Mac."}}]}</script>
+<style>.yo-demo{margin:1.75rem 0}.yo-demo video{display:block;width:100%;height:auto;border-radius:12px}.hero figcaption{padding:.55rem .9rem;font-size:.8125rem;line-height:1.45;color:var(--muted)}.hero figcaption a{color:inherit}article img[src*='/meme-']{display:block;width:auto;max-width:100%;max-height:min(560px,80vh);margin-inline:auto}.yo-bar{border-bottom:1px solid var(--border)}.yo-bar-in,.yo-foot-in{max-width:740px;margin:0 auto;padding:0 1.5rem}.yo-bar-in{display:flex;align-items:center;gap:4px;min-height:60px}.yo-brand{display:inline-flex;align-items:center;gap:10px;margin-right:auto;min-height:44px;color:var(--text);font-weight:600;font-size:1rem;text-decoration:none}.yo-brand img{border-radius:6px}.yo-bar a.yo-nav{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:var(--muted);font-size:.9375rem;text-decoration:none}.yo-bar a.yo-nav:hover{color:var(--text);background:var(--code-bg)}.yo-bar a.yo-get{color:var(--bg);background:var(--accent);font-weight:600}.yo-bar a.yo-get:hover{color:var(--bg);background:var(--accent-deep)}.yo-foot{border-top:1px solid var(--border);padding:2rem 0 calc(2.5rem + env(safe-area-inset-bottom,0px));font-size:.9375rem;color:var(--muted)}.yo-foot nav{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin-bottom:.5rem}.yo-foot nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none}.yo-foot nav a:hover{color:var(--text);text-decoration:underline}.yo-foot .yo-foot-label{display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-weight:600}.yo-foot p{margin:1rem 0 0;font-size:.8125rem}.yo-foot p a{color:inherit}@media (max-width:420px){.yo-bar-in{padding:0 1rem}.yo-bar a.yo-nav{padding:0 10px}}</style>
+</head>
+<body>
+<header class="yo-bar"><div class="yo-bar-in"><a class="yo-brand" href="/"><img src="/assets/icon-256.webp" width="28" height="28" alt="">YummyOrange</a><a class="yo-nav" href="/guides">Guides</a><a class="yo-nav yo-get" href="/#download">Get the app</a></div></header>
+<main id="main">
+<article>
+<header>
+<p class="kicker">Resize images</p>
+<h1>How to Resize Images on a Mac: 7 Free Ways</h1>
+<p class="dek">Resize images on a Mac with Finder, Preview, Photos, Mail, Terminal or a free app, plus batch resizing, the Resample trap and how to drop location data.</p>
+<p class="byline"><strong>By YummyOrange Team</strong> &middot; 2026-12-05 &middot; 9 min read &middot; 1872 words</p>
+</header>
+<figure class="hero"><img src="/assets/blog/resize-images-on-mac/hero.jpg" fetchpriority="high" alt="An Apple Studio Display and a Mac Studio with their accessories, the kind of desktop Mac setup people use to resize photos." width="1200" height="630"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Apple_Studio_Display_and_Mac_Studio_with_Peripherals.jpg">Apple Studio Display and Mac Studio with Peripherals</a> by AzureSaturn, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a>, via Wikimedia Commons. Cropped.</figcaption></figure>
+<!--bs-body:start--><p>The fastest way to resize images on a Mac is already in Finder. Select the photos, Control-click, choose <strong>Quick Actions &gt; Convert Image</strong> and pick a size. Resized copies land next to the originals (<a href="https://support.apple.com/guide/mac-help/mchl97ff9142/mac">Apple Mac User Guide</a>, <a href="https://www.macrumors.com/how-to/convert-images-macos-finder/">MacRumors</a>).</p>
+<p>Need an exact pixel width, a whole folder, or a copy without your location? Pick a method below. Changing the format as well? See <a href="https://yummyorange.com/convert-files-on-mac">how to convert files on a Mac</a>.</p>
+<blockquote>
+<p><strong>Key Takeaways</strong></p>
+<ul>
+<li><strong>Fastest:</strong> Finder's Convert Image makes resized copies in a few clicks, in preset sizes only (macOS Monterey or later).</li>
+<li><strong>Exact size:</strong> Preview's Tools &gt; Adjust Size. Keep <strong>Resample image</strong> ticked, or the pixel count never changes.</li>
+<li><strong>Lots of files:</strong> Preview's sidebar, one <code>sips</code> command, an Automator Quick Action or the drag-and-drop app.</li>
+<li><strong>Privacy:</strong> a resized copy can keep its GPS location. Untick Preserve Metadata in Convert Image to drop it.</li>
+<li><strong>Size to aim for:</strong> 1280 to 2000 px on the long edge suits email and screens (our starting point, not a rule).</li>
+</ul>
+</blockquote>
+<h2 id="which-method-should-you-use">Which method should you use?</h2>
+<p>Pick by the job. All seven are free and run on your Mac.</p>
+<div class="table-wrap" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Best for</th>
+<th>Exact pixel size?</th>
+<th>Your original</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Finder Convert Image</td>
+<td>Quick copies to share (macOS 12+)</td>
+<td>No: Small, Medium, Large</td>
+<td>Kept, you get a copy</td>
+</tr>
+<tr>
+<td>Preview</td>
+<td>One exact width or height</td>
+<td>Yes</td>
+<td>Changed, so duplicate first</td>
+</tr>
+<tr>
+<td>Photos</td>
+<td>Pictures in your Photos library</td>
+<td>Pick from a Size menu</td>
+<td>Kept, it exports copies</td>
+</tr>
+<tr>
+<td>Mail</td>
+<td>Photos you're emailing</td>
+<td>No: a size pop-up</td>
+<td>Kept</td>
+</tr>
+<tr>
+<td>Drag-and-drop app</td>
+<td>Exact sizes, many files (macOS 13+, Apple silicon)</td>
+<td>Yes</td>
+<td>Kept, you get a copy</td>
+</tr>
+<tr>
+<td>Automator Quick Action</td>
+<td>The same size, again and again</td>
+<td>Yes, one fixed size</td>
+<td>Kept, with Copy Finder Items</td>
+</tr>
+<tr>
+<td>Terminal (<code>sips</code>)</td>
+<td>Whole folders</td>
+<td>Yes</td>
+<td>Overwritten unless you add <code>--out</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="method-1-finder-convert-image-fastest">Method 1: Finder Convert Image (fastest)</h2>
+<p>Convert Image is a Finder Quick Action that saves a resized copy beside each original. It needs macOS Monterey or later (<a href="https://www.macrumors.com/how-to/convert-images-macos-finder/">MacRumors</a>).</p>
+<ol>
+<li>Select one or more images in Finder.</li>
+<li>Control-click and choose <strong>Quick Actions &gt; Convert Image</strong>. If it isn't listed, look under Quick Actions &gt; More.</li>
+<li>Set Format to JPEG, PNG or HEIF.</li>
+<li>Set Image Size to Small, Medium, Large or Actual Size.</li>
+<li>Untick <strong>Preserve Metadata</strong> to drop location, camera and date details. Leave it ticked to keep them.</li>
+<li>Confirm.</li>
+</ol>
+<p><strong>Check:</strong> a resized copy appears next to each original.</p>
+<ul>
+<li>From a 4032 x 3024 photo, Large gave 1280 px across, Medium 640 and Small 320 (<a href="https://macmost.com/using-the-new-convert-image-quick-action-on-a-mac.html">MacMost</a>, November 2021). A portrait photo came out 960 x 1280 at Large (<a href="https://eshop.macsales.com/blog/78735-how-to-convert-an-image-with-quick-action-in-macos-monterey/">OWC</a>), so Large caps the long edge at 1280.</li>
+<li>No custom sizes and no quality setting.</li>
+<li>It won't enlarge an image that's already smaller than the preset (<a href="https://macmost.com/using-the-new-convert-image-quick-action-on-a-mac.html">MacMost</a>).</li>
+</ul>
+<p><img alt="Bar chart of the long edge after Finder&#x27;s Convert Image on a 4032 x 3024 photo: Actual Size 4032 pixels, Large 1280, Medium 640, Small 320." src="/assets/blog/resize-images-on-mac/convert-image-sizes.svg" width="960" height="380" loading="lazy" decoding="async"></p>
+<p><em>Source: <a href="https://macmost.com/using-the-new-convert-image-quick-action-on-a-mac.html">MacMost</a>, November 2021. Large caps the long edge at 1280 px.</em></p>
+<h2 id="method-2-preview-any-exact-size">Method 2: Preview (any exact size)</h2>
+<p>Preview resizes to any width, height or percentage with <strong>Tools &gt; Adjust Size</strong> (<a href="https://support.apple.com/guide/preview/prvw2015/mac">Apple Preview User Guide</a>).</p>
+<ol>
+<li><strong>Duplicate the image first:</strong> select it in Finder and press ⌘ Command-D. Preview saves changes over the file you open (<a href="https://macmost.com/how-to-batch-process-images-with-mac-preview.html">MacMost</a>).</li>
+<li>Open the copy in Preview and choose <strong>Tools &gt; Adjust Size</strong>.</li>
+<li>Set the unit to pixels or percent, then type a Width. The Height follows.</li>
+<li>Leave <strong>Scale proportionally</strong> and <strong>Resample image</strong> ticked.</li>
+<li>Click OK.</li>
+</ol>
+<p><strong>Check:</strong> select the file in Finder and press ⌘ Command-I. Dimensions, under More Info, shows the new size.</p>
+<ul>
+<li><strong>Fit into</strong> offers ready-made sizes.</li>
+<li>Adjust Size has no quality setting. For a lighter JPEG, choose <strong>File &gt; Export</strong> and move the Quality slider (<a href="https://macmost.com/crop-resize-and-export-an-image-with-preview.html">MacMost</a>).</li>
+</ul>
+<h3 id="resize-a-batch-in-preview">Resize a batch in Preview</h3>
+<ol>
+<li>Duplicate the photos, or copy them into a new folder.</li>
+<li>Select the copies in Finder and open them together, so they share one Preview window.</li>
+<li>Click a thumbnail in the sidebar, then press ⌘ Command-A to select them all.</li>
+<li>Choose <strong>Tools &gt; Adjust Size</strong>, set the size and click OK (<a href="https://support.apple.com/guide/preview/prvw2015/mac">Apple Preview User Guide</a>).</li>
+</ol>
+<p><strong>Check:</strong> Get Info on any copy shows the new dimensions.</p>
+<h2 id="method-3-photos-pictures-in-your-library">Method 3: Photos (pictures in your library)</h2>
+<p>Photos exports resized copies straight from your library (<a href="https://support.apple.com/guide/photos/pht6e157c5f/mac">Apple Photos User Guide</a>).</p>
+<ol>
+<li>Select the photos.</li>
+<li>Choose <strong>File &gt; Export &gt; Export 3 Photos</strong> (the number matches your selection).</li>
+<li>Set Photo Kind to JPEG, then click the arrow beside it to show JPEG Quality and Size.</li>
+<li>Pick a Size, click Export and choose a folder.</li>
+</ol>
+<p><strong>Check:</strong> the resized copies appear in that folder.</p>
+<h2 id="method-4-mail-while-you-email">Method 4: Mail (while you email)</h2>
+<p>Mail can shrink photos as you attach them. Apple says a size pop-up appears on the right side of the message header "if different sizes are available" (<a href="https://support.apple.com/guide/mail/mlhlp1050/mac">Apple Mail User Guide</a>).</p>
+<ol>
+<li>Attach the photos to a new message.</li>
+<li>Open the size pop-up on the right of the message header.</li>
+<li>Choose a smaller size, then send.</li>
+</ol>
+<h2 id="method-5-drag-and-drop-with-a-free-app">Method 5: Drag and drop with a free app</h2>
+<p>YummyOrange, a free, open-source (MIT) Mac app, resizes pictures by width, height, long edge or percentage straight from a drag. Disclosure: we make it. It needs macOS 13 Ventura or later on an Apple silicon Mac and takes about 7 MB.</p>
+<ol>
+<li>Select one picture or many, and start dragging.</li>
+<li>Press <strong>⌘ Command</strong>. The Tools wheel opens under the pointer.</li>
+<li>Let go on <strong>Resize…</strong>.</li>
+<li>In <strong>Resize by</strong>, choose Percentage, Width, Height or Long edge.</li>
+<li>Type the <strong>Size</strong> and click <strong>Resize</strong>.</li>
+</ol>
+<p><strong>Check:</strong> copies named "<em>name</em> resized" appear beside the originals, in the same format.</p>
+<figure class="yo-demo"><video src="/assets/guides/resize-images-on-mac.mp4" width="800" height="500" autoplay muted loop playsinline preload="metadata" aria-label="A wheel of image tools opens under a photo being dragged on a Mac, with the pointer resting on Resize and the other image tools around it."></video></figure>
+<ul>
+<li><strong>Proportions stay:</strong> set one side or a percentage, and the other side follows.</li>
+<li><strong>No accidental upscaling:</strong> it enlarges only with Allow enlarging ticked, which is off at first. SVG drawings are redrawn sharp at any size, as PNG.</li>
+<li><strong>Animated GIFs keep moving:</strong> every frame of an animated GIF or PNG is resized.</li>
+<li><strong>Metadata stays:</strong> date, camera details and location carry over. For a clean copy, drag again, press ⌘ and let go on Strip Metadata.</li>
+<li><strong>Quick options:</strong> Half Size halves both sides in one go. Compress to… aims at a size in MB instead.</li>
+<li>Everything runs on your Mac. Nothing is uploaded.</li>
+<li><a href="https://yummyorange.com/#download">Download the free app</a> or <a href="https://github.com/furqan4545/yummyorange">read the source on GitHub</a>.</li>
+</ul>
+<h2 id="method-6-automator-quick-action-your-size-one-click">Method 6: Automator Quick Action (your size, one click)</h2>
+<p>An Automator Quick Action puts your own fixed size, such as 1200 px, in Finder's Quick Actions menu (<a href="https://www.macrumors.com/how-to/save-time-resizing-images-on-mac-quick-action">MacRumors</a>).</p>
+<ol>
+<li>Open Automator, choose <strong>File &gt; New</strong> and pick <strong>Quick Action</strong>.</li>
+<li>Set <strong>Workflow receives current</strong> to image files in Finder.</li>
+<li>Drag <strong>Scale Images</strong> from the Photos section of the library into the workflow.</li>
+<li>When Automator offers to add <strong>Copy Finder Items</strong>, click Add and pick where the copies go. Your originals stay untouched.</li>
+<li>Type a size, such as 1200 pixels, and save with a name like "Resize to 1200".</li>
+</ol>
+<p><strong>Check:</strong> Control-click a photo. "Resize to 1200" now sits under Quick Actions.</p>
+<ul>
+<li>Shortcuts can do this too: Apple lists resizing among its image actions (<a href="https://support.apple.com/guide/shortcuts-mac/apdad3cbabfc/mac">Apple Shortcuts User Guide</a>).</li>
+</ul>
+<h2 id="method-7-terminal-for-whole-folders">Method 7: Terminal for whole folders</h2>
+<p><code>sips</code>, an image tool built into macOS, resizes a whole folder with one command.</p>
+<ol>
+<li>Open Terminal, type <code>cd</code> (with a space), drag the folder into the window and press Return.</li>
+<li>Paste these two lines and press Return:</li>
+</ol>
+<pre><code class="language-bash">mkdir resized
+sips -Z 1200 *.jpg --out resized
+</code></pre>
+<p><strong>Check:</strong> <code>open resized</code> shows the copies in Finder.</p>
+<ul>
+<li><code>-Z 1200</code> fits the longest side into 1200 px and keeps the proportions.</li>
+<li>For one file: <code>sips -Z 1200 photo.jpg --out photo-1200.jpg</code>.</li>
+<li><strong>Always add <code>--out</code>.</strong> Without it, sips overwrites the original.</li>
+<li>Files end in <code>.JPG</code> or <code>.jpeg</code>? Change <code>*.jpg</code> to match.</li>
+<li>Apple's online guides don't cover these options, so check <code>man sips</code> and test on copies first.</li>
+</ul>
+<h2 id="common-mistakes">Common mistakes</h2>
+
+
+<ul>
+<li><strong>Turning off Resample image.</strong> Apple's Adjust Size help says to deselect it to make an image smaller "without losing any detail" (<a href="https://support.apple.com/guide/preview/prvw2015/mac">Apple</a>). With it off, Preview only changes the print size (DPI), and the pixel count stays the same (<a href="https://macmost.com/crop-resize-and-export-an-image-with-preview.html">MacMost</a>). Apple's own steps for cutting file size tell you to select it. <strong>Keep it on</strong> for email and the web.</li>
+<li><strong>Unticking Scale proportionally.</strong> Change one side and the photo stretches. Keep it ticked.</li>
+<li><strong>Resizing your only copy.</strong> Preview saves over the original, and <code>sips</code> without <code>--out</code> overwrites it. Duplicate first.</li>
+<li><strong>Blowing up a small photo.</strong> Enlarging can't add detail the camera never caught, and Convert Image won't even try. Start from the biggest original you have.</li>
+</ul>
+<p><img alt="A long, low dachshund seen from the side, captioned &#x27;Unticked Scale proportionally&#x27; and &#x27;Now every photo looks like this&#x27;." src="/assets/blog/resize-images-on-mac/meme-dachshund-scale.jpg" width="1200" height="866" loading="lazy" decoding="async"></p>
+<p><em>Base photo: <a href="https://commons.wikimedia.org/wiki/File:Dachshund_rabbit.JPG">“Dachshund rabbit”</a> by Томасина, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, via Wikimedia Commons; caption added; shared under the same licence.</em></p>
+<h2 id="what-size-should-you-resize-to">What size should you resize to?</h2>
+<p>Size the picture for where it's going. iPhone photos start big: on supported models, the Main and Fusion cameras shoot 24 MP by default, with 48 MP optional (<a href="https://support.apple.com/guide/iphone/change-advanced-camera-settings-iphb362b394e/ios">Apple iPhone User Guide</a>).</p>
+<div class="table-wrap" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Where it's going</th>
+<th>Starting point</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Email or chat</td>
+<td>1280 to 2000 px on the long edge</td>
+<td>Gmail caps attachments at 25 MB; in Gmail, bigger files go as a Drive link (<a href="https://support.google.com/mail/answer/6584?hl=en">Google</a>)</td>
+</tr>
+<tr>
+<td>A website or blog</td>
+<td>The width it's shown at</td>
+<td>Desktop-sized images can use 2 to 4x more data than needed on phones (<a href="https://web.dev/articles/serve-responsive-images">web.dev</a>)</td>
+</tr>
+<tr>
+<td>Print</td>
+<td>Keep every pixel</td>
+<td>Change the print size with Resample off instead</td>
+</tr>
+</tbody>
+</table></div>
+<p>These starting points are our recommendation, not a standard. For scale, one photo cut from 2976 to 2000 px wide shrank from 846 KB to 495 KB (<a href="https://twit.tv/posts/transcripts/hands-mac-159-transcript">Hands-On Mac #159, TWiT</a>, November 2024).</p>
+<h2 id="remove-location-before-you-share">Remove location before you share</h2>
+<p>A resized copy can still carry the photo's GPS location. Apple warns that people who get a shared photo "may be able to access the location metadata" (<a href="https://support.apple.com/guide/personal-safety/manage-location-metadata-in-photos-ips0d7a5df82/web">Apple Personal Safety User Guide</a>).</p>
+<ul>
+<li><strong>Finder Convert Image:</strong> untick Preserve Metadata. The copy drops GPS, camera and date details (<a href="https://macmost.com/using-the-new-convert-image-quick-action-on-a-mac.html">MacMost</a>, <a href="https://eshop.macsales.com/blog/78735-how-to-convert-an-image-with-quick-action-in-macos-monterey/">OWC</a>).</li>
+<li><strong>Photos:</strong> choose <strong>Image &gt; Location &gt; Hide Location</strong> (<a href="https://support.apple.com/guide/personal-safety/manage-location-metadata-in-photos-ips0d7a5df82/web">Apple</a>).</li>
+<li><strong>The drag-and-drop app:</strong> keeps location by default. Use Strip Metadata for a clean copy.</li>
+</ul>
+<p>Full walkthrough: <a href="https://yummyorange.com/remove-metadata-on-mac">remove location and metadata on a Mac</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="how-do-i-resize-a-photo-without-losing-quality">How do I resize a photo without losing quality?</h3>
+<p>Shrink rather than enlarge, and keep Resample image ticked in Preview. Adjust Size has no quality control, so if you export a JPEG afterwards, keep Preview's Quality slider high (<a href="https://macmost.com/crop-resize-and-export-an-image-with-preview.html">MacMost</a>).</p>
+<h3 id="can-i-resize-heic-photos">Can I resize HEIC photos?</h3>
+<p>Yes. Macs handle HEIF/HEIC on macOS High Sierra 10.13 and later (<a href="https://support.apple.com/en-us/116944">Apple</a>). Convert Image can resize and switch to JPEG in one step, which helps when the person you're sending to can't open HEIC. Apple notes that AirDrop, Messages and email may convert to JPEG on their own when the receiving device can't read HEIF. To change only the format, see <a href="https://yummyorange.com/heic-to-jpg-on-mac">convert HEIC photos to JPG on a Mac</a>.</p>
+<h3 id="how-do-i-make-an-image-smaller-in-mb-not-pixels">How do I make an image smaller in MB, not pixels?</h3>
+<p>Lower the JPEG quality: in Preview, choose File &gt; Export and move the Quality slider down. Fewer pixels also means a smaller file, as the 2976 to 2000 px example above shows. The drag-and-drop app's Compress to… aims at a size in MB directly. More ways: <a href="https://yummyorange.com/compress-files-on-mac">compress files on a Mac</a>.</p>
+<h2 id="the-short-version">The short version</h2>
+<p>Work on copies, keep Resample ticked and size for where the picture is going.</p>
+<ul>
+<li><a href="https://yummyorange.com/make-photo-collage-on-mac">Make a photo collage on a Mac</a></li>
+<li><a href="https://yummyorange.com/jpg-to-pdf-on-mac">Combine images into one PDF</a></li>
+<li><a href="https://yummyorange.com/webp-to-jpg-on-mac">Convert WebP to JPG on a Mac</a></li>
+</ul>
+<p><em>Written by the team behind the drag-and-drop app in Method 5. Steps follow Apple's current Mac, Preview, Photos and Mail user guides, checked December 2026.</em></p>
+<hr>
+<p><strong>About this guide.</strong> Written by the YummyOrange Team, who make YummyOrange. Researched from the sources linked above, drafted with AI (Anthropic’s Claude) and scored by a 100-point review before publishing. <a href="https://yummyorange.com/about#how-we-write">How the YummyOrange Team writes and checks guides</a>. Spotted a mistake? <a href="https://github.com/furqan4545/yummyorange/issues">Report it on GitHub</a>.</p><!--bs-body:end-->
+<footer class="post-footer"><span>Published at <a href="https://yummyorange.com" data-bs-generated="1">YummyOrange</a></span><span>2026-12-05 &middot; YummyOrange Team</span></footer>
+</article>
+</main>
+<footer class="yo-foot"><div class="yo-foot-in"><nav aria-label="Footer"><a href="/">YummyOrange</a><a href="/guides">Guides</a><a href="/release-notes">Release notes</a><a href="/about">About</a><a href="/privacy">Privacy policy</a><a href="https://github.com/furqan4545/yummyorange">GitHub</a></nav><nav aria-label="Compare"><span class="yo-foot-label">Compare</span><a href="/tangerine-vs-yummyorange">Tangerine vs YummyOrange</a><a href="/tangerine-alternative">Tangerine alternatives</a><a href="/permute-alternative">Permute alternatives</a><a href="/best-free-file-converter-for-mac">Best free converters</a></nav><p>© 2026 <a href="https://epoxlab.com">Epoxlab LLC</a>, maker of YummyOrange. Mac and macOS are trademarks of Apple Inc.</p></div></footer>
+</body>
+</html>

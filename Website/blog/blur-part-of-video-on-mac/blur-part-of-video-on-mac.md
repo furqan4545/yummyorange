@@ -3,7 +3,7 @@ title: "How to Blur Part of a Video on a Mac: 5 Ways (4 Free)"
 description: "Blur part of a video on a Mac: free ways to cover a face, name or plate, tools that track a moving face, and why passwords need a black box instead."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/blog/blur-part-of-video-on-mac"
+canonical: "https://yummyorange.com/blur-part-of-video-on-mac"
 slug: "blur-part-of-video-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -16,7 +16,7 @@ Your Mac can't blur part of a video out of the box. QuickTime Player only trims,
 
 So pick a tool by one question: does the thing you're hiding move?
 
-Want it gone instead of blurred? [Crop the video](https://yummyorange.com/blog/crop-video-on-mac) or [trim that part out](https://yummyorange.com/blog/trim-video-on-mac).
+Want it gone instead of blurred? [Crop the video](https://yummyorange.com/crop-video-on-mac) or [trim that part out](https://yummyorange.com/trim-video-on-mac).
 
 > **Key Takeaways**
 >
@@ -148,8 +148,8 @@ Our own checklist:
 - **Cover every frame** the item appears in, not just most of them.
 - **Scrub the export** frame by frame before you post it.
 - **Delete the unblurred original,** or keep it somewhere private.
-- **Listen too.** Someone says a name aloud? [Bleep out the word](https://yummyorange.com/blog/bleep-out-words-in-video-on-mac).
-- **Strip hidden data.** Files can carry location details, so [remove location and metadata](https://yummyorange.com/blog/remove-metadata-on-mac) before sharing.
+- **Listen too.** Someone says a name aloud? [Bleep out the word](https://yummyorange.com/bleep-out-words-in-video-on-mac).
+- **Strip hidden data.** Files can carry location details, so [remove location and metadata](https://yummyorange.com/remove-metadata-on-mac) before sharing.
 
 ## FAQ
 
@@ -161,7 +161,7 @@ No. Photos' Clean Up can pixelate a face you brush over, but only in photos ([Ap
 
 ### How do I blur part of a screen recording?
 
-A recording made with Shift-Command-5 is saved as a .mov file ([Apple](https://support.apple.com/guide/mac-help/mh26782/mac)), so blur it like any other video with the methods above. If a password, email or key shows on screen, use a black box, not blur. Recording too big to send? [Shrink the screen recording](https://yummyorange.com/blog/reduce-screen-recording-size-on-mac).
+A recording made with Shift-Command-5 is saved as a .mov file ([Apple](https://support.apple.com/guide/mac-help/mh26782/mac)), so blur it like any other video with the methods above. If a password, email or key shows on screen, use a black box, not blur. Recording too big to send? [Shrink the screen recording](https://yummyorange.com/reduce-screen-recording-size-on-mac).
 
 ## The bottom line
 
@@ -169,8 +169,8 @@ A blur protects only what it covers, in every frame. Watch your export once, sta
 
 More video guides:
 
-- [Remove the sound from a video](https://yummyorange.com/blog/remove-audio-from-video-on-mac)
-- [Convert MOV to MP4](https://yummyorange.com/blog/mov-to-mp4-on-mac)
+- [Remove the sound from a video](https://yummyorange.com/remove-audio-from-video-on-mac)
+- [Convert MOV to MP4](https://yummyorange.com/mov-to-mp4-on-mac)
 
 ---
 

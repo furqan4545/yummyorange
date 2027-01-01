@@ -3,7 +3,7 @@ title: "How to Sign a PDF on a Mac for Free (No Printing)"
 description: "Sign a PDF on a Mac for free in Preview: click Markup, then Sign, and draw with your trackpad, camera or iPhone. Plus Quick Look, Mail and fixes."
 date: "2026-12-07"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/blog/sign-pdf-on-mac"
+canonical: "https://yummyorange.com/sign-pdf-on-mac"
 slug: "sign-pdf-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-07"
 
 To sign a PDF on a Mac, open it in Preview, click **Show Markup Toolbar**, then click **Sign**. Make a signature with your trackpad, your Mac's camera or a nearby iPhone, click it and drag it onto the signature line ([Apple Preview User Guide](https://support.apple.com/guide/preview/fill-out-and-sign-pdf-forms-prvw35725/mac)). No printing, no scanning, nothing to install.
 
-These steps are for macOS Golden Gate (27). Apple's guide shows the same signing steps on Tahoe (26) and Sequoia (15). Need to change the words in the PDF, not just sign it? See [how to edit PDF text on a Mac](https://yummyorange.com/blog/edit-pdf-on-mac).
+These steps are for macOS Golden Gate (27). Apple's guide shows the same signing steps on Tahoe (26) and Sequoia (15). Need to change the words in the PDF, not just sign it? See [how to edit PDF text on a Mac](https://yummyorange.com/edit-pdf-on-mac).
 
 > **Key Takeaways**
 >
@@ -115,7 +115,7 @@ Drag the PDF, press ⌘ Command and let go on **Edit PDF…**. That's how it wor
 - **Signature on paper?** **Sign > Add Picture or Stamp…** places a photo or scan of it, or a company stamp. A PNG with a transparent background looks cleanest.
 - **A picture, not a certificate:** the signature is drawn into the page itself, not added as a separate comment. It carries no digital certificate.
 - **Fillable forms:** it doesn't fill interactive form fields. Fill them in Preview, then sign in either app.
-- **Locked PDF:** it refuses it and says the PDF "is password-protected." Drag it, press ⌘ Command, let go on **Remove Password**, type the password, then sign the unlocked copy. To lock the signed file again, see [password protect a PDF on a Mac](https://yummyorange.com/blog/password-protect-pdf-on-mac).
+- **Locked PDF:** it refuses it and says the PDF "is password-protected." Drag it, press ⌘ Command, let go on **Remove Password**, type the password, then sign the unlocked copy. To lock the signed file again, see [password protect a PDF on a Mac](https://yummyorange.com/password-protect-pdf-on-mac).
 - [Download the free app](https://yummyorange.com/#download) or [read the source on GitHub](https://github.com/furqan4545/yummyorange).
 
 ## Is a drawn signature a digital signature?
@@ -175,11 +175,11 @@ Get a digital ID from a certificate provider, or make a self-signed one in Acrob
 
 ## Next steps
 
-- [Edit the text in the PDF](https://yummyorange.com/blog/edit-pdf-on-mac) before you sign it.
-- [Password protect the signed PDF](https://yummyorange.com/blog/password-protect-pdf-on-mac) before you send it.
-- [Merge the signed page](https://yummyorange.com/blog/merge-pdf-on-mac) back into the full contract.
-- [Turn a Word contract into a PDF](https://yummyorange.com/blog/word-to-pdf-on-mac) so you can sign it.
-- [Compress the PDF to 1 MB](https://yummyorange.com/blog/compress-pdf-to-1mb-on-mac) if it's too big to email.
+- [Edit the text in the PDF](https://yummyorange.com/edit-pdf-on-mac) before you sign it.
+- [Password protect the signed PDF](https://yummyorange.com/password-protect-pdf-on-mac) before you send it.
+- [Merge the signed page](https://yummyorange.com/merge-pdf-on-mac) back into the full contract.
+- [Turn a Word contract into a PDF](https://yummyorange.com/word-to-pdf-on-mac) so you can sign it.
+- [Compress the PDF to 1 MB](https://yummyorange.com/compress-pdf-to-1mb-on-mac) if it's too big to email.
 
 *Steps follow Apple's Preview, Mac and Mail User Guides for macOS Golden Gate (27), as of December 2026.*
 

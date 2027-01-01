@@ -3,7 +3,7 @@ title: "Best Free Photo Editor for Mac: Photos, GIMP and 4 More"
 description: "The best free photo editor for Mac is Photos, already built in. For layers, GIMP or Affinity; for RAW, darktable. Prices, limits and catches compared."
 date: "2026-12-07"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/blog/best-free-photo-editor-for-mac"
+canonical: "https://yummyorange.com/best-free-photo-editor-for-mac"
 slug: "best-free-photo-editor-for-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -53,7 +53,7 @@ Photos wins for everyday edits because it's already installed and never loses yo
 - **Photos from Finder:** Photos edits what's in its library. Choose **File > Import**, or drag the files onto the Photos window ([Apple](https://support.apple.com/guide/photos/import-from-storage-devices-phtae4e05c67/mac)).
 - **Clean Up's needs:** a Mac with M1 or later and macOS Sequoia 15.1 or later ([Apple](https://support.apple.com/121429)). Apple adds that Apple Intelligence isn't in every language or region and "Usage limits may apply."
 
-Photos still on your phone? See how to [transfer photos from an iPhone to a Mac](https://yummyorange.com/blog/transfer-photos-from-iphone-to-mac).
+Photos still on your phone? See how to [transfer photos from an iPhone to a Mac](https://yummyorange.com/transfer-photos-from-iphone-to-mac).
 
 ## 2. Preview: quickest for one file
 
@@ -65,8 +65,8 @@ Preview is the fastest fix when one picture is already open. Its **Adjust Color*
 4. Use **Crop**, **Adjust Size** and **Rotate** in the same toolbar ([Apple](https://support.apple.com/guide/preview/crop-resize-or-rotate-an-image-prvw2015/mac)).
 
 - **No retouch brush:** Apple's list of Markup tools has none, so fix blemishes in Photos.
-- **Just cropping?** See [crop an image on a Mac](https://yummyorange.com/blog/crop-image-on-mac).
-- **Many photos to shrink?** See [resize images on a Mac](https://yummyorange.com/blog/resize-images-on-mac).
+- **Just cropping?** See [crop an image on a Mac](https://yummyorange.com/crop-image-on-mac).
+- **Many photos to shrink?** See [resize images on a Mac](https://yummyorange.com/resize-images-on-mac).
 
 ## 3. GIMP: the free Photoshop-style editor
 
@@ -130,8 +130,8 @@ Not every job needs an editor. If one photo is too dark, too big or needs a crop
 
 *Adjust… on a 3840 × 2560 sunset photo: shadows lifted, highlights pulled back, a little warmth.*
 
-- **Same wheel:** **Crop…**, **Resize…**, **Annotate…** (arrows, shapes, text, highlighter), **Redact…** (black box, blur or pixelate), **Add Frame…**, plus **Collage…** when you drag two or more photos. Each one saves a new file beside the original. Step by step: [crop an image](https://yummyorange.com/blog/crop-image-on-mac) and [resize images](https://yummyorange.com/blog/resize-images-on-mac).
-- **New background:** **Add Background…** puts a color, gradient or picture behind the photo. Cutting out the subject needs macOS 14 Sonoma or later. More in [remove a photo's background on a Mac](https://yummyorange.com/blog/remove-background-from-image-on-mac).
+- **Same wheel:** **Crop…**, **Resize…**, **Annotate…** (arrows, shapes, text, highlighter), **Redact…** (black box, blur or pixelate), **Add Frame…**, plus **Collage…** when you drag two or more photos. Each one saves a new file beside the original. Step by step: [crop an image](https://yummyorange.com/crop-image-on-mac) and [resize images](https://yummyorange.com/resize-images-on-mac).
+- **New background:** **Add Background…** puts a color, gradient or picture behind the photo. Cutting out the subject needs macOS 14 Sonoma or later. More in [remove a photo's background on a Mac](https://yummyorange.com/remove-background-from-image-on-mac).
 - **Camera RAW** files open too.
 - **What it doesn't do:** no layers, paint brushes, retouching or generative fill. For those, use GIMP or Affinity.
 - [Download the free app](https://yummyorange.com/#download) or [read the source on GitHub](https://github.com/furqan4545/yummyorange).
@@ -171,10 +171,10 @@ GIMP, Affinity and Photopea come closest, and all three handle layers. Affinity'
 
 ## Next steps
 
-- [Crop an image on a Mac](https://yummyorange.com/blog/crop-image-on-mac) to fix the framing.
-- [Make a photo collage on a Mac](https://yummyorange.com/blog/make-photo-collage-on-mac) from several shots.
-- [Remove location data](https://yummyorange.com/blog/remove-metadata-on-mac) before you share photos online.
-- Editing clips too? See the [best free video editors for Mac](https://yummyorange.com/blog/best-free-video-editor-for-mac).
+- [Crop an image on a Mac](https://yummyorange.com/crop-image-on-mac) to fix the framing.
+- [Make a photo collage on a Mac](https://yummyorange.com/make-photo-collage-on-mac) from several shots.
+- [Remove location data](https://yummyorange.com/remove-metadata-on-mac) before you share photos online.
+- Editing clips too? See the [best free video editors for Mac](https://yummyorange.com/best-free-video-editor-for-mac).
 
 *Steps follow Apple's Photos and Preview User Guides for macOS Golden Gate (27), as of December 2026.*
 

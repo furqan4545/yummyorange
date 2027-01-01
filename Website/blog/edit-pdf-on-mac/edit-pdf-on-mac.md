@@ -3,7 +3,7 @@ title: "How to Edit PDF Text on a Mac: 4 Ways That Work"
 description: "Preview can't change existing PDF text on a Mac. Edit it in place with a free app or Acrobat, or convert it in Word or Google Docs. Skip the white-box trick."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/blog/edit-pdf-on-mac"
+canonical: "https://yummyorange.com/edit-pdf-on-mac"
 slug: "edit-pdf-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -103,7 +103,7 @@ Word turns the PDF into an editable document, and Microsoft says "the original P
 
 - Works best on mostly-text PDFs. Scans convert badly ([Stony Brook University IT](https://it.stonybrook.edu/help/kb/convert-pdf-to-word), March 2026).
 - A 2019 Office Watch report said Word for Mac sends the PDF to Microsoft's servers to convert it ([Office Watch](https://office-watch.com/2019/so-called-edit-pdf-feature-is-coming-to-word-for-mac)). No newer source confirms it either way, so think twice with private files.
-- Step by step: [convert a PDF to Word on a Mac](https://yummyorange.com/blog/pdf-to-word-on-mac).
+- Step by step: [convert a PDF to Word on a Mac](https://yummyorange.com/pdf-to-word-on-mac).
 
 ## Method 3: Convert it in Google Docs (free)
 
@@ -153,7 +153,7 @@ A scan is a picture of text, so there are no words to edit until text recognitio
 - **Then edit it:** the free app edits recognized text, and new words use the closest matching font. Without OCR, it can only add text.
 - **Converting instead?** Word converts scans badly. Google Docs runs its own recognition.
 
-Just need the words out? [Copy text from a scanned PDF](https://yummyorange.com/blog/copy-text-from-scanned-pdf-on-mac).
+Just need the words out? [Copy text from a scanned PDF](https://yummyorange.com/copy-text-from-scanned-pdf-on-mac).
 
 ## FAQ
 
@@ -163,7 +163,7 @@ Not with the free app, Word or Google Docs. The app saves a new "edited" copy be
 
 ### Can I edit a password-protected PDF?
 
-Remove the password first. In the free app, drag the PDF, press ⌘ Command, let go on **Remove Password** and type it. Then edit the unlocked copy. To lock it again, see [how to password-protect a PDF on a Mac](https://yummyorange.com/blog/password-protect-pdf-on-mac).
+Remove the password first. In the free app, drag the PDF, press ⌘ Command, let go on **Remove Password** and type it. Then edit the unlocked copy. To lock it again, see [how to password-protect a PDF on a Mac](https://yummyorange.com/password-protect-pdf-on-mac).
 
 ### Can I edit a digitally signed PDF?
 
@@ -175,10 +175,10 @@ Preview adds text but can't change it. Pick a method from the table above, then 
 
 More PDF guides:
 
-- [Compress a PDF to 1 MB on a Mac](https://yummyorange.com/blog/compress-pdf-to-1mb-on-mac)
-- [Convert a PDF to JPG, every page](https://yummyorange.com/blog/pdf-to-jpg-on-mac)
-- [Combine images into one PDF](https://yummyorange.com/blog/jpg-to-pdf-on-mac)
-- [Remove metadata before you share a file](https://yummyorange.com/blog/remove-metadata-on-mac)
+- [Compress a PDF to 1 MB on a Mac](https://yummyorange.com/compress-pdf-to-1mb-on-mac)
+- [Convert a PDF to JPG, every page](https://yummyorange.com/pdf-to-jpg-on-mac)
+- [Combine images into one PDF](https://yummyorange.com/jpg-to-pdf-on-mac)
+- [Remove metadata before you share a file](https://yummyorange.com/remove-metadata-on-mac)
 
 *Written by the team that builds the free app in Method 1. Its details come from the app's source code; every other claim links to its source. Checked December 5, 2026.*
 
