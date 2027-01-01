@@ -1928,7 +1928,7 @@ GUIDES = [
     {
         "slug": "pattern-interrupt-shots", "group": "Video and audio",
         "title": "30 pattern interrupt shots for Reels, free list – YummyOrange",
-        "desc": "30 places to put your phone so people stop scrolling, with how to film each one and a line to put on screen.",
+        "desc": "30 places to put your phone so people stop scrolling, with a picture of each one, how to film it and a line to put on screen.",
         "h1": "30 pattern interrupt shots for Reels",
         "tile": "30 shots for Reels",
         "updated": "2027-01-01",
