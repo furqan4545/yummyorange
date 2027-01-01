@@ -3,7 +3,7 @@ title: "MP3 Cutter for Mac: How to Trim Audio Files for Free"
 description: "Trim an MP3 or any audio file on a Mac for free with Quick Look, QuickTime or Voice Memos, or keep MP3 as MP3 with a free app. Nothing uploaded."
 date: "2026-12-07"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/trim-audio-on-mac"
+canonical: "https://yummyorange.com/blog/trim-audio-on-mac"
 slug: "trim-audio-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-07"
 
 To trim an MP3 or any audio file on a Mac, select it in Finder, press **Space**, click the **Trim** button and drag the yellow handles. Then click **Done** and choose to create a new file, so the original stays as it was ([Apple Mac User Guide](https://support.apple.com/guide/mac-help/mh14119/mac)). You don't need to install or upload anything.
 
-These steps are for macOS Golden Gate (27) and follow Apple's current guides. Cutting a video instead? See [how to trim a video on a Mac](https://yummyorange.com/trim-video-on-mac).
+These steps are for macOS Golden Gate (27) and follow Apple's current guides. Cutting a video instead? See [how to trim a video on a Mac](https://yummyorange.com/blog/trim-video-on-mac).
 
 > **Key Takeaways**
 >
@@ -65,7 +65,7 @@ QuickTime Player comes with every Mac and trims with the same yellow handles ([A
 **Check:** play the new file from the start.
 
 - **You get an M4A, not an MP3.** Apple describes Audio Only as "An Apple MPEG 4 audio file with an AAC audio track" ([Apple](https://support.apple.com/guide/quicktime-player/qtp20e395859/mac)).
-- **Need an MP3 back?** [Convert the M4A to MP3](https://yummyorange.com/m4a-to-mp3-on-mac). That encodes the sound a second time, so Method 4 is the shorter path.
+- **Need an MP3 back?** [Convert the M4A to MP3](https://yummyorange.com/blog/m4a-to-mp3-on-mac). That encodes the sound a second time, so Method 4 is the shorter path.
 
 ![Leonardo da Vinci's Mona Lisa with her calm half smile, captioned 'Asked QuickTime for an MP3' above and 'It saved an M4A' below.](meme-mona-m4a.jpg)
 
@@ -104,7 +104,7 @@ Drag the file, press ⌘ Command and let go on Trim…. That's how it works in Y
 - **Re-encoded once:** the app decodes the sound and encodes it again in the same format. That's how the cut lands on the exact time. MP3 and M4A keep about the original bit rate (96 kb/s at least); WAV and AIFF keep their bit depth.
 - **Never overwrites:** trim the same file again and you get "*name* trimmed 2.mp3".
 - **First use:** sound and video work runs through ffmpeg. If your Mac doesn't have it, the app downloads its own free copy (about 11.5 MB) from yummyorange.com once, soon after launch or the first time you trim. If you're waiting on it, the app shows "Downloading ffmpeg for audio and video…".
-- **Not in Trim:** fades, ringtone (.m4r) files or cutting out the middle. To cut a file into several parts, use **Split…** on the same wheel; [how to split into parts](https://yummyorange.com/split-video-into-parts-on-mac) covers sound files too.
+- **Not in Trim:** fades, ringtone (.m4r) files or cutting out the middle. To cut a file into several parts, use **Split…** on the same wheel; [how to split into parts](https://yummyorange.com/blog/split-video-into-parts-on-mac) covers sound files too.
 - [Download the free app](https://yummyorange.com/#download) or [read the source on GitHub](https://github.com/furqan4545/yummyorange).
 
 ## Method 5: Audacity (fades and several cuts)
@@ -153,7 +153,7 @@ We cut the same 42-second MP3 from 0:24 to 0:36 both ways on our Mac:
 ## Something went wrong?
 
 - **No Trim button in Quick Look:** open the file in QuickTime Player instead (Method 2).
-- **The trimmed file is an M4A:** QuickTime saved it. [Convert it to MP3](https://yummyorange.com/m4a-to-mp3-on-mac), or trim the original with Method 4.
+- **The trimmed file is an M4A:** QuickTime saved it. [Convert it to MP3](https://yummyorange.com/blog/m4a-to-mp3-on-mac), or trim the original with Method 4.
 - **The original changed:** Quick Look's replace option and Voice Memos' Save Recording overwrite it. Next time, create a new file or choose Save as New Recording.
 - **Trim… isn't on the wheel:** it only shows when every file you drag is audio or video. Drag the songs without the photos.
 - **A Start or End time beeps and goes back:** the start must come before the end. Type it as 1:30.00 or in seconds.
@@ -183,13 +183,13 @@ Only if you tell it to. Quick Look's replace option and Voice Memos' Save Record
 
 ### How do I trim audio from a video?
 
-Turn the video into an MP3 first with [video to MP3 on a Mac](https://yummyorange.com/video-to-mp3-on-mac), then trim the MP3. To silence a video instead, see [remove audio from a video](https://yummyorange.com/remove-audio-from-video-on-mac).
+Turn the video into an MP3 first with [video to MP3 on a Mac](https://yummyorange.com/blog/video-to-mp3-on-mac), then trim the MP3. To silence a video instead, see [remove audio from a video](https://yummyorange.com/blog/remove-audio-from-video-on-mac).
 
 ## Next steps
 
-- [Join several videos into one](https://yummyorange.com/merge-videos-on-mac).
-- [Pick a free video editor for your Mac](https://yummyorange.com/best-free-video-editor-for-mac) when a trim isn't enough.
-- [Convert M4A to MP3](https://yummyorange.com/m4a-to-mp3-on-mac) for players that only take MP3.
+- [Join several videos into one](https://yummyorange.com/blog/merge-videos-on-mac).
+- [Pick a free video editor for your Mac](https://yummyorange.com/blog/best-free-video-editor-for-mac) when a trim isn't enough.
+- [Convert M4A to MP3](https://yummyorange.com/blog/m4a-to-mp3-on-mac) for players that only take MP3.
 
 *Steps follow Apple's Mac, QuickTime Player and Voice Memos User Guides for macOS Golden Gate (27), as of December 2026.*
 

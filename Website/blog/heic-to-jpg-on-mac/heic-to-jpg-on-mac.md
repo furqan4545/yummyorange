@@ -3,7 +3,7 @@ title: "How to Convert HEIC to JPG on Mac: 5 Free Ways (2026)"
 description: "Convert HEIC to JPG on a Mac with Finder, Preview, Photos, Terminal or a free drag-and-drop app, plus the iPhone setting that stops new HEIC photos."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/heic-to-jpg-on-mac"
+canonical: "https://yummyorange.com/blog/heic-to-jpg-on-mac"
 slug: "heic-to-jpg-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-05"
 
 Your Mac can turn HEIC into JPG with nothing to download. In Finder, **Control-click the photo, choose Quick Actions > Convert Image and set Format to JPEG**. It works on one photo or a whole selection ([Apple Mac User Guide](https://support.apple.com/guide/mac-help/mchl97ff9142/mac)).
 
-Preview adds a quality slider, Terminal handles whole folders, and one iPhone setting stops new HEIC photos at the source. Converting other file types? See [how to convert files on a Mac](https://yummyorange.com/convert-files-on-mac).
+Preview adds a quality slider, Terminal handles whole folders, and one iPhone setting stops new HEIC photos at the source. Converting other file types? See [how to convert files on a Mac](https://yummyorange.com/blog/convert-files-on-mac).
 
 > **Key Takeaways**
 > - **Fastest:** in Finder, Control-click the HEIC photo, choose Quick Actions > Convert Image, pick JPEG (macOS Monterey or later).
@@ -48,7 +48,7 @@ Finder's built-in Convert Image action makes a JPG copy of any HEIC photo. It ne
 **Check:** a `.jpeg` copy appears next to each original, and the HEIC stays untouched ([Popular Science](https://www.popsci.com/diy/convert-heic-images-mac/)). `.jpeg` and `.jpg` are the same format.
 
 - No quality slider here. Use Preview if file size matters.
-- Small, Medium and Large shrink the photo. For exact pixel sizes, see [how to resize images on a Mac](https://yummyorange.com/resize-images-on-mac).
+- Small, Medium and Large shrink the photo. For exact pixel sizes, see [how to resize images on a Mac](https://yummyorange.com/blog/resize-images-on-mac).
 
 ## Method 2: Preview (choose the quality)
 
@@ -98,7 +98,7 @@ Drag the photos, press Shift, drop on JPG. That's the whole job in YummyOrange, 
 
 *The same Shift wheel also converts photos to PNG, WebP, TIFF, AVIF, GIF, BMP, PDF and PPTX.*
 
-Comparing options? See the roundup of [free file converters for Mac](https://yummyorange.com/best-free-file-converter-for-mac).
+Comparing options? See the roundup of [free file converters for Mac](https://yummyorange.com/blog/best-free-file-converter-for-mac).
 
 ## Method 5: Terminal for whole folders
 
@@ -164,7 +164,7 @@ You lose a little quality, usually too little to see. Whether location data surv
 - **Preview and Photos:** Apple's guides don't say what survives.
 - **Check any JPG:** open it in Preview and choose **Tools > Show Location Info**. If it's greyed out, the file has no location data ([Apple Preview User Guide](https://support.apple.com/guide/preview/prvw19865/mac)).
 
-Posting photos publicly? [Remove location data first](https://yummyorange.com/remove-metadata-on-mac).
+Posting photos publicly? [Remove location data first](https://yummyorange.com/blog/remove-metadata-on-mac).
 
 ## FAQ
 
@@ -190,9 +190,9 @@ Finder's Convert Image covers most jobs. Reach for Preview when quality matters,
 
 Related guides:
 
-- [Convert WebP to JPG on a Mac](https://yummyorange.com/webp-to-jpg-on-mac)
-- [Turn JPGs into a PDF](https://yummyorange.com/jpg-to-pdf-on-mac)
-- [Make a photo collage on a Mac](https://yummyorange.com/make-photo-collage-on-mac)
+- [Convert WebP to JPG on a Mac](https://yummyorange.com/blog/webp-to-jpg-on-mac)
+- [Turn JPGs into a PDF](https://yummyorange.com/blog/jpg-to-pdf-on-mac)
+- [Make a photo collage on a Mac](https://yummyorange.com/blog/make-photo-collage-on-mac)
 
 ---
 

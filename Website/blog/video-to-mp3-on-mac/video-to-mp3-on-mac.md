@@ -3,7 +3,7 @@ title: "Convert Video to MP3 or Audio on a Mac: 4 Free Ways"
 description: "Convert video to MP3 on a Mac for free with a drag-and-drop app, QuickTime plus Music, VLC or ffmpeg. Plus why QuickTime gives M4A and which bitrate to pick."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/video-to-mp3-on-mac"
+canonical: "https://yummyorange.com/blog/video-to-mp3-on-mac"
 slug: "video-to-mp3-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -16,7 +16,7 @@ To convert a video to MP3 on a Mac for free, use a tool that writes MP3 directly
 
 To extract audio from a video without installing anything, open it in QuickTime Player and choose **File > Export As > Audio Only**. That turns the video into an audio file, but it's an M4A (AAC), not an MP3 ([Apple](https://support.apple.com/guide/quicktime-player/qtp20e395859/mac)). The Music app can then turn the M4A into an MP3.
 
-Every method here runs on your Mac, so the video is never uploaded. Converting other kinds of files? See [how to convert any file on your Mac](https://yummyorange.com/convert-files-on-mac).
+Every method here runs on your Mac, so the video is never uploaded. Converting other kinds of files? See [how to convert any file on your Mac](https://yummyorange.com/blog/convert-files-on-mac).
 
 > **Key Takeaways**
 >
@@ -40,7 +40,7 @@ All four methods are free. Pick by your Mac's chip and how many steps you want.
 | ffmpeg (Terminal) | MP3 | One command | Whole folders, exact settings |
 | Online converter | MP3 | Upload | Not recommended |
 
-More options: [the best free file converters for Mac](https://yummyorange.com/best-free-file-converter-for-mac).
+More options: [the best free file converters for Mac](https://yummyorange.com/blog/best-free-file-converter-for-mac).
 
 ## Method 1: Drag and drop with a free app
 
@@ -78,7 +78,7 @@ Nothing to install, but it takes two apps. QuickTime saves the sound as M4A, and
 
 - **Several videos?** Select them in Finder, Control-click and choose **Encode Selected Video Files**, then Audio Only ([Apple](https://support.apple.com/guide/quicktime-player/qtp797f6599f/mac)). That also makes AAC, not MP3 ([Macworld](https://www.macworld.com/article/2042379/how-to-extract-audio-from-movie-files.html), 2013).
 
-Happy with M4A? Stop here. Need MP3, or already have an M4A? Go to step 2, or see [how to convert M4A to MP3 on a Mac](https://yummyorange.com/m4a-to-mp3-on-mac).
+Happy with M4A? Stop here. Need MP3, or already have an M4A? Go to step 2, or see [how to convert M4A to MP3 on a Mac](https://yummyorange.com/blog/m4a-to-mp3-on-mac).
 
 ### Step 2: Convert the M4A to MP3 in Music
 
@@ -193,9 +193,9 @@ Convert once, from the original video, and do it on your Mac. Keep the M4A if it
 
 Related guides:
 
-- [Cut or trim a video on a Mac](https://yummyorange.com/trim-video-on-mac), when you only need part of the sound
-- [Remove the sound from a video on a Mac](https://yummyorange.com/remove-audio-from-video-on-mac)
-- [Convert MOV to MP4 on a Mac](https://yummyorange.com/mov-to-mp4-on-mac)
+- [Cut or trim a video on a Mac](https://yummyorange.com/blog/trim-video-on-mac), when you only need part of the sound
+- [Remove the sound from a video on a Mac](https://yummyorange.com/blog/remove-audio-from-video-on-mac)
+- [Convert MOV to MP4 on a Mac](https://yummyorange.com/blog/mov-to-mp4-on-mac)
 
 *Written by the team that makes the drag-and-drop app in Method 1. Sources checked December 2026.*
 

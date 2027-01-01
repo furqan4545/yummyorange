@@ -1974,12 +1974,12 @@ def preview(g):
 
 def tile(g):
     s, p = g["slug"], preview(g)
-    a = f"assets/guides/{p}"
+    a = f"/assets/guides/{p}"
     # A guide whose picture is a still of an app window (no loop recorded) shows just the still.
     loop = (f'<video class="gt-video" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" '
             f'data-src="{a}.mp4" data-dark-src="{a}-dark.mp4" data-start="{PREVIEW_START.get(p, 0)}"></video>'
-            if (PUBLIC / f"{a}.mp4").exists() else "")
-    return (f'<li><a class="guide-tile" href="{s}"><span class="gt-media">'
+            if (PUBLIC / f"{a[1:]}.mp4").exists() else "")
+    return (f'<li><a class="guide-tile" href="/blog/{s}"><span class="gt-media">'
             f'<picture><source srcset="{a}-dark.webp" media="(prefers-color-scheme: dark)">'
             f'<img src="{a}.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></picture>'
             f'{loop}</span><span class="gt-title">{html.escape(g.get("tile") or TILE[s])}</span></a></li>')
@@ -2040,26 +2040,26 @@ def head(title, desc, path, extra="", author=None):
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/site.css">
-  <script src="js/config.js"></script>
-  <script src="js/analytics.js" defer></script>
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/config.js"></script>
+  <script src="/js/analytics.js" defer></script>
   {extra}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <a class="brand" href="./" aria-label="YummyOrange home">
-      <img src="assets/icon-256.webp" width="28" height="28" alt="">
+    <a class="brand" href="/" aria-label="YummyOrange home">
+      <img src="/assets/icon-256.webp" width="28" height="28" alt="">
       <span>YummyOrange</span>
     </a>
     <nav class="topnav" aria-label="Site">
-      <a class="nav-keep" href="guides">Guides</a>
-      <a href="./#faq">Questions</a>
+      <a class="nav-keep" href="/blog">Blog</a>
+      <a href="/#faq">Questions</a>
     </nav>
-    <a class="btn btn-small" href="downloads/YummyOrange.dmg" data-download><span class="dl-ready">Download</span></a>
+    <a class="btn btn-small" href="/downloads/YummyOrange.dmg" data-download><span class="dl-ready">Download</span></a>
   </div>
 </header>
 """
@@ -2068,34 +2068,34 @@ def head(title, desc, path, extra="", author=None):
 FOOT = """
 <footer class="footer">
   <div class="wrap footer-inner">
-    <a class="brand" href="./"><img src="assets/icon-256.webp" width="24" height="24" alt="" loading="lazy"><span>YummyOrange</span></a>
+    <a class="brand" href="/"><img src="/assets/icon-256.webp" width="24" height="24" alt="" loading="lazy"><span>YummyOrange</span></a>
     <nav class="footer-links" aria-label="Footer">
-      <a href="./#download">Download</a>
-      <a href="guides">Guides</a>
-      <a href="release-notes">Release notes</a>
-      <a href="about">About</a>
-      <a href="privacy">Privacy policy</a>
-      <a href="./#faq">Questions</a>
+      <a href="/#download">Download</a>
+      <a href="/blog">Blog</a>
+      <a href="/release-notes">Release notes</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy policy</a>
+      <a href="/#faq">Questions</a>
       <a data-config-mailto="supportEmail" hidden>Talk to the founder</a>
       <a href="https://github.com/furqan4545/yummyorange">GitHub</a>
     </nav>
     <nav class="footer-compare" aria-label="Compare">
       <span>Compare</span>
-      <a href="tangerine-vs-yummyorange">Tangerine vs YummyOrange</a>
-      <a href="tangerine-alternative">Tangerine alternatives</a>
-      <a href="permute-alternative">Permute alternatives</a>
-      <a href="best-free-file-converter-for-mac">Best free converters</a>
+      <a href="/blog/tangerine-vs-yummyorange">Tangerine vs YummyOrange</a>
+      <a href="/blog/tangerine-alternative">Tangerine alternatives</a>
+      <a href="/blog/permute-alternative">Permute alternatives</a>
+      <a href="/blog/best-free-file-converter-for-mac">Best free converters</a>
     </nav>
     <p class="footer-legal"><span>© 2026 <a href="https://epoxlab.com">Epoxlab LLC</a>, maker of YummyOrange.</span> <span>Mac and macOS are trademarks of Apple Inc.</span></p>
   </div>
 </footer>
-<script src="js/site.js" defer></script>
+<script src="/js/site.js" defer></script>
 </body>
 </html>
 """
 
 CTA = f"""  <div class="guide-cta">
-    <a class="btn" href="downloads/YummyOrange.dmg" data-download><span class="dl-ready">Download YummyOrange</span></a>
+    <a class="btn" href="/downloads/YummyOrange.dmg" data-download><span class="dl-ready">Download YummyOrange</span></a>
     <p>{FACTS}</p>
   </div>
 """
@@ -2112,25 +2112,25 @@ def faq_ld(pairs):
 
 
 def guide_page(g):
-    url, s = f"{SITE}/{g['slug']}", g["slug"]
+    url, s = f"{SITE}/blog/{g['slug']}", g["slug"]
     page = {"@context": "https://schema.org", "@type": "WebPage", "@id": url, "url": url, "name": g["title"],
             "description": g["desc"], "about": {"@id": APP_ID}, "dateModified": updated(g), "inLanguage": "en",
             "author": ORG, "publisher": ORG}
     if g.get("figure_alt"):
         page["primaryImageOfPage"] = {"@type": "ImageObject", "url": f"{SITE}/assets/guides/{preview(g)}.webp",
                                       "width": 800, "height": 500, "caption": g["figure_alt"]}
-    data = [crumbs_ld([("YummyOrange", f"{SITE}/"), ("Guides", f"{SITE}/guides"), (g["h1"], url)]), faq_ld(g["faq"]), page]
-    out = [head(g["title"], g["desc"], s, "\n  ".join(ld(d) for d in data), author=ORG["name"])]
+    data = [crumbs_ld([("YummyOrange", f"{SITE}/"), ("Blog", f"{SITE}/blog"), (g["h1"], url)]), faq_ld(g["faq"]), page]
+    out = [head(g["title"], g["desc"], f"blog/{s}", "\n  ".join(ld(d) for d in data), author=ORG["name"])]
     out.append('\n<main id="main" class="wrap doc-page guide">\n')
-    out.append(f'  <nav class="crumbs" aria-label="Breadcrumb"><a href="guides">Guides</a> <span aria-hidden="true">›</span> <span aria-current="page">{html.escape(g["group"])}</span></nav>\n')
+    out.append(f'  <nav class="crumbs" aria-label="Breadcrumb"><a href="/blog">Blog</a> <span aria-hidden="true">›</span> <span aria-current="page">{html.escape(g["group"])}</span></nav>\n')
     out.append(f'  <h1>{html.escape(g["h1"])}</h1>\n')
     out.append(f'  <p class="doc-meta">Last changed <time datetime="{updated(g)}">{long_date(updated(g))}</time></p>\n')
     out.append(f'  <p class="doc-lede">{g["lede"]}</p>\n')
     out.append(CTA)
     if g.get("figure_alt"):
-        a = f"assets/guides/{preview(g)}"
+        a = f"/assets/guides/{preview(g)}"
         loop = ""
-        if (PUBLIC / f"{a}.mp4").exists():
+        if (PUBLIC / f"{a[1:]}.mp4").exists():
             loop = (f'<video class="gt-video" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" '
                     f'data-src="{a}.mp4" data-dark-src="{a}-dark.mp4" data-start="{PREVIEW_START.get(preview(g), 0)}"></video>'
                     '<button class="video-toggle gt-toggle" type="button" hidden>Pause</button>')
@@ -2140,7 +2140,7 @@ def guide_page(g):
     out += [f"    <li>{st}</li>\n" for st in g["steps"]]
     out.append("  </ol>\n")
     if g.get("meme"):
-        m, size = f"assets/guides/{s}-meme", MEME_SIZES[s]
+        m, size = f"/assets/guides/{s}-meme", MEME_SIZES[s]
         alt = "A chat. " + " ".join(f"{who}: {said}" for who, said in g["meme"])
         out.append(f'\n  <figure class="guide-meme"><picture><source srcset="{m}-dark.webp" media="(prefers-color-scheme: dark)">'
                    f'<img src="{m}.webp" width="{size["w"] // 2}" height="{size["h"] // 2}" alt="{html.escape(alt)}" loading="lazy" decoding="async"></picture></figure>\n')
@@ -2165,11 +2165,12 @@ def guide_page(g):
     for q, a in g["faq"]:
         out.append(f"    <details>\n      <summary>{html.escape(q)}</summary>\n      <p>{a}</p>\n    </details>\n")
     out.append("  </div>\n")
-    out.append('\n  <h2>More guides</h2>\n')
+    out.append('\n  <h2>More posts</h2>\n')
     out.append(tiles([BY_SLUG[s] for s in g["related"]]))
-    out.append('  <p class="guide-all"><a href="guides">All guides</a></p>\n</main>\n')
+    out.append('  <p class="guide-all"><a href="/blog">All posts</a></p>\n</main>\n')
     out.append(FOOT)
-    return "".join(out)
+    # links between guides are written as plain slugs
+    return re.sub(r'href="([a-z0-9-]+)"', lambda m: f'href="/blog/{m.group(1)}"' if m.group(1) in BY_SLUG else m.group(0), "".join(out))
 
 
 def hub_order():
@@ -2177,13 +2178,13 @@ def hub_order():
 
 
 def hub_page():
-    title = "Guides: convert, edit, compress and download files on a Mac – YummyOrange"
+    title = "Blog: convert, edit, compress and download files on a Mac – YummyOrange"
     desc = "Step-by-step guides for everyday file jobs on a Mac with YummyOrange: edit PDF text, PDF to Word, HEIC to JPG, MOV to MP4, compress, trim, and save videos from Instagram, TikTok and YouTube."
-    data = [crumbs_ld([("YummyOrange", f"{SITE}/"), ("Guides", f"{SITE}/guides")]),
-            {"@context": "https://schema.org", "@type": "ItemList", "name": "YummyOrange guides",
-             "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/{g['slug']}", "name": g["h1"]} for i, g in enumerate(hub_order())]}]
-    out = [head(title, desc, "guides", "\n  ".join(ld(d) for d in data))]
-    out.append('\n<main id="main" class="wrap doc-page guide">\n  <h1>Guides</h1>\n')
+    data = [crumbs_ld([("YummyOrange", f"{SITE}/"), ("Blog", f"{SITE}/blog")]),
+            {"@context": "https://schema.org", "@type": "ItemList", "name": "YummyOrange blog",
+             "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/blog/{g['slug']}", "name": g["h1"]} for i, g in enumerate(hub_order())]}]
+    out = [head(title, desc, "blog", "\n  ".join(ld(d) for d in data))]
+    out.append('\n<main id="main" class="wrap doc-page guide">\n  <h1>Blog</h1>\n')
     for name in GROUPS:
         gs = [g for g in GUIDES if g["group"] == name]
         if gs:
@@ -2196,7 +2197,7 @@ def hub_page():
 
 
 def sitemap():
-    pages = ([("", "1.0", TODAY), ("guides", "0.8", TODAY)] + [(g["slug"], "0.8", updated(g)) for g in GUIDES]
+    pages = ([("", "1.0", TODAY), ("blog", "0.8", TODAY)] + [(f"blog/{g['slug']}", "0.8", updated(g)) for g in GUIDES]
              + [("release-notes", "0.5", TODAY), ("about", "0.4", TODAY), ("privacy", "0.3", TODAY), ("licenses/ffmpeg", "0.2", TODAY)])
     rows = "".join(f"  <url><loc>{SITE}/{p}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>\n" for p, pr, d in pages)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n'
@@ -2246,12 +2247,12 @@ def llms_txt():
         "- Saves videos or their sound (MP4, MP3, M4A, WAV) from links to YouTube, X (Twitter), Instagram, TikTok and Threads: drag the address out of the browser's address bar, press ⇧ Shift, let go on a format; the file goes to Downloads. Uses yt-dlp, downloaded once with the user's consent.",
         "- Privacy: the app has no account, no analytics and sends nothing about the user or their files. The website uses PostHog analytics.",
         "",
-        "## Guides",
+        "## Blog",
         "",
     ]
     for g in GUIDES:
         meta = blog_meta(g["slug"])
-        lines.append(f"- [{meta.get('title') or g['h1']}]({SITE}/{g['slug']}): {meta.get('description') or text(g['desc'])}")
+        lines.append(f"- [{meta.get('title') or g['h1']}]({SITE}/blog/{g['slug']}): {meta.get('description') or text(g['desc'])}")
     lines += [
         "",
         "## More",
@@ -2308,9 +2309,9 @@ def home_ld(page):
 def home_guides():
     return f"""<section class="section wrap guides-home" id="guides" aria-labelledby="guides-title">
     <header class="section-head">
-      <h2 id="guides-title">Guides</h2>
+      <h2 id="guides-title">Blog</h2>
     </header>
-{tiles([BY_SLUG[s] for s in HOME], "    ")}    <p class="guide-all"><a href="guides">All {len(GUIDES)} guides</a></p>
+{tiles([BY_SLUG[s] for s in HOME], "    ")}    <p class="guide-all"><a href="/blog">All {len(GUIDES)} posts</a></p>
   </section>"""
 
 
@@ -2355,16 +2356,17 @@ def main():
     MEMES_FILE.write_text(json.dumps({g["slug"]: [list(l) for l in g["meme"]] for g in GUIDES if g.get("meme")},
                                      ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     check()
+    (PUBLIC / "blog").mkdir(exist_ok=True)
     for g in GUIDES:
         if blog_meta(g["slug"]):
             continue  # written by build-blog.py from the claude-blog article
-        (PUBLIC / f"{g['slug']}.html").write_text(guide_page(g), encoding="utf-8")
-    (PUBLIC / "guides.html").write_text(hub_page(), encoding="utf-8")
+        (PUBLIC / "blog" / f"{g['slug']}.html").write_text(guide_page(g), encoding="utf-8")
+    (PUBLIC / "blog" / "index.html").write_text(hub_page(), encoding="utf-8")
     (PUBLIC / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
     (PUBLIC / "robots.txt").write_text(ROBOTS, encoding="utf-8")
     (PUBLIC / "llms.txt").write_text(llms_txt(), encoding="utf-8")
     questions = update_home()
-    print(f"wrote {len(GUIDES)} guides, guides.html, sitemap.xml, robots.txt, llms.txt; home page: guides list and structured data ({questions} questions)")
+    print(f"wrote {len(GUIDES)} posts, blog/index.html, sitemap.xml, robots.txt, llms.txt; home page: guides list and structured data ({questions} questions)")
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@ title: "How to Download Instagram Videos on Mac: 5 Free Ways"
 description: "Download Instagram videos on a Mac for free: screen record with sound on macOS 27, use Instagram's Download button and AirDrop, or drag the link into an app."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/download-instagram-videos-on-mac"
+canonical: "https://yummyorange.com/blog/download-instagram-videos-on-mac"
 slug: "download-instagram-videos-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-05"
 
 Your Mac can record an Instagram video without installing anything. Press **Shift-Command-5**, choose Record Selected Portion, tick **Include System Audio** under Options, then play the Reel. Recording the sound needs macOS 27 or later ([Apple](https://support.apple.com/en-us/102618)).
 
-Would you rather have Instagram's own copy? The Download button in Instagram's iPhone app saves public Reels, and AirDrop moves them to your Mac. Saving from YouTube, X or Threads too? See [how to save videos from links on a Mac](https://yummyorange.com/download-videos-from-links-on-mac).
+Would you rather have Instagram's own copy? The Download button in Instagram's iPhone app saves public Reels, and AirDrop moves them to your Mac. Saving from YouTube, X or Threads too? See [how to save videos from links on a Mac](https://yummyorange.com/blog/download-videos-from-links-on-mac).
 
 > **Key Takeaways**
 >
@@ -53,8 +53,8 @@ The Screenshot app records whatever plays on screen. From macOS 27 it can also c
 
 - The recording runs in real time, and Reels can now last up to 3 minutes ([Social Media Today](https://www.socialmediatoday.com/news/instagram-officially-expands-reels-length-3-minutes/737766/), January 2025).
 - Before macOS 27, screen recordings can't capture the Mac's sound, and Apple lists only a microphone option for QuickTime Player's File > New Screen Recording. For sound on older macOS, use Method 2 or 3.
-- To cut the dead seconds, open the .mov in QuickTime Player and choose Edit > Trim ([Apple](https://support.apple.com/guide/quicktime-player/qtpf2115f6fd/mac)). For other tools, see [how to trim a video on a Mac](https://yummyorange.com/trim-video-on-mac).
-- Need MP4 or a smaller file? [Convert MOV to MP4](https://yummyorange.com/mov-to-mp4-on-mac) or [shrink the screen recording](https://yummyorange.com/reduce-screen-recording-size-on-mac).
+- To cut the dead seconds, open the .mov in QuickTime Player and choose Edit > Trim ([Apple](https://support.apple.com/guide/quicktime-player/qtpf2115f6fd/mac)). For other tools, see [how to trim a video on a Mac](https://yummyorange.com/blog/trim-video-on-mac).
+- Need MP4 or a smaller file? [Convert MOV to MP4](https://yummyorange.com/blog/mov-to-mp4-on-mac) or [shrink the screen recording](https://yummyorange.com/blog/reduce-screen-recording-size-on-mac).
 
 ## Method 2: Instagram's Download button + AirDrop
 
@@ -171,9 +171,9 @@ Shift-Command-5 is already on your Mac, and from macOS 27 it records the sound t
 
 Related guides:
 
-- [Save TikTok videos on a Mac](https://yummyorange.com/download-tiktok-videos-on-mac)
-- [Save X (Twitter) videos on a Mac](https://yummyorange.com/download-x-twitter-videos-on-mac)
-- [Turn a saved video into an MP3](https://yummyorange.com/video-to-mp3-on-mac)
+- [Save TikTok videos on a Mac](https://yummyorange.com/blog/download-tiktok-videos-on-mac)
+- [Save X (Twitter) videos on a Mac](https://yummyorange.com/blog/download-x-twitter-videos-on-mac)
+- [Turn a saved video into an MP3](https://yummyorange.com/blog/video-to-mp3-on-mac)
 
 *Written by the team that makes the app in Method 3. The Mac steps follow Apple's support pages for macOS 27. The Instagram details come from its Help Center and the dated reports linked above.*
 

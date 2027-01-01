@@ -3,7 +3,7 @@ title: "Crop an Image on Mac: 4 Free Ways (1:1, 4:5, 9:16)"
 description: "Crop an image on a Mac for free in Preview: select the part to keep and click Crop. Plus Quick Look, Photos, and exact 1:1, 4:5 or 9:16 crops."
 date: "2026-12-07"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/crop-image-on-mac"
+canonical: "https://yummyorange.com/blog/crop-image-on-mac"
 slug: "crop-image-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-07"
 
 To crop an image on a Mac, open it in **Preview**, click **Show Markup Toolbar**, then **Rectangular Selection**. Drag over the part you want to keep and click **Crop** ([Apple Preview User Guide](https://support.apple.com/guide/preview/prvw2015/mac)). Preview crops the file you opened, so choose **File > Duplicate** first if you want to keep the original.
 
-These steps are for macOS Golden Gate (27). Apple's Preview and Markup guides show the same steps on Tahoe (26) and Sequoia (15). Cropping a video instead? See [how to crop a video on a Mac](https://yummyorange.com/crop-video-on-mac).
+These steps are for macOS Golden Gate (27). Apple's Preview and Markup guides show the same steps on Tahoe (26) and Sequoia (15). Cropping a video instead? See [how to crop a video on a Mac](https://yummyorange.com/blog/crop-video-on-mac).
 
 > **Key Takeaways**
 >
@@ -99,7 +99,7 @@ Drag the image, press ⌘ Command and let go on Crop. That's how it works in Yum
 
 - **Same format back:** JPG stays JPG, HEIC stays HEIC, and a transparent PNG keeps its transparency. WebP, SVG and animated GIFs come back as PNG (a GIF keeps only its first frame).
 - **No resampling:** the pixels you keep are copied as they are. A JPG or HEIC is compressed once more when it's saved.
-- **Location stays in:** the copy keeps the photo's details, including where it was taken. Posting it publicly? [Remove the location data](https://yummyorange.com/remove-metadata-on-mac) first.
+- **Location stays in:** the copy keeps the photo's details, including where it was taken. Posting it publicly? [Remove the location data](https://yummyorange.com/blog/remove-metadata-on-mac) first.
 - **Rectangles only.** There's no circle or freehand crop, and no 3:4 preset: use Free and watch the size in the status bar.
 - **Limits:** 5 windows per drop, and pictures up to 200 megapixels.
 - [Download the free app](https://yummyorange.com/#download) or [read the source on GitHub](https://github.com/furqan4545/yummyorange).
@@ -121,8 +121,8 @@ Instagram keeps a photo as it is when its shape is "between 1.91:1 and 3:4," and
 
 <!-- UNIQUE INSIGHT: Instagram's own help page (fetched 2026-12-07) now keeps photos up to 3:4 (1080 x 1440), taller than the 4:5 most size guides still list, and crops anything outside 1.91:1 to 3:4. -->
 
-- **Need exactly 1080 pixels wide?** Crop first, then [resize the image](https://yummyorange.com/resize-images-on-mac). Instagram sizes bigger photos down to 1080 pixels wide.
-- **Vertical video for Reels or Shorts?** See [the 9:16 section of crop a video on a Mac](https://yummyorange.com/crop-video-on-mac).
+- **Need exactly 1080 pixels wide?** Crop first, then [resize the image](https://yummyorange.com/blog/resize-images-on-mac). Instagram sizes bigger photos down to 1080 pixels wide.
+- **Vertical video for Reels or Shorts?** See [the 9:16 section of crop a video on a Mac](https://yummyorange.com/blog/crop-video-on-mac).
 
 ![Rembrandt's The Night Watch, a crowd of armed guardsmen around their captain, captioned 'Cropped the group photo to 1:1' above and 'Now it's just the captain' below.](meme-night-watch-crop.jpg)
 
@@ -141,7 +141,7 @@ Free online croppers work in a browser, but your picture goes to their servers f
 
 *Sources: [Adobe's crop page](https://www.adobe.com/products/firefly/features/crop-image.html) (Adobe Express's crop address now redirects there), iLoveIMG's [crop](https://www.iloveimg.com/crop-image), [pricing](https://www.iloveimg.com/pricing) and [security](https://www.iloveimg.com/help/security) pages.*
 
-- **iPhone photos:** neither list includes HEIC. [Convert HEIC to JPG](https://yummyorange.com/heic-to-jpg-on-mac) first, or crop on your Mac, where HEIC works.
+- **iPhone photos:** neither list includes HEIC. [Convert HEIC to JPG](https://yummyorange.com/blog/heic-to-jpg-on-mac) first, or crop on your Mac, where HEIC works.
 - **Private pictures:** Methods 1 to 4 upload nothing.
 
 ## Something went wrong?
@@ -151,7 +151,7 @@ Free online croppers work in a browser, but your picture goes to their servers f
 - **The crop shows in every album:** that's how Photos works. Choose **Image > Revert to Original**, duplicate the photo and crop the copy.
 - **Instagram still cut your photo:** it crops anything outside 1.91:1 to 3:4. Crop to 4:5 or 1:1 first.
 - **The crop looks soft:** a tight crop keeps few pixels. Instagram asks for a photo "at least 1080 pixels" wide and enlarges anything under 320 pixels wide ([Instagram Help Center](https://help.instagram.com/1631821640426723)). Check the size in Preview's Crop Inspector or the app's status bar.
-- **A GIF stopped moving:** the free app's Crop keeps only the first frame. To crop a moving clip, crop the video first, then [turn it into a GIF](https://yummyorange.com/video-to-gif-on-mac).
+- **A GIF stopped moving:** the free app's Crop keeps only the first frame. To crop a moving clip, crop the video first, then [turn it into a GIF](https://yummyorange.com/blog/video-to-gif-on-mac).
 
 ## FAQ
 
@@ -177,9 +177,9 @@ Like any image: select it on the desktop, press Space, click **Markup**, then **
 
 ## Next steps
 
-- [Resize the image](https://yummyorange.com/resize-images-on-mac) to an exact pixel size.
-- [Remove the location data](https://yummyorange.com/remove-metadata-on-mac) before you post it.
-- [Remove the background](https://yummyorange.com/remove-background-from-image-on-mac) or put the subject on white.
+- [Resize the image](https://yummyorange.com/blog/resize-images-on-mac) to an exact pixel size.
+- [Remove the location data](https://yummyorange.com/blog/remove-metadata-on-mac) before you post it.
+- [Remove the background](https://yummyorange.com/blog/remove-background-from-image-on-mac) or put the subject on white.
 
 *Steps follow Apple's Preview, Photos and Mac User Guides for macOS Golden Gate (27), as of December 2026.*
 

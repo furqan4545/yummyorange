@@ -3,7 +3,7 @@ title: "Image to Text on Mac: Copy Text from a Photo or Screenshot"
 description: "Copy text from a photo or screenshot on a Mac: open it in Preview, drag over the words and choose Copy Text. Or save many images as .txt files, free."
 date: "2026-12-07"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/image-to-text-on-mac"
+canonical: "https://yummyorange.com/blog/image-to-text-on-mac"
 slug: "image-to-text-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-07"
 
 To copy text from an image on a Mac, open the picture in Preview, drag across the words, Control-click and choose **Copy Text** ([Apple Preview User Guide](https://support.apple.com/guide/preview/interact-with-text-in-a-photo-prvw625a5b2c/mac)). Then paste anywhere with ⌘V. That's Live Text. It has been built into macOS since Monterey and reads the picture on your Mac ([Apple Newsroom](https://www.apple.com/newsroom/2021/10/macos-monterey-is-now-available/)).
 
-These steps are for macOS Golden Gate (27). On Monterey (12), the menu item reads **Copy** instead of Copy Text ([Apple](https://support.apple.com/guide/preview/prvw625a5b2c/11.0/mac/12)). Is the text in a PDF, not a picture? See [how to copy text from a scanned PDF](https://yummyorange.com/copy-text-from-scanned-pdf-on-mac).
+These steps are for macOS Golden Gate (27). On Monterey (12), the menu item reads **Copy** instead of Copy Text ([Apple](https://support.apple.com/guide/preview/prvw625a5b2c/11.0/mac/12)). Is the text in a PDF, not a picture? See [how to copy text from a scanned PDF](https://yummyorange.com/blog/copy-text-from-scanned-pdf-on-mac).
 
 > **Key Takeaways**
 >
@@ -64,7 +64,7 @@ Some text won't select: a paused video, an app's error message, a locked web pic
 **Check:** paste with ⌘V.
 
 - **Small print?** Zoom in before you take the screenshot. Bigger letters are easier to read.
-- **A QR code, not words?** See [how to read a QR code from an image](https://yummyorange.com/read-qr-code-from-image-on-mac).
+- **A QR code, not words?** See [how to read a QR code from an image](https://yummyorange.com/blog/read-qr-code-from-image-on-mac).
 
 ![A medieval scribe in a brown robe copies a manuscript by hand at a slanted desk, captioned 'Me retyping a screenshot' above and 'when Live Text could copy it' below.](meme-scribe-retype.jpg)
 
@@ -131,7 +131,7 @@ No built-in Mac tool turns a JPG into an editable Word document in one step, and
 1. **Step 1, picture to PDF:** drag one picture, press **⇧ Shift** and let go on **PDF**. For several pictures, press **⌘ Command** and let go on **Make PDF**, which writes "*first name* combined.pdf".
 2. **Step 2, PDF to Word:** drag that PDF, press **⇧ Shift** and let go on **DOCX**.
 
-**Check:** the .docx holds the recognized text, one paragraph per line and a page break between pictures. The picture itself isn't in it. More on step 2: [convert a PDF to Word on a Mac](https://yummyorange.com/pdf-to-word-on-mac).
+**Check:** the .docx holds the recognized text, one paragraph per line and a page break between pictures. The picture itself isn't in it. More on step 2: [convert a PDF to Word on a Mac](https://yummyorange.com/blog/pdf-to-word-on-mac).
 
 ## Online image-to-text converters
 
@@ -150,10 +150,10 @@ Online tools work in any browser and some save Word or Excel files, but they upl
 ## Common problems and fixes
 
 - **Preview won't select the words:** choose Tools > Text Selection. Check Live Text is on in System Settings > General > Language & Region, and that your language is on Apple's list.
-- **Wrong letters:** crop to the text and try again. See [how to crop an image on a Mac](https://yummyorange.com/crop-image-on-mac).
-- **A table turns into plain lines:** text recognition gives you lines, not cells. On Golden Gate, try the Shortcuts action (Method 3). For a scanned table that needs a spreadsheet, see [PDF to Excel on a Mac](https://yummyorange.com/pdf-to-excel-on-mac).
+- **Wrong letters:** crop to the text and try again. See [how to crop an image on a Mac](https://yummyorange.com/blog/crop-image-on-mac).
+- **A table turns into plain lines:** text recognition gives you lines, not cells. On Golden Gate, try the Shortcuts action (Method 3). For a scanned table that needs a spreadsheet, see [PDF to Excel on a Mac](https://yummyorange.com/blog/pdf-to-excel-on-mac).
 - **"No text found" in the free app:** the picture has no text it can read. Try a sharper or bigger copy.
-- **The photos are still on your iPhone:** [move them to your Mac](https://yummyorange.com/transfer-photos-from-iphone-to-mac) first. HEIC files won't open elsewhere? [Convert HEIC to JPG](https://yummyorange.com/heic-to-jpg-on-mac).
+- **The photos are still on your iPhone:** [move them to your Mac](https://yummyorange.com/blog/transfer-photos-from-iphone-to-mac) first. HEIC files won't open elsewhere? [Convert HEIC to JPG](https://yummyorange.com/blog/heic-to-jpg-on-mac).
 
 ## FAQ
 
@@ -183,9 +183,9 @@ Drag them all onto Extract Text in the free app (Method 4). You get one .txt fil
 
 ## Next steps
 
-- [Copy text from a scanned PDF](https://yummyorange.com/copy-text-from-scanned-pdf-on-mac) when the text is in a PDF.
-- [Turn photos into one PDF](https://yummyorange.com/jpg-to-pdf-on-mac) to share pages of a document.
-- [Read a QR code from an image](https://yummyorange.com/read-qr-code-from-image-on-mac) in a screenshot or photo.
+- [Copy text from a scanned PDF](https://yummyorange.com/blog/copy-text-from-scanned-pdf-on-mac) when the text is in a PDF.
+- [Turn photos into one PDF](https://yummyorange.com/blog/jpg-to-pdf-on-mac) to share pages of a document.
+- [Read a QR code from an image](https://yummyorange.com/blog/read-qr-code-from-image-on-mac) in a screenshot or photo.
 
 *Steps follow Apple's Preview, Photos, Safari, Shortcuts, TextEdit and Mac User Guides for macOS Golden Gate (27), as of December 2026.*
 

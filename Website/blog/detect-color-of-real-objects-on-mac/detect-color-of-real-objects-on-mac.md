@@ -3,7 +3,7 @@ title: "Detect a Real Object's Color on a Mac and Get Its Hex Code"
 description: "Hold a real object to your MacBook's screen to read its color and copy its hex code. Plus phone apps, color sensors and Digital Color Meter, compared."
 date: "2026-12-16"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/detect-color-of-real-objects-on-mac"
+canonical: "https://yummyorange.com/blog/detect-color-of-real-objects-on-mac"
 slug: "detect-color-of-real-objects-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -128,10 +128,10 @@ A handheld sensor sits flat on the object and lights it with its own light. Colo
 
 Digital Color Meter comes with macOS, but it reads only pixels on your screen, not the object itself ([Apple](https://support.apple.com/guide/digital-color-meter/welcome/mac)). So you first need to get the object onto the screen.
 
-1. Take a photo of the object in even daylight and [move it to your Mac](https://yummyorange.com/transfer-photos-from-iphone-to-mac). Or skip the photo and show the object live in any app with a camera feed, using the Mac's own camera or Continuity Camera. Continuity Camera turns an iPhone XR or later (iOS 16 or later) into a webcam for a Mac on macOS 13 Ventura or later ([Apple](https://support.apple.com/102546)).
+1. Take a photo of the object in even daylight and [move it to your Mac](https://yummyorange.com/blog/transfer-photos-from-iphone-to-mac). Or skip the photo and show the object live in any app with a camera feed, using the Mac's own camera or Continuity Camera. Continuity Camera turns an iPhone XR or later (iOS 16 or later) into a webcam for a Mac on macOS 13 Ventura or later ([Apple](https://support.apple.com/102546)).
 2. Open Digital Color Meter with Spotlight.
 3. In the pop-up menu, choose sRGB, because CSS hex codes are sRGB colors ([W3C](https://www.w3.org/TR/css-color-4/)). **View > Display Values** changes the number format ([Apple](https://support.apple.com/guide/digital-color-meter/welcome/mac)).
-4. Hold the pointer over the object. Zoom in, or [crop the photo down to the object](https://yummyorange.com/crop-image-on-mac) first, so it fills the window. A larger Aperture Size averages more pixels.
+4. Hold the pointer over the object. Zoom in, or [crop the photo down to the object](https://yummyorange.com/blog/crop-image-on-mac) first, so it fills the window. A larger Aperture Size averages more pixels.
 5. Press Shift-Command-C to copy the value as text ([Apple](https://support.apple.com/guide/digital-color-meter/welcome/mac)).
 
 **Check:** paste the value into a note.
@@ -159,7 +159,7 @@ For an exact paint match, use the paint store's own tools or a handheld sensor. 
 
 ## What hex, RGB and OKLCH mean
 
-Detect Colors can copy a pale yellow as #FFFAC4, rgb(255, 250, 196) or oklch(97.5% 0.069 102.8). All three describe the same color. The hex and rgb values are exactly equal, and the oklch numbers are rounded. To use a code in an image, open it in one of [the best free photo editors for Mac](https://yummyorange.com/best-free-photo-editor-for-mac).
+Detect Colors can copy a pale yellow as #FFFAC4, rgb(255, 250, 196) or oklch(97.5% 0.069 102.8). All three describe the same color. The hex and rgb values are exactly equal, and the oklch numbers are rounded. To use a code in an image, open it in one of [the best free photo editors for Mac](https://yummyorange.com/blog/best-free-photo-editor-for-mac).
 
 - **Hex** is # plus three pairs of digits for red, green and blue. Each pair runs from 00 to ff, which means 0 to 255, and capital letters don't matter ([MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/hex-color); [W3C](https://www.w3.org/TR/css-color-4/)).
 - **RGB** writes the same three values as numbers from 0 to 255. Both RGB and hex are sRGB colors ([MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/rgb)).
@@ -189,9 +189,9 @@ With Detect Colors in our free YummyOrange app, an Apple silicon MacBook Air or 
 
 Related guides:
 
-- [Transfer photos from iPhone to Mac](https://yummyorange.com/transfer-photos-from-iphone-to-mac), for the photo method in Method 4
-- [The best free photo editors for Mac](https://yummyorange.com/best-free-photo-editor-for-mac), to use your new color in an image
-- [Crop an image on a Mac](https://yummyorange.com/crop-image-on-mac), to cut a photo down to the object before Method 4
+- [Transfer photos from iPhone to Mac](https://yummyorange.com/blog/transfer-photos-from-iphone-to-mac), for the photo method in Method 4
+- [The best free photo editors for Mac](https://yummyorange.com/blog/best-free-photo-editor-for-mac), to use your new color in an image
+- [Crop an image on a Mac](https://yummyorange.com/blog/crop-image-on-mac), to cut a photo down to the object before Method 4
 
 ---
 

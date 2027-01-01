@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d9488" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18181b" media="(prefers-color-scheme: dark)">
+<title>How to Remove Audio from a Video on a Mac: 4 Free Ways</title>
+<meta name="description" content="Remove audio from a video on a Mac with QuickTime, iMovie, a free drag-and-drop app or one ffmpeg command, and see which ways keep MP4 and full quality.">
+<link rel="canonical" href="https://yummyorange.com/blog/remove-audio-from-video-on-mac">
+<meta name="author" content="YummyOrange Team">
+<meta name="blog-source-sha256" content="876100e37762ccfefaf8d067667feba001252600401a30bce7e6c452dc65c5b0">
+<meta name="blog-body-sha256" content="46b9bb9277c48412cb1dcf99cc318c8edda36c39b6709a431eb800d52305a67b">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Remove Audio from a Video on a Mac: 4 Free Ways">
+<meta property="og:description" content="Remove audio from a video on a Mac with QuickTime, iMovie, a free drag-and-drop app or one ffmpeg command, and see which ways keep MP4 and full quality.">
+<meta property="og:url" content="https://yummyorange.com/blog/remove-audio-from-video-on-mac">
+<meta property="og:image" content="https://yummyorange.com/assets/blog/remove-audio-from-video-on-mac/hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A film clapperboard, the tool used to sync a video&#x27;s picture with its separate sound track.">
+<meta property="og:site_name" content="YummyOrange">
+<meta property="article:published_time" content="2026-12-05">
+<meta property="article:author" content="YummyOrange Team">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Remove Audio from a Video on a Mac: 4 Free Ways">
+<meta name="twitter:description" content="Remove audio from a video on a Mac with QuickTime, iMovie, a free drag-and-drop app or one ffmpeg command, and see which ways keep MP4 and full quality.">
+<meta name="twitter:image" content="https://yummyorange.com/assets/blog/remove-audio-from-video-on-mac/hero.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Remove Audio from a Video on a Mac: 4 Free Ways", "description": "Remove audio from a video on a Mac with QuickTime, iMovie, a free drag-and-drop app or one ffmpeg command, and see which ways keep MP4 and full quality.", "image": "https://yummyorange.com/assets/blog/remove-audio-from-video-on-mac/hero.jpg", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "author": {"@type": "Organization", "@id": "https://yummyorange.com/#team", "name": "YummyOrange Team", "url": "https://yummyorange.com/about", "logo": "https://yummyorange.com/assets/apple-touch-icon.png"}, "wordCount": 1345, "keywords": "remove audio, mute video, Mac, QuickTime Player, iMovie, ffmpeg", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://yummyorange.com/blog/remove-audio-from-video-on-mac"}, "publisher": {"@id": "https://yummyorange.com/#team"}, "isPartOf": {"@id": "https://yummyorange.com/#site"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "YummyOrange", "item": "https://yummyorange.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://yummyorange.com/blog"}, {"@type": "ListItem", "position": 3, "name": "How to Remove Audio from a Video on a Mac: 4 Free Ways", "item": "https://yummyorange.com/blog/remove-audio-from-video-on-mac"}]}</script>
+<style>
+:root{--bg:#fafaf9;--surface:#fff;--text:#1c1917;--muted:#57534e;--soft:#78716c;--accent:#0f766e;--accent-soft:#ccfbf1;--accent-deep:#115e59;--border:#e7e5e4;--code-bg:#f5f5f4;--warn:#b91c1c;--shadow:0 1px 3px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.04)}
+@media (prefers-color-scheme:dark){:root{--bg:#18181b;--surface:#27272a;--text:#fafafa;--muted:#a1a1aa;--soft:#92929c;--accent:#2dd4bf;--accent-soft:#134e4a;--accent-deep:#99f6e4;--border:#3f3f46;--code-bg:#1f1f23;--warn:#fca5a5;--shadow:0 1px 3px rgba(0,0,0,.4),0 4px 12px rgba(0,0,0,.3)}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65;margin:0;font-size:17px;-webkit-font-smoothing:antialiased}
+article{max-width:740px;margin:0 auto;padding:3rem 1.5rem 5rem}
+.kicker{font-family:ui-monospace,"SF Mono",Monaco,monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 .85rem;font-weight:600}
+h1{font-size:clamp(2rem,5vw,2.85rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 1.1rem;font-weight:800}
+.dek{color:var(--muted);font-size:clamp(1.05rem,2.5vw,1.2rem);line-height:1.5;margin:0 0 1.75rem;max-width:60ch}
+.byline{color:var(--soft);font-size:.875rem;font-family:ui-monospace,monospace;margin:0 0 2.5rem}
+.updated{color:var(--soft);font-size:.875rem;font-family:ui-monospace,monospace;margin:0 0 2.5rem}
+.byline + .updated{margin-top:-2rem}
+.byline strong{color:var(--text);font-weight:600}
+.hero{margin:0 0 2.5rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
+h2{font-size:clamp(1.4rem,3vw,1.75rem);line-height:1.22;letter-spacing:-.015em;margin:3rem 0 1rem;font-weight:700;scroll-margin-top:1rem}
+h3{font-size:1.2rem;margin:2rem 0 .75rem;font-weight:700}
+p{margin:0 0 1.25rem}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--accent-deep)}
+code{font-family:ui-monospace,"SF Mono",Monaco,monospace;font-size:.9em;background:var(--code-bg);border:1px solid var(--border);padding:.1em .4em;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:1rem;overflow-x:auto;font-size:.875rem}
+pre code{background:none;border:none;padding:0}
+blockquote{border-left:3px solid var(--accent);padding:.4rem 0 .4rem 1.25rem;margin:0 0 1.5rem;color:var(--muted)}
+ul,ol{margin:0 0 1.25rem;padding-left:1.5rem}
+li{margin:.35rem 0}
+strong{font-weight:700;color:var(--text)}
+img{max-width:100%;height:auto}
+svg{max-width:100%;height:auto}
+figure{margin:0 0 1.75rem}
+figure svg{display:block;margin:0 auto}
+figcaption{color:var(--muted);font-size:.875rem;margin-top:.5rem}
+.table-wrap{max-width:100%;overflow-x:auto;margin:0 0 1.5rem;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--border);padding:.5rem .75rem;text-align:left;vertical-align:top}
+th{background:var(--code-bg);font-weight:700}
+.post-footer{margin-top:4rem;padding-top:2rem;border-top:1px solid var(--border);font-size:.875rem;color:var(--muted);font-family:ui-monospace,monospace;display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between}
+.post-footer a{color:var(--accent);text-decoration:none}
+::selection{background:var(--accent);color:var(--bg)}
+@media print{body{background:#fff;color:#000;font-size:11pt}article{max-width:none;padding:0 1rem}.hero{box-shadow:none}.table-wrap{overflow:visible}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does removing the audio lower the video quality?", "acceptedAnswer": {"@type": "Answer", "text": "Not with a stream copy. ffmpeg's -c copy and the drag-and-drop app copy the picture as it is. QuickTime and iMovie export a new file, and Apple doesn't document what that does to quality."}}, {"@type": "Question", "name": "Can I mute just one part of a video?", "acceptedAnswer": {"@type": "Answer", "text": "QuickTime's Remove Audio, ffmpeg's -an and the app's Mute all drop every second of sound. To hide a few words, bleep them out. To lose a whole section, trim it out."}}, {"@type": "Question", "name": "How do I keep only the audio instead?", "acceptedAnswer": {"@type": "Answer", "text": "In QuickTime, choose File > Export As > Audio Only for an AAC file (Apple). For MP3, see convert a video to MP3 on a Mac."}}, {"@type": "Question", "name": "Can I mute a video that's already on YouTube?", "acceptedAnswer": {"@type": "Answer", "text": "If it has a copyright claim, yes. YouTube Studio's Erase song can mute \"just the song or all audio\" on a claimed video, which is an official way to deal with a Content ID claim (YouTube Help). For other videos, mute your copy on the Mac and upload it again."}}]}</script>
+<style>.yo-demo{margin:1.75rem 0}.yo-demo video{display:block;width:100%;height:auto;border-radius:12px}.yo-clip{margin:1.75rem 0}.yo-clip video{display:block;width:auto;height:auto;max-width:100%;max-height:min(620px,80vh);margin-inline:auto;border-radius:12px;background:#000}.hero figcaption{padding:.55rem .9rem;font-size:.8125rem;line-height:1.45;color:var(--muted)}.hero figcaption a{color:inherit}article img[src*='/meme-']{display:block;width:auto;max-width:100%;max-height:min(560px,80vh);margin-inline:auto}.yo-bar{border-bottom:1px solid var(--border)}.yo-bar-in,.yo-foot-in{max-width:740px;margin:0 auto;padding:0 1.5rem}.yo-bar-in{display:flex;align-items:center;gap:4px;min-height:60px}.yo-brand{display:inline-flex;align-items:center;gap:10px;margin-right:auto;min-height:44px;color:var(--text);font-weight:600;font-size:1rem;text-decoration:none}.yo-brand img{border-radius:6px}.yo-bar a.yo-nav{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:var(--muted);font-size:.9375rem;text-decoration:none}.yo-bar a.yo-nav:hover{color:var(--text);background:var(--code-bg)}.yo-bar a.yo-get{color:var(--bg);background:var(--accent);font-weight:600}.yo-bar a.yo-get:hover{color:var(--bg);background:var(--accent-deep)}.yo-foot{border-top:1px solid var(--border);padding:2rem 0 calc(2.5rem + env(safe-area-inset-bottom,0px));font-size:.9375rem;color:var(--muted)}.yo-foot nav{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin-bottom:.5rem}.yo-foot nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none}.yo-foot nav a:hover{color:var(--text);text-decoration:underline}.yo-foot .yo-foot-label{display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-weight:600}.yo-foot p{margin:1rem 0 0;font-size:.8125rem}.yo-foot p a{color:inherit}@media (max-width:600px){article pre code{white-space:pre-wrap;overflow-wrap:anywhere}}@media (max-width:420px){.yo-bar-in{padding:0 1rem}.yo-bar a.yo-nav{padding:0 10px}}</style>
+</head>
+<body>
+<header class="yo-bar"><div class="yo-bar-in"><a class="yo-brand" href="/"><img src="/assets/icon-256.webp" width="28" height="28" alt="">YummyOrange</a><a class="yo-nav" href="/blog">Blog</a><a class="yo-nav yo-get" href="/#download">Get the app</a></div></header>
+<main id="main">
+<article>
+<header>
+<p class="kicker">Remove audio</p>
+<h1>How to Remove Audio from a Video on a Mac: 4 Free Ways</h1>
+<p class="dek">Remove audio from a video on a Mac with QuickTime, iMovie, a free drag-and-drop app or one ffmpeg command, and see which ways keep MP4 and full quality.</p>
+<p class="byline"><strong>By YummyOrange Team</strong> &middot; 2026-12-05 &middot; 6 min read &middot; 1345 words</p>
+</header>
+<figure class="hero"><img src="/assets/blog/remove-audio-from-video-on-mac/hero.jpg" fetchpriority="high" alt="A film clapperboard, the tool used to sync a video&#x27;s picture with its separate sound track." width="1200" height="630"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Filmklappe_(13989560635).jpg">Filmklappe (13989560635)</a> by Tim Reckmann from Hamm, Deutschland, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, via Wikimedia Commons. Cropped.</figcaption></figure>
+<!--bs-body:start--><p>Your Mac can remove the sound from a video with nothing to install. Open the video in QuickTime Player, choose <strong>Edit &gt; Remove Audio</strong>, then <strong>File &gt; Export As</strong> (<a href="https://support.apple.com/guide/quicktime-player/remove-audio-or-video-qtp5a44f7279/mac">Apple</a>). The catch is that QuickTime only saves .mov files.</p>
+<blockquote>
+<p><strong>Key Takeaways</strong></p>
+<ul>
+<li><strong>Built in:</strong> QuickTime removes all the sound but exports .mov only.</li>
+<li><strong>Keep MP4 and full quality:</strong> copy the picture without re-encoding, using a free drag-and-drop app or <code>ffmpeg -c copy -an</code>.</li>
+<li><strong>Photos for Mac:</strong> Apple's guide to editing videos in Photos lists no mute option.</li>
+<li><strong>Smaller file? Barely.</strong> At YouTube's recommended 1080p rates, sound is under 5% of the data.</li>
+<li><strong>Stay off upload sites:</strong> the FBI has warned about malware in free online file converters.</li>
+</ul>
+</blockquote>
+<h2 id="which-way-should-you-use">Which way should you use?</h2>
+<p>All four are free and run on your Mac.</p>
+<div class="table-wrap" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Best for</th>
+<th>Saves as</th>
+<th>Quality loss</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QuickTime Player</td>
+<td>One video, nothing to install</td>
+<td>.mov only</td>
+<td>Not documented</td>
+<td>Built in</td>
+</tr>
+<tr>
+<td>Drag-and-drop app</td>
+<td>Several videos, keeping MP4</td>
+<td>Same format as the original</td>
+<td>None, picture copied</td>
+<td>macOS 13+, Apple silicon, about 7 MB</td>
+</tr>
+<tr>
+<td>iMovie</td>
+<td>A clip you're already editing</td>
+<td>A new export (you set resolution and quality)</td>
+<td>Not documented</td>
+<td>Free, 3.6 GB download</td>
+</tr>
+<tr>
+<td>Terminal (ffmpeg)</td>
+<td>Command-line users</td>
+<td>Same format, if you keep the extension</td>
+<td>None with <code>-c copy</code></td>
+<td>Homebrew and ffmpeg</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="method-1-quicktime-player-built-in">Method 1: QuickTime Player (built in)</h2>
+<p>QuickTime Player comes with macOS. Use it for a one-off when a .mov file is fine.</p>
+<ol>
+<li>Open the video in QuickTime Player.</li>
+<li>Choose <strong>Edit &gt; Remove Audio</strong>. Apple's wording: "Your file is now video only."</li>
+<li>Choose <strong>File &gt; Export As</strong> and pick a resolution: 4K, 1080p, 720p or 480p.</li>
+<li>For 4K or 1080p, choose <strong>Greater Compatibility</strong> (H.264) or <strong>Smaller File Size</strong> (HEVC), then save.</li>
+</ol>
+<p><strong>Check:</strong> play the exported .mov. The picture runs in silence.</p>
+<ul>
+<li><strong>.mov only.</strong> Apple says "QuickTime Player doesn't export movies as MP4 videos" (<a href="https://support.apple.com/guide/quicktime-player/export-movies-qtp20e395859/mac">Apple</a>). Need MP4? <a href="https://yummyorange.com/blog/mov-to-mp4-on-mac">Convert the MOV to MP4</a>.</li>
+<li>Sending it to a Windows PC? Greater Compatibility (H.264) is the safer pick. See <a href="https://yummyorange.com/blog/iphone-video-wont-play-on-windows">why iPhone videos won't play on Windows</a>.</li>
+<li>QuickTime won't offer a size bigger than the original, so pick the video's own resolution.</li>
+<li>No export options showing? Apple says the movie may be copy-protected.</li>
+<li>Apple doesn't say whether the export changes picture quality.</li>
+</ul>
+<p><img alt="A vintage 8mm home movie camera, captioned &#x27;Me after Edit &gt; Remove Audio&#x27; and &#x27;Director of a silent film now&#x27;." src="/assets/blog/remove-audio-from-video-on-mac/meme-camera-silent.jpg" width="1200" height="1139" loading="lazy" decoding="async"></p>
+<p><em>Base photo: <a href="https://commons.wikimedia.org/wiki/File:Vintage_Keystone_8mm_Home_Movie_Camera,_Model_K-4C,_Three_Lens_Turret,_Made_In_USA,_Circa_1959_(32783520200).jpg">“Vintage Keystone 8mm Home Movie Camera, Model K-4C, Three Lens Turret, Made In USA, Circa 1959 (32783520200)”</a> by Joe Haupt from USA, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>, via Wikimedia Commons; caption added; shared under the same licence.</em></p>
+<h2 id="method-2-drag-and-drop-with-a-free-app-keeps-mp4">Method 2: Drag and drop with a free app (keeps MP4)</h2>
+<p>Drag the videos, press ⌘ Command, drop on Mute. That's the whole job in YummyOrange, a free, open-source (MIT) Mac app. Disclosure: we make it. It needs macOS 13 Ventura or later on an Apple silicon Mac and takes about 7 MB.</p>
+<ol>
+<li>Select one video or several.</li>
+<li>Start dragging them.</li>
+<li>Press <strong>⌘ Command</strong>. The Tools wheel opens under the pointer.</li>
+<li>Let go on <strong>Mute</strong>.</li>
+</ol>
+<p><strong>Check:</strong> a silent copy named "[name] muted" appears beside each video, in the same format. An MP4 stays an MP4.</p>
+<figure class="yo-demo"><video src="/assets/guides/remove-audio-from-video-on-mac.mp4" width="800" height="500" autoplay muted loop playsinline preload="metadata" aria-label="A wheel of video tools open under a video being dragged on a Mac, with the pointer on Mute and Compress, Trim, Crop and Speed around it."></video></figure>
+<ul>
+<li>The picture is copied, not re-encoded, so it's quick and loses no quality.</li>
+<li>The original isn't changed.</li>
+<li>Subtitle tracks are left out along with the sound.</li>
+<li>Everything runs on your Mac. Nothing is uploaded.</li>
+<li>Intel Mac? Use one of the other methods.</li>
+<li><a href="https://yummyorange.com/#download">Download the free app</a> or <a href="https://github.com/furqan4545/yummyorange">read its source on GitHub</a>.</li>
+</ul>
+<h2 id="method-3-imovie-if-youre-already-editing">Method 3: iMovie (if you're already editing)</h2>
+<p>Best when the video is already in an iMovie project. iMovie is free on the App Store, but it's a 3.6 GB download and needs a recent macOS (<a href="https://apps.apple.com/us/app/imovie/id408981434">App Store</a>).</p>
+<p>You can mute the clip, or split its sound off and delete it.</p>
+<p><strong>Mute the clip</strong> (<a href="https://support.apple.com/guide/imovie/change-audio-volume-mov3b5ded23e/mac">Apple</a>):</p>
+<ol>
+<li>Select the clip in the timeline.</li>
+<li>Click the <strong>Volume</strong> button, then click <strong>Mute</strong>.</li>
+</ol>
+<p><strong>Or detach the sound</strong> (<a href="https://support.apple.com/guide/imovie/add-audio-from-a-video-clip-mov267936bb2/mac">Apple</a>):</p>
+<ol>
+<li>Select the clip and choose <strong>Modify &gt; Detach Audio</strong> (Option-Command-B).</li>
+<li>The sound moves to its own clip with a green bar. Select that clip and press Delete.</li>
+</ol>
+<p><strong>Then export:</strong> choose <strong>File &gt; Share &gt; File</strong>, set Format, Resolution, Quality and Compress, and save (<a href="https://support.apple.com/guide/imovie/export-a-movie-trailer-or-clip-as-a-file-move6e0cb2ad/mac">Apple</a>).</p>
+<p><strong>Check:</strong> play the exported file. No sound.</p>
+<ul>
+<li>Apple doesn't say how the export affects picture quality.</li>
+</ul>
+<h2 id="method-4-terminal-with-ffmpeg-no-quality-loss">Method 4: Terminal with ffmpeg (no quality loss)</h2>
+<p>ffmpeg is a free command-line tool. It doesn't come with macOS, so with <a href="https://brew.sh">Homebrew</a> set up, install it once (<a href="https://formulae.brew.sh/formula/ffmpeg">Homebrew formula</a>):</p>
+<pre><code class="language-bash">brew install ffmpeg
+</code></pre>
+<p>Then remove the audio:</p>
+<pre><code class="language-bash">ffmpeg -i in.mp4 -c copy -an out.mp4
+</code></pre>
+<p><strong>Check:</strong> open out.mp4. Same picture, no sound.</p>
+<ul>
+<li><code>-an</code> leaves the audio out.</li>
+<li><code>-c copy</code> copies the video without re-encoding. ffmpeg's docs say that makes it "very fast and there is no quality loss", and also warn it "might not work in some cases" (<a href="https://ffmpeg.org/ffmpeg.html">ffmpeg</a>).</li>
+<li>Match the extension to your input: for a .mov, write <code>out.mov</code>.</li>
+<li>Tip: type <code>ffmpeg -i</code> (with a space), then drag the video into the Terminal window to paste its path.</li>
+</ul>
+<h2 id="can-photos-for-mac-mute-a-video">Can Photos for Mac mute a video?</h2>
+<p>Don't count on it. Apple's guide to editing videos in Photos for Mac lists no mute option. Its only sound control is Audio Mix, for iPhone videos recorded with Spatial Audio (<a href="https://support.apple.com/guide/photos/change-a-video-phte8a1fcd79/mac">Apple</a>).</p>
+<ul>
+<li>Export the video from Photos first (<strong>File &gt; Export</strong>).</li>
+<li>Then use any method above.</li>
+</ul>
+<h2 id="is-it-safe-to-use-an-online-audio-remover">Is it safe to use an online audio remover?</h2>
+<p>We'd skip them for anything private.</p>
+<ul>
+<li>Uploading hands your video to someone else's server.</li>
+<li>In March 2025, the FBI's Denver field office warned that "criminals use free online document converter tools to load malware onto victims' computers," and that uploaded files can be scraped for personal data (<a href="https://www.bleepingcomputer.com/news/security/fbi-warnings-are-true-fake-file-converters-do-push-malware/">BleepingComputer</a>, reporting the FBI warning).</li>
+<li>The warning named document converters. A video site that takes your upload gets the same access to your file.</li>
+<li>All four methods above work on your Mac, with no upload.</li>
+</ul>
+<h2 id="does-removing-the-audio-make-the-file-smaller">Does removing the audio make the file smaller?</h2>
+<p>Barely. The picture holds almost all the data. These figures are our math from YouTube's recommended upload settings (<a href="https://support.google.com/youtube/answer/1722171">YouTube Help</a>), not a measurement of your file:</p>
+
+
+<ul>
+<li><strong>1080p:</strong> video at 8 Mbps, stereo sound at 384 kbps. Sound is about 4.6% of the total.</li>
+<li><strong>4K:</strong> video at 35 to 45 Mbps. Sound is about 1%.</li>
+<li><strong>One minute of 1080p:</strong> about 60 MB of picture and under 3 MB of sound.</li>
+</ul>
+<p><img alt="Bar chart of YouTube&#x27;s recommended 1080p upload bitrates: video 8 Mbps, stereo audio 0.384 Mbps, about 4.6% of the total." src="/assets/blog/remove-audio-from-video-on-mac/audio-share-1080p.svg" width="960" height="268" loading="lazy" decoding="async"></p>
+<p><em>Source: <a href="https://support.google.com/youtube/answer/1722171">YouTube Help, recommended upload encoding settings</a>. Our math, not a measurement of your file.</em></p>
+<p>Need a smaller file? <a href="https://yummyorange.com/blog/compress-video-for-email-on-mac">Compress the video</a> instead.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="does-removing-the-audio-lower-the-video-quality">Does removing the audio lower the video quality?</h3>
+<p>Not with a stream copy. ffmpeg's <code>-c copy</code> and the drag-and-drop app copy the picture as it is. QuickTime and iMovie export a new file, and Apple doesn't document what that does to quality.</p>
+<h3 id="can-i-mute-just-one-part-of-a-video">Can I mute just one part of a video?</h3>
+<p>QuickTime's Remove Audio, ffmpeg's <code>-an</code> and the app's Mute all drop every second of sound. To hide a few words, <a href="https://yummyorange.com/blog/bleep-out-words-in-video-on-mac">bleep them out</a>. To lose a whole section, <a href="https://yummyorange.com/blog/trim-video-on-mac">trim it out</a>.</p>
+<h3 id="how-do-i-keep-only-the-audio-instead">How do I keep only the audio instead?</h3>
+<p>In QuickTime, choose <strong>File &gt; Export As &gt; Audio Only</strong> for an AAC file (<a href="https://support.apple.com/guide/quicktime-player/export-movies-qtp20e395859/mac">Apple</a>). For MP3, see <a href="https://yummyorange.com/blog/video-to-mp3-on-mac">convert a video to MP3 on a Mac</a>.</p>
+<h3 id="can-i-mute-a-video-thats-already-on-youtube">Can I mute a video that's already on YouTube?</h3>
+<p>If it has a copyright claim, yes. YouTube Studio's Erase song can mute "just the song or all audio" on a claimed video, which is an official way to deal with a Content ID claim (<a href="https://support.google.com/youtube/answer/6013276">YouTube Help</a>). For other videos, mute your copy on the Mac and upload it again.</p>
+<h2 id="more-video-fixes">More video fixes</h2>
+<ul>
+<li><a href="https://yummyorange.com/blog/blur-part-of-video-on-mac">Blur part of a video on a Mac</a></li>
+<li><a href="https://yummyorange.com/blog/crop-video-on-mac">Crop a video on a Mac</a></li>
+<li><a href="https://yummyorange.com/blog/speed-up-video-on-mac">Speed up a video on a Mac</a></li>
+</ul>
+<p><em>Steps checked against Apple's QuickTime Player, iMovie and Photos guides, the ffmpeg documentation and YouTube Help in December 2026.</em></p>
+<p><em>Cover photo: <a href="https://commons.wikimedia.org/wiki/File:Filmklappe_(13989560635).jpg">“Filmklappe (13989560635)”</a> by Tim Reckmann from Hamm, Deutschland, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, via Wikimedia Commons.</em></p>
+<hr>
+<p><strong>About this guide.</strong> Written by the YummyOrange Team, who make YummyOrange. Researched from the sources linked above, drafted with AI (Anthropic’s Claude) and scored by a 100-point review before publishing. <a href="https://yummyorange.com/about#how-we-write">How the YummyOrange Team writes and checks guides</a>. Spotted a mistake? <a href="https://github.com/furqan4545/yummyorange/issues">Report it on GitHub</a>.</p><!--bs-body:end-->
+<footer class="post-footer"><span>Published at <a href="https://yummyorange.com" data-bs-generated="1">YummyOrange</a></span><span>2026-12-05 &middot; YummyOrange Team</span></footer>
+</article>
+</main>
+<footer class="yo-foot"><div class="yo-foot-in"><nav aria-label="Footer"><a href="/">YummyOrange</a><a href="/blog">Blog</a><a href="/release-notes">Release notes</a><a href="/about">About</a><a href="/privacy">Privacy policy</a><a href="https://github.com/furqan4545/yummyorange">GitHub</a></nav><nav aria-label="Compare"><span class="yo-foot-label">Compare</span><a href="/blog/tangerine-vs-yummyorange">Tangerine vs YummyOrange</a><a href="/blog/tangerine-alternative">Tangerine alternatives</a><a href="/blog/permute-alternative">Permute alternatives</a><a href="/blog/best-free-file-converter-for-mac">Best free converters</a></nav><p>© 2026 <a href="https://epoxlab.com">Epoxlab LLC</a>, maker of YummyOrange. Mac and macOS are trademarks of Apple Inc.</p></div></footer>
+</body>
+</html>

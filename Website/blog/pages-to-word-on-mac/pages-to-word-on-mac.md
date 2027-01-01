@@ -3,7 +3,7 @@ title: "How to Convert Pages to Word on a Mac: 4 Ways"
 description: "Turn a .pages file into a Word .docx on a Mac with File > Export To > Word, Send a Copy, iCloud.com or a drag-and-drop app, plus what doesn't carry over."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/pages-to-word-on-mac"
+canonical: "https://yummyorange.com/blog/pages-to-word-on-mac"
 slug: "pages-to-word-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-05"
 
 Open the document in Pages, choose **File > Export To > Word**, then click **Save** and **Export**. Pages writes a Word (.docx) copy and leaves your .pages file as it was ([Apple Pages User Guide](https://support.apple.com/guide/pages/tance1161f26/mac)).
 
-Converting other file types? See [how to convert any file on a Mac](https://yummyorange.com/convert-files-on-mac).
+Converting other file types? See [how to convert any file on a Mac](https://yummyorange.com/blog/convert-files-on-mac).
 
 > **Key Takeaways**
 >
@@ -119,7 +119,7 @@ Apple doesn't publish a full list of what breaks. Open the .docx once before you
 - **Fonts:** if the other person doesn't have your font, the document looks different and special characters can turn into empty boxes ([Microsoft](https://support.microsoft.com/en-us/office/benefits-of-embedding-custom-fonts-cb3982aa-ea76-4323-b008-86670f222dbc)). Fonts most computers already have are the safest choice.
 - **Embedding fonts:** on a Mac, only Word for Microsoft 365 can embed fonts in the file (same Microsoft page).
 - **Comments, tracked changes and footnotes:** Apple's guide doesn't say whether these carry over to Word, so check for them in the copy. Comments can be included in a PDF export ([Apple](https://support.apple.com/guide/pages/add-and-print-comments-tancde3b34f/16.0/mac/1.0)).
-- **Layout has to be exact?** Send a PDF instead ([OSXDaily](https://osxdaily.com/2021/08/02/how-convert-pages-to-word-mac/)). If it's private, [password-protect the PDF](https://yummyorange.com/password-protect-pdf-on-mac).
+- **Layout has to be exact?** Send a PDF instead ([OSXDaily](https://osxdaily.com/2021/08/02/how-convert-pages-to-word-mac/)). If it's private, [password-protect the PDF](https://yummyorange.com/blog/password-protect-pdf-on-mac).
 
 ## Mistakes to skip
 
@@ -147,7 +147,7 @@ Yes. Pages opens .doc and .docx files directly ([Apple](https://support.apple.co
 
 ### Can Pages turn a PDF into a Word file?
 
-No. Pages can't open PDFs ([Apple](https://support.apple.com/guide/pages/open-or-close-a-document-tancdeedb11c/16.0/mac/1.0)). For that, see [how to convert a PDF to Word on a Mac](https://yummyorange.com/pdf-to-word-on-mac).
+No. Pages can't open PDFs ([Apple](https://support.apple.com/guide/pages/open-or-close-a-document-tancdeedb11c/16.0/mac/1.0)). For that, see [how to convert a PDF to Word on a Mac](https://yummyorange.com/blog/pdf-to-word-on-mac).
 
 ## The bottom line
 
@@ -155,9 +155,9 @@ Whichever method you use, open the .docx once before you send it.
 
 Related guides:
 
-- [Edit PDF text on a Mac](https://yummyorange.com/edit-pdf-on-mac)
-- [Compress a PDF to 1 MB on a Mac](https://yummyorange.com/compress-pdf-to-1mb-on-mac)
-- [The best free file converters for Mac](https://yummyorange.com/best-free-file-converter-for-mac)
+- [Edit PDF text on a Mac](https://yummyorange.com/blog/edit-pdf-on-mac)
+- [Compress a PDF to 1 MB on a Mac](https://yummyorange.com/blog/compress-pdf-to-1mb-on-mac)
+- [The best free file converters for Mac](https://yummyorange.com/blog/best-free-file-converter-for-mac)
 
 *Steps follow Apple's Pages 16.0 user guide, checked in December 2026. Menu names can change between versions.*
 

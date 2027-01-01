@@ -3,7 +3,7 @@ title: "Permute Alternative for Mac: 11 Free Tools Compared"
 description: "Permute 4 costs $14.99 and needs macOS 26 on Apple silicon. Compare 11 free Permute alternatives for Mac, from Preview to HandBrake, and pick one by task."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/permute-alternative"
+canonical: "https://yummyorange.com/blog/permute-alternative"
 slug: "permute-alternative"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-05"
 
 Permute 4 replaced Permute 3 on 26 May 2026. It costs $14.99 and needs macOS 26 on an M1 or newer Mac. Using an Intel Mac or an older macOS, or just not keen to pay? Free tools handle the everyday conversions.
 
-Disclosure: we make YummyOrange, one of the options below, and we list its limits too. We checked every price, version and requirement on official pages and in Apple's guides in December 2026. We didn't run speed tests. Converting documents or ebooks as well? See the [best free file converters for Mac](https://yummyorange.com/best-free-file-converter-for-mac).
+Disclosure: we make YummyOrange, one of the options below, and we list its limits too. We checked every price, version and requirement on official pages and in Apple's guides in December 2026. We didn't run speed tests. Converting documents or ebooks as well? See the [best free file converters for Mac](https://yummyorange.com/blog/best-free-file-converter-for-mac).
 
 > **Key Takeaways**
 >
@@ -82,7 +82,7 @@ Nothing to download. They cover photos and quick video exports.
 - **Audio Only** saves AAC.
 - **Catch:** video always comes out as .mov, never MP4 ([Apple](https://support.apple.com/guide/quicktime-player/qtp20e395859/mac)).
 
-Need an MP4 instead? See [how to convert MOV to MP4 on a Mac](https://yummyorange.com/mov-to-mp4-on-mac).
+Need an MP4 instead? See [how to convert MOV to MP4 on a Mac](https://yummyorange.com/blog/mov-to-mp4-on-mac).
 
 ### Preview: convert photos in batches
 
@@ -100,7 +100,7 @@ Need an MP4 instead? See [how to convert MOV to MP4 on a Mac](https://yummyorang
 - **Also:** Trim for audio and video ([Apple](https://support.apple.com/guide/mac-help/mchl97ff9142/mac)).
 - **Catch:** it can't change video formats.
 
-Just cutting a clip? See [how to trim a video on a Mac](https://yummyorange.com/trim-video-on-mac).
+Just cutting a clip? See [how to trim a video on a Mac](https://yummyorange.com/blog/trim-video-on-mac).
 
 ## Free apps worth installing
 
@@ -156,13 +156,13 @@ Pick by the job in front of you.
 
 | Job | Free pick | Why |
 |---|---|---|
-| [HEIC photos to JPG](https://yummyorange.com/heic-to-jpg-on-mac) | Finder Quick Actions or Preview | Built in, handles batches |
-| [MKV, WebM or AVI to MP4](https://yummyorange.com/convert-video-to-mp4-on-mac) | HandBrake | Presets pick the settings |
+| [HEIC photos to JPG](https://yummyorange.com/blog/heic-to-jpg-on-mac) | Finder Quick Actions or Preview | Built in, handles batches |
+| [MKV, WebM or AVI to MP4](https://yummyorange.com/blog/convert-video-to-mp4-on-mac) | HandBrake | Presets pick the settings |
 | New container, no quality loss | Shutter Encoder or FFmpeg | No re-encoding, if the new container supports the codec inside |
 | Shrink a video | QuickTime (Smaller File Size) or HandBrake | HEVC beats H.264 on size |
-| [Fit an email size limit](https://yummyorange.com/compress-video-for-email-on-mac) | YummyOrange | Compress to… takes a size in MB |
-| [Video to MP3](https://yummyorange.com/video-to-mp3-on-mac) | YummyOrange or FFmpeg | QuickTime's Audio Only gives AAC, not MP3 |
-| [Video to GIF](https://yummyorange.com/video-to-gif-on-mac) | Adapter or YummyOrange | Both list GIF output |
+| [Fit an email size limit](https://yummyorange.com/blog/compress-video-for-email-on-mac) | YummyOrange | Compress to… takes a size in MB |
+| [Video to MP3](https://yummyorange.com/blog/video-to-mp3-on-mac) | YummyOrange or FFmpeg | QuickTime's Audio Only gives AAC, not MP3 |
+| [Video to GIF](https://yummyorange.com/blog/video-to-gif-on-mac) | Adapter or YummyOrange | Both list GIF output |
 | ProRes or DNxHR for editing | Shutter Encoder, or HandBrake 1.11+ | Both offer these pro formats |
 
 Your setup narrows it further:
@@ -202,7 +202,7 @@ For video alone, HandBrake covers the core job for free: presets, a queue, and M
 
 ## The bottom line
 
-Start with QuickTime, Preview and Finder, and add one free app when they fall short. Weighing Tangerine too? See our [Tangerine alternatives for Mac](https://yummyorange.com/tangerine-alternative).
+Start with QuickTime, Preview and Finder, and add one free app when they fall short. Weighing Tangerine too? See our [Tangerine alternatives for Mac](https://yummyorange.com/blog/tangerine-alternative).
 
 *Cover photo: [“Information carriers of the 20th - early 21st century”](https://commons.wikimedia.org/wiki/File:Information_carriers_of_the_20th_-_early_21st_century.jpg) by Петров Эдуард, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0), via Wikimedia Commons.*
 

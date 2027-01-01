@@ -3,7 +3,7 @@ title: "How to Convert MOV to MP4 on a Mac: 5 Free Ways"
 description: "Convert MOV to MP4 on a Mac for free: check the codec, rename H.264 files to .mp4, or re-encode HEVC videos with iMovie, QuickTime, Terminal or an app."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/mov-to-mp4-on-mac"
+canonical: "https://yummyorange.com/blog/mov-to-mp4-on-mac"
 slug: "mov-to-mp4-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-05"
 
 Check the codec before you convert anything. If Finder's Get Info lists **H.264**, rename the file from .mov to .mp4. Apple documents this, and the size and resolution stay the same ([Apple Support](https://support.apple.com/en-us/120755)). If it lists **HEVC**, re-encode the video to an H.264 MP4 with iMovie, QuickTime or a converter.
 
-All five methods below are free and run on your Mac. Starting from MKV, WebM or AVI instead? See [how to convert other videos to MP4](https://yummyorange.com/convert-video-to-mp4-on-mac).
+All five methods below are free and run on your Mac. Starting from MKV, WebM or AVI instead? See [how to convert other videos to MP4](https://yummyorange.com/blog/convert-video-to-mp4-on-mac).
 
 > **Key Takeaways**
 >
@@ -115,7 +115,7 @@ YummyOrange, a free and open-source (MIT) Mac app, converts a MOV to MP4 in one 
 - Everything runs on your Mac. Nothing is uploaded.
 - [Download the free app](https://yummyorange.com/#download) or [read the source on GitHub](https://github.com/furqan4545/yummyorange).
 
-Weighing other apps? See the roundup of [free file converters for Mac](https://yummyorange.com/best-free-file-converter-for-mac).
+Weighing other apps? See the roundup of [free file converters for Mac](https://yummyorange.com/blog/best-free-file-converter-for-mac).
 
 ## Method 5: Terminal (FFmpeg)
 
@@ -158,7 +158,7 @@ Not always. Convert only when an app, site or device refuses the MOV.
 
 - **YouTube:** accepts .MOV and .MP4 alike ([YouTube Help](https://support.google.com/youtube/troubleshooter/2888402?hl=en)).
 - **Android:** the official format list names MP4, 3GP, MKV, WebM and TS for H.264 and HEVC video, but not MOV. Individual phones may play more ([Android Developers](https://developer.android.com/media/platform/supported-formats)).
-- **Windows PCs:** the codec is usually the snag. Many PCs can't play HEVC, and an H.264 MP4 fixes it. More in [iPhone videos that won't play on Windows](https://yummyorange.com/iphone-video-wont-play-on-windows).
+- **Windows PCs:** the codec is usually the snag. Many PCs can't play HEVC, and an H.264 MP4 fixes it. More in [iPhone videos that won't play on Windows](https://yummyorange.com/blog/iphone-video-wont-play-on-windows).
 
 ## Does converting lose quality?
 
@@ -169,7 +169,7 @@ Only re-encoding can. Renaming and FFmpeg's stream copy leave the video data as 
 <!-- UNIQUE INSIGHT: Applies Apple's HEVC-vs-H.264 compression statement to the conversion itself: an H.264 copy of an HEVC clip at similar quality may be larger than the original. -->
 
 - **HEVC to H.264 can grow the file.** Apple says HEVC matches H.264's visual quality in less space ([Apple Support](https://support.apple.com/116944)), so the H.264 copy may come out bigger.
-- **Need it smaller?** Pick Medium or Low in iMovie, or a lower resolution in QuickTime. Or see how to [email a video that's too large](https://yummyorange.com/compress-video-for-email-on-mac) and [shrink a screen recording](https://yummyorange.com/reduce-screen-recording-size-on-mac).
+- **Need it smaller?** Pick Medium or Low in iMovie, or a lower resolution in QuickTime. Or see how to [email a video that's too large](https://yummyorange.com/blog/compress-video-for-email-on-mac) and [shrink a screen recording](https://yummyorange.com/blog/reduce-screen-recording-size-on-mac).
 
 ## Why not use an online converter?
 
@@ -197,9 +197,9 @@ Read the Codecs line first: H.264 needs only a rename, and anything else needs a
 
 More video guides:
 
-- [Trim a video on a Mac](https://yummyorange.com/trim-video-on-mac)
-- [Turn a video into a GIF](https://yummyorange.com/video-to-gif-on-mac)
-- [Convert a video to MP3](https://yummyorange.com/video-to-mp3-on-mac)
+- [Trim a video on a Mac](https://yummyorange.com/blog/trim-video-on-mac)
+- [Turn a video into a GIF](https://yummyorange.com/blog/video-to-gif-on-mac)
+- [Convert a video to MP3](https://yummyorange.com/blog/video-to-mp3-on-mac)
 
 ---
 

@@ -3,7 +3,7 @@ title: "Remove Background on Mac: 5 Free Background Removers"
 description: "Remove a photo's background on a Mac for free with Finder, Preview, Photos or Keynote, for a transparent PNG or a white product background."
 date: "2026-12-06"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/remove-background-from-image-on-mac"
+canonical: "https://yummyorange.com/blog/remove-background-from-image-on-mac"
 slug: "remove-background-from-image-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -141,8 +141,8 @@ Here's how to make one:
 
 - **With the free app:** tick Remove photo's own background, pick **White**, set Ratio to **1:1**, and use Padding to set how much of the frame the product fills.
 - **With built-in tools:** in Keynote, place the photo on a white slide, remove its background, then choose **File > Export To > Images** ([Apple Keynote User Guide](https://support.apple.com/guide/keynote/tana0d19882a/mac)).
-- **Size:** need 1500 x 1500 px? [Resize images on a Mac](https://yummyorange.com/resize-images-on-mac).
-- **Before uploading:** [remove location data](https://yummyorange.com/remove-metadata-on-mac) from product photos you took at home.
+- **Size:** need 1500 x 1500 px? [Resize images on a Mac](https://yummyorange.com/blog/resize-images-on-mac).
+- **Before uploading:** [remove location data](https://yummyorange.com/blog/remove-metadata-on-mac) from product photos you took at home.
 
 ## What happened to remove.bg?
 
@@ -190,9 +190,9 @@ Finder's Remove Background handles most jobs in two clicks and keeps your origin
 
 Related guides:
 
-- [Resize images on a Mac](https://yummyorange.com/resize-images-on-mac)
-- [Convert HEIC to JPG on a Mac](https://yummyorange.com/heic-to-jpg-on-mac)
-- [Make a photo collage on a Mac](https://yummyorange.com/make-photo-collage-on-mac)
+- [Resize images on a Mac](https://yummyorange.com/blog/resize-images-on-mac)
+- [Convert HEIC to JPG on a Mac](https://yummyorange.com/blog/heic-to-jpg-on-mac)
+- [Make a photo collage on a Mac](https://yummyorange.com/blog/make-photo-collage-on-mac)
 
 ---
 

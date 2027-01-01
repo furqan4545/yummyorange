@@ -3,7 +3,7 @@ title: "How to Bleep Out Words in a Video on a Mac: 5 Ways"
 description: "Bleep out words in a video on a Mac: silence each word and cover it with a 1 kHz tone using iMovie, Final Cut Pro, Premiere or a free drag-and-drop app."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/bleep-out-words-in-video-on-mac"
+canonical: "https://yummyorange.com/blog/bleep-out-words-in-video-on-mac"
 slug: "bleep-out-words-in-video-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-05"
 
 To bleep out a word in a video on a Mac, silence the word, then lay a short 1 kHz tone over the gap. That tone is the classic censor bleep. It was borrowed from the test tone engineers used to check their equipment ([The Conversation](https://theconversation.com/jerry-springer-and-the-history-of-that-bleeping-bleep-sound-204669), 2023).
 
-iMovie does this for free. Final Cut Pro can also find the words for you. Want all the sound gone instead? See [how to remove the sound from a video](https://yummyorange.com/remove-audio-from-video-on-mac).
+iMovie does this for free. Final Cut Pro can also find the words for you. Want all the sound gone instead? See [how to remove the sound from a video](https://yummyorange.com/blog/remove-audio-from-video-on-mac).
 
 > **Key Takeaways**
 >
@@ -171,7 +171,7 @@ Not on its own. None of the tools here decides what counts as a swear word. Fina
 
 ### Should I bleep the word or cut it out?
 
-Our rule of thumb: bleep it when the sentence around it matters. If the word sits at the very start or end, [trimming it off](https://yummyorange.com/trim-video-on-mac) is cleaner.
+Our rule of thumb: bleep it when the sentence around it matters. If the word sits at the very start or end, [trimming it off](https://yummyorange.com/blog/trim-video-on-mac) is cleaner.
 
 ### Can I bleep a podcast or audio file?
 
@@ -179,7 +179,7 @@ Yes. The drag-and-drop app opens MP3, M4A and WAV files with just the waveform, 
 
 ### How do I hide a name that also shows on screen?
 
-A bleep only covers the sound, so blur the name in the picture too. See [how to blur part of a video](https://yummyorange.com/blur-part-of-video-on-mac). In the drag-and-drop app, **Redact…** blurs a face or a name.
+A bleep only covers the sound, so blur the name in the picture too. See [how to blur part of a video](https://yummyorange.com/blog/blur-part-of-video-on-mac). In the drag-and-drop app, **Redact…** blurs a face or a name.
 
 ## The bottom line
 
@@ -187,9 +187,9 @@ Silence the word, cover it with a 1 kHz tone, and play it back before you share.
 
 More video guides:
 
-- [Split a video into parts](https://yummyorange.com/split-video-into-parts-on-mac)
-- [Email a video that's too large](https://yummyorange.com/compress-video-for-email-on-mac)
-- [Turn a video's sound into an MP3](https://yummyorange.com/video-to-mp3-on-mac)
+- [Split a video into parts](https://yummyorange.com/blog/split-video-into-parts-on-mac)
+- [Email a video that's too large](https://yummyorange.com/blog/compress-video-for-email-on-mac)
+- [Turn a video's sound into an MP3](https://yummyorange.com/blog/video-to-mp3-on-mac)
 
 *Cover photo: [“Home-studio recording setup for Kathabhidhana”](https://commons.wikimedia.org/wiki/File:Home-studio_recording_setup_for_Kathabhidhana.jpg) by Subhashish Panigrahi, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), via Wikimedia Commons.*
 

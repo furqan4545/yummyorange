@@ -3,7 +3,7 @@ title: "Split a PDF on Mac for Free: Extract or Delete Pages"
 description: "Split a PDF on a Mac for free: drag pages out of Preview, print a page range to PDF, delete pages or save every page as its own file. No upload."
 date: "2026-12-07"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/split-pdf-on-mac"
+canonical: "https://yummyorange.com/blog/split-pdf-on-mac"
 slug: "split-pdf-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -47,7 +47,7 @@ Preview makes a new PDF when you drag pages from its sidebar to the desktop. App
 
 **Check:** a new PDF appears on the desktop. Open it, page through it and give it a proper name.
 
-- **Putting split files back together later?** See [how to merge PDFs on a Mac](https://yummyorange.com/merge-pdf-on-mac).
+- **Putting split files back together later?** See [how to merge PDFs on a Mac](https://yummyorange.com/blog/merge-pdf-on-mac).
 
 ## Method 2: Split by page range with Print > Save as PDF
 
@@ -147,8 +147,8 @@ Adobe, iLovePDF and Smallpdf split PDFs in a browser, but they upload your file 
 ## Something went wrong?
 
 - **Your original lost pages or notes:** Preview saved the change. Choose File > Revert To > Browse All Versions and restore the older version. Next time, duplicate first, or use a method that makes a new file.
-- **The PDF is password-protected:** you need its password. The free app refuses it and says it "is password-protected. Use Remove Password first." Drag it, press ⌘ Command, let go on **Remove Password** and type the password. Only unlock files you're allowed to. More in [password protect a PDF on a Mac](https://yummyorange.com/password-protect-pdf-on-mac).
-- **The split files are still too big to upload:** see [compress a PDF to 1 MB on a Mac](https://yummyorange.com/compress-pdf-to-1mb-on-mac).
+- **The PDF is password-protected:** you need its password. The free app refuses it and says it "is password-protected. Use Remove Password first." Drag it, press ⌘ Command, let go on **Remove Password** and type the password. Only unlock files you're allowed to. More in [password protect a PDF on a Mac](https://yummyorange.com/blog/password-protect-pdf-on-mac).
+- **The split files are still too big to upload:** see [compress a PDF to 1 MB on a Mac](https://yummyorange.com/blog/compress-pdf-to-1mb-on-mac).
 - **Pages are in the wrong order:** drag the thumbnails in Preview's sidebar (Apple: "drag the pages to their new location"), or drag them in Organize… and save.
 
 ## FAQ
@@ -179,9 +179,9 @@ Yes: Preview is built in, YummyOrange is free and open source (MIT), and PDFsam 
 
 ## Next steps
 
-- [Merge PDF files](https://yummyorange.com/merge-pdf-on-mac) back into one.
-- [Sign the PDF](https://yummyorange.com/sign-pdf-on-mac) before you send the pages.
-- [Turn each page into a JPG](https://yummyorange.com/pdf-to-jpg-on-mac) when someone needs images.
+- [Merge PDF files](https://yummyorange.com/blog/merge-pdf-on-mac) back into one.
+- [Sign the PDF](https://yummyorange.com/blog/sign-pdf-on-mac) before you send the pages.
+- [Turn each page into a JPG](https://yummyorange.com/blog/pdf-to-jpg-on-mac) when someone needs images.
 
 *Steps follow Apple's Preview and Mac User Guides for macOS Golden Gate (27), as of December 2026.*
 

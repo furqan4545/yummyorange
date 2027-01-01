@@ -3,7 +3,7 @@ title: "Best Free Video Editors for Mac: iMovie, DaVinci, CapCut"
 description: "iMovie is the best free video editor for most Mac users. DaVinci Resolve suits pro work, CapCut quick social clips. Free limits and catches compared."
 date: "2026-12-07"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/best-free-video-editor-for-mac"
+canonical: "https://yummyorange.com/blog/best-free-video-editor-for-mac"
 slug: "best-free-video-editor-for-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -109,18 +109,18 @@ QuickTime Player splits, rearranges and joins clips ([Apple](https://support.app
 3. To add another video at the end, select nothing and choose **Edit > Add Clip to End** ([Apple](https://support.apple.com/guide/quicktime-player/qtp00386594f/mac)).
 4. Click **Done**, then choose **File > Export As** ([Apple](https://support.apple.com/guide/quicktime-player/qtp20e395859/mac)).
 
-**Catch:** "QuickTime Player doesn't export movies as MP4 videos" ([Apple](https://support.apple.com/guide/quicktime-player/qtp20e395859/mac)). Need one? [Convert the MOV to MP4](https://yummyorange.com/mov-to-mp4-on-mac).
+**Catch:** "QuickTime Player doesn't export movies as MP4 videos" ([Apple](https://support.apple.com/guide/quicktime-player/qtp20e395859/mac)). Need one? [Convert the MOV to MP4](https://yummyorange.com/blog/mov-to-mp4-on-mac).
 
 ### YummyOrange: one drag per fix
 
 > **Quick one-step fixes with YummyOrange (free, ours)**
 >
 > - **How:** drag a video, press **⌘ Command** and let go on a tool. A new file appears beside the original, and the original doesn't change.
-> - **Trim…:** in and out handles, cut on the exact frame. An MP4 stays an MP4. See [trim a video](https://yummyorange.com/trim-video-on-mac).
-> - **Split…:** split at the playhead (⌘B) or into equal parts. See [split a video into parts](https://yummyorange.com/split-video-into-parts-on-mac).
-> - **Merge:** drag two or more videos. They join in the order you dragged them. See [merge videos](https://yummyorange.com/merge-videos-on-mac).
-> - **Crop…** and **Speed…** (0.25× to 4×, pitch kept by default). See [crop](https://yummyorange.com/crop-video-on-mac) and [speed up](https://yummyorange.com/speed-up-video-on-mac).
-> - **Compress** or **Compress to…** a size in MB. See [email a large video](https://yummyorange.com/compress-video-for-email-on-mac).
+> - **Trim…:** in and out handles, cut on the exact frame. An MP4 stays an MP4. See [trim a video](https://yummyorange.com/blog/trim-video-on-mac).
+> - **Split…:** split at the playhead (⌘B) or into equal parts. See [split a video into parts](https://yummyorange.com/blog/split-video-into-parts-on-mac).
+> - **Merge:** drag two or more videos. They join in the order you dragged them. See [merge videos](https://yummyorange.com/blog/merge-videos-on-mac).
+> - **Crop…** and **Speed…** (0.25× to 4×, pitch kept by default). See [crop](https://yummyorange.com/blog/crop-video-on-mac) and [speed up](https://yummyorange.com/blog/speed-up-video-on-mac).
+> - **Compress** or **Compress to…** a size in MB. See [email a large video](https://yummyorange.com/blog/compress-video-for-email-on-mac).
 > - **Not an editor:** no titles, transitions, music tracks or multi-clip timeline.
 > - **Needs:** macOS 13 Ventura or later on Apple silicon, about 7 MB, no account, nothing uploaded. Free and open source (MIT). If your Mac has no ffmpeg of its own, the app fetches a free ffmpeg helper (about 11 MB) for the video tools, at the latest the first time you use one.
 
@@ -148,7 +148,7 @@ We compared what the free version lets you keep using, not trial features.
 - **iMovie movie stuck at 1080p or 30 fps:** the first clip sets both. Start a new project with a 4K or 60 fps clip first.
 - **DaVinci Resolve won't run on an Intel Mac:** version 21 lists an Apple silicon Mac as a minimum. Use Shotcut or Kdenlive's Intel build.
 - **CapCut asks for Pro at export:** its help page says Pro-tagged items and 4K or 60 fps settings cause it. Swap those items for free ones and pick a lower export setting.
-- **Finished video too big to send:** see [how to email a video that's too large](https://yummyorange.com/compress-video-for-email-on-mac) or [shrink it for Discord](https://yummyorange.com/compress-video-for-discord-on-mac).
+- **Finished video too big to send:** see [how to email a video that's too large](https://yummyorange.com/blog/compress-video-for-email-on-mac) or [shrink it for Discord](https://yummyorange.com/blog/compress-video-for-discord-on-mac).
 
 ## FAQ
 
@@ -178,9 +178,9 @@ No. Apple sells it for $299.99, or in Apple Creator Studio at $12.99 a month or 
 
 ## Next steps
 
-- [Trim a video](https://yummyorange.com/trim-video-on-mac) without an editor.
-- [Split a video into parts](https://yummyorange.com/split-video-into-parts-on-mac) at the times you pick.
-- [Merge videos into one](https://yummyorange.com/merge-videos-on-mac) in the order you choose.
+- [Trim a video](https://yummyorange.com/blog/trim-video-on-mac) without an editor.
+- [Split a video into parts](https://yummyorange.com/blog/split-video-into-parts-on-mac) at the times you pick.
+- [Merge videos into one](https://yummyorange.com/blog/merge-videos-on-mac) in the order you choose.
 
 *Prices, versions and requirements from each app's own pages and Apple's App Store, as of December 7, 2026.*
 

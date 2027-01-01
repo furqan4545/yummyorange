@@ -3,7 +3,7 @@ title: "How to Compress a Video for Discord on a Mac (Under 20 MB)"
 description: "Discord's free upload limit is now 20 MB. Get a video under it on a Mac with QuickTime, iMovie, Photos or a free app, and see how long a clip fits."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/compress-video-for-discord-on-mac"
+canonical: "https://yummyorange.com/blog/compress-video-for-discord-on-mac"
 slug: "compress-video-for-discord-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-05"
 
 Discord's free upload limit is **20 MB**, up from 10 MB in August 2026. Nitro Basic raises it to 50 MB, and Nitro to as much as 1 GB ([Discord](https://support.discord.com/hc/en-us/articles/25444343291031-File-Attachments-FAQ)). Discord checks a file's size before it compresses anything, so shrink the video on your Mac first.
 
-Every method below is free and runs on your Mac. Sending the clip by email instead? See [how to email a video that's too large](https://yummyorange.com/compress-video-for-email-on-mac).
+Every method below is free and runs on your Mac. Sending the clip by email instead? See [how to email a video that's too large](https://yummyorange.com/blog/compress-video-for-email-on-mac).
 
 > **Key Takeaways**
 >
@@ -95,7 +95,7 @@ QuickTime Player saves a lower-resolution copy in a few clicks. It can't aim at 
 - **It saves .mov, never MP4.** That's fine here, because Discord's FAQ lists MOV.
 - **480p (up to 640x480) is the smallest option.** Sizes bigger than your video are dimmed.
 - **1080p and 4K** ask for a format: Smaller File Size (HEVC) or Greater Compatibility (H.264).
-- **Screen recordings** made with Shift-Command-5 save as .mov too ([Apple](https://support.apple.com/guide/mac-help/take-a-screenshot-or-screen-recording-mh26782/mac)), so the same steps work. More in [how to make a screen recording smaller](https://yummyorange.com/reduce-screen-recording-size-on-mac).
+- **Screen recordings** made with Shift-Command-5 save as .mov too ([Apple](https://support.apple.com/guide/mac-help/take-a-screenshot-or-screen-recording-mh26782/mac)), so the same steps work. More in [how to make a screen recording smaller](https://yummyorange.com/blog/reduce-screen-recording-size-on-mac).
 
 ## Method 2: iMovie (see the size before you export)
 
@@ -148,9 +148,9 @@ HandBrake is a free, open-source video converter. Version 1.11.2 runs on macOS 1
 
 Make the clip shorter. At the same file size, a shorter clip gets more data per second, so it looks sharper.
 
-- **Trim it** to the moment that matters: [trim a video on a Mac](https://yummyorange.com/trim-video-on-mac).
-- **Split it** into parts that each fit: [split a video into parts](https://yummyorange.com/split-video-into-parts-on-mac).
-- **Drop the sound** if nobody needs it: [remove the audio from a video](https://yummyorange.com/remove-audio-from-video-on-mac).
+- **Trim it** to the moment that matters: [trim a video on a Mac](https://yummyorange.com/blog/trim-video-on-mac).
+- **Split it** into parts that each fit: [split a video into parts](https://yummyorange.com/blog/split-video-into-parts-on-mac).
+- **Drop the sound** if nobody needs it: [remove the audio from a video](https://yummyorange.com/blog/remove-audio-from-video-on-mac).
 - **Raise the limit:** Nitro Basic, or post in a server with Level 2 or 3 boosts.
 - **Share a link** to the file instead of attaching it.
 
@@ -161,7 +161,7 @@ In the drag-and-drop app, Trim… and Split… sit on the same wheel as Compress
 Check the size: select the file in Finder, press **⌘I** and read Size. Aim under 19 MB on a free account.
 
 - **Lower resolution isn't always smaller.** Macworld describes a reader whose lower-resolution export came out larger than the original ([Macworld](https://www.macworld.com/article/3207543/how-to-better-control-the-size-of-video-exports-on-your-mac.html)). Always check.
-- **Location:** a phone clip may record where it was filmed. Apple documents Photos' Image > Location > Hide Location for photos only, so it's unconfirmed for videos ([Apple](https://support.apple.com/guide/photos/phta4e5a733f/mac)). See [how to remove location data on a Mac](https://yummyorange.com/remove-metadata-on-mac).
+- **Location:** a phone clip may record where it was filmed. Apple documents Photos' Image > Location > Hide Location for photos only, so it's unconfirmed for videos ([Apple](https://support.apple.com/guide/photos/phta4e5a733f/mac)). See [how to remove location data on a Mac](https://yummyorange.com/blog/remove-metadata-on-mac).
 - **Skip online compressors.** They upload your video to someone else's server to shrink it. Every method here works on your Mac.
 - **Copyright:** Discord "may delete or disable content alleged to be infringing" and closes repeat infringers' accounts ([Discord](https://support.discord.com/hc/articles/4410339349655)).
 
@@ -173,7 +173,7 @@ Discord now checks file size before compressing on mobile, the way the desktop a
 
 ### Do I need to convert MOV to MP4 for Discord?
 
-Discord's FAQ lists MOV next to MP4 (with H.264, HEVC or AV1 video), so QuickTime's .mov exports can go straight in. If a person or app needs an MP4 anyway, see [how to convert MOV to MP4 on a Mac](https://yummyorange.com/mov-to-mp4-on-mac).
+Discord's FAQ lists MOV next to MP4 (with H.264, HEVC or AV1 video), so QuickTime's .mov exports can go straight in. If a person or app needs an MP4 anyway, see [how to convert MOV to MP4 on a Mac](https://yummyorange.com/blog/mov-to-mp4-on-mac).
 
 ## The bottom line
 
@@ -181,8 +181,8 @@ Aim for 19 MB, pick a resolution from the fit table, and check Get Info before y
 
 More guides:
 
-- [Turn a video into a GIF](https://yummyorange.com/video-to-gif-on-mac)
-- [Compress files on a Mac](https://yummyorange.com/compress-files-on-mac)
+- [Turn a video into a GIF](https://yummyorange.com/blog/video-to-gif-on-mac)
+- [Compress files on a Mac](https://yummyorange.com/blog/compress-files-on-mac)
 
 ---
 

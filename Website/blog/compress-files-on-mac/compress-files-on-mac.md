@@ -3,7 +3,7 @@ title: "How to Compress Files on a Mac: Zip, PDF, Photo, Video"
 description: "Compress files on a Mac for free: zip folders in Finder, shrink PDFs in Preview, re-export photos and videos smaller, and fit limits like Gmail's 25 MB."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/compress-files-on-mac"
+canonical: "https://yummyorange.com/blog/compress-files-on-mac"
 slug: "compress-files-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -76,7 +76,7 @@ Preview's Reduce File Size filter is the built-in way to make a PDF smaller.
 
 - Apple warns that "the PDF may be of lower quality than the original" ([Apple](https://support.apple.com/guide/preview/prvw1509)).
 - There's no strength setting. Some Apple Community users report blurry or even bigger results ([thread](https://discussions.apple.com/thread/251652353)), so check before you send.
-- Need a hard target? See [how to compress a PDF to 1 MB on a Mac](https://yummyorange.com/compress-pdf-to-1mb-on-mac).
+- Need a hard target? See [how to compress a PDF to 1 MB on a Mac](https://yummyorange.com/blog/compress-pdf-to-1mb-on-mac).
 
 ## 3. Shrink photos
 
@@ -107,9 +107,9 @@ Don't see Convert Image? Use Preview instead.
 ### Pick the right format
 
 - HEIC files are smaller than JPEGs at the same visual quality. They need macOS High Sierra 10.13 or later ([Apple](https://support.apple.com/en-us/116944)).
-- AirDrop, Messages and email may convert HEIC to JPEG for devices that can't open it. For uploads and other routes, JPEG is the safe pick. See [how to convert HEIC to JPG on a Mac](https://yummyorange.com/heic-to-jpg-on-mac).
+- AirDrop, Messages and email may convert HEIC to JPEG for devices that can't open it. For uploads and other routes, JPEG is the safe pick. See [how to convert HEIC to JPG on a Mac](https://yummyorange.com/blog/heic-to-jpg-on-mac).
 - Resampling throws pixels away for good. Work on a copy.
-- More options: [resize images on a Mac](https://yummyorange.com/resize-images-on-mac).
+- More options: [resize images on a Mac](https://yummyorange.com/blog/resize-images-on-mac).
 
 ## 4. Shrink a video in QuickTime Player
 
@@ -123,11 +123,11 @@ QuickTime Player re-exports a video at a lower resolution, and its HEVC option m
 
 Apple said in 2017 that HEVC can make 4K video files up to 40% smaller than H.264, with real savings depending on the file and the hardware ([Apple Newsroom](https://www.apple.com/uk/newsroom/2017/06/macos-high-sierra-delivers-advanced-technologies-for-storage-video-and-graphics/)).
 
-- It saves .mov only, never MP4 ([Apple](https://support.apple.com/guide/quicktime-player/qtp20e395859/mac)). Need MP4? [Convert MOV to MP4 on a Mac](https://yummyorange.com/mov-to-mp4-on-mac).
+- It saves .mov only, never MP4 ([Apple](https://support.apple.com/guide/quicktime-player/qtp20e395859/mac)). Need MP4? [Convert MOV to MP4 on a Mac](https://yummyorange.com/blog/mov-to-mp4-on-mac).
 - No bitrate or target-size control.
 - Sizes above the original are greyed out.
-- Only need part of it? [Cut the video down](https://yummyorange.com/trim-video-on-mac) first, then export it.
-- Sending it by email? See [how to email a video that's too large](https://yummyorange.com/compress-video-for-email-on-mac). Screen recordings: [make a screen recording smaller](https://yummyorange.com/reduce-screen-recording-size-on-mac).
+- Only need part of it? [Cut the video down](https://yummyorange.com/blog/trim-video-on-mac) first, then export it.
+- Sending it by email? See [how to email a video that's too large](https://yummyorange.com/blog/compress-video-for-email-on-mac). Screen recordings: [make a screen recording smaller](https://yummyorange.com/blog/reduce-screen-recording-size-on-mac).
 
 ## 5. Lock private files with Disk Utility
 
@@ -141,7 +141,7 @@ For files that need a password, make an encrypted disk image. Finder's Compress 
 
 - Forget the password and the files are gone. Save it in a password manager.
 - A compressed image is read-only.
-- Just one PDF? [Password-protect a PDF on a Mac](https://yummyorange.com/password-protect-pdf-on-mac).
+- Just one PDF? [Password-protect a PDF on a Mac](https://yummyorange.com/blog/password-protect-pdf-on-mac).
 
 ## 6. Hit an exact size with a free app
 
@@ -158,14 +158,14 @@ Preview, Photos and QuickTime Player offer presets and quality settings, not a t
 - Folders: ZIP, TAR or GZIP on the ⇧ Shift wheel, or Zip on the ⌥ Option wheel.
 - Everything runs on your Mac. Nothing is uploaded.
 - Free and open source (MIT). Needs macOS 13 Ventura or later on Apple silicon. About 7 MB.
-- For a common target, see [how to compress a video for Discord](https://yummyorange.com/compress-video-for-discord-on-mac).
+- For a common target, see [how to compress a video for Discord](https://yummyorange.com/blog/compress-video-for-discord-on-mac).
 
 [Download it free](https://yummyorange.com/#download) or [read the code on GitHub](https://github.com/furqan4545/yummyorange).
 
 ## Before you hit send
 
 - **Keep the original.** Shrunk PDFs, photos and videos can't get their detail back. Export a new copy.
-- **Hide photo locations.** In Photos, choose Image > Location > Hide Location ([Apple](https://support.apple.com/guide/personal-safety/manage-location-metadata-in-photos-ips0d7a5df82/web)). Or [remove location and metadata on a Mac](https://yummyorange.com/remove-metadata-on-mac).
+- **Hide photo locations.** In Photos, choose Image > Location > Hide Location ([Apple](https://support.apple.com/guide/personal-safety/manage-location-metadata-in-photos-ips0d7a5df82/web)). Or [remove location and metadata on a Mac](https://yummyorange.com/blog/remove-metadata-on-mac).
 - **Think twice about online compressors.** They upload your file. iLovePDF, for one, says it deletes uploads within 2 hours ([iLovePDF, 2023](https://www.ilovepdf.com/blog/delete-file-from-ilovepdf)), which is the company's own claim. Apple's built-in tools have no upload step.
 
 ## FAQ
@@ -196,7 +196,7 @@ Apple still recommends Finder's Compress for most uses ([Apple](https://support.
 
 Zip to bundle, re-export to shrink, and lock private files in an encrypted disk image. Keep the original either way.
 
-Next: [convert any file on your Mac](https://yummyorange.com/convert-files-on-mac), or compare [the best free file converters for Mac](https://yummyorange.com/best-free-file-converter-for-mac).
+Next: [convert any file on your Mac](https://yummyorange.com/blog/convert-files-on-mac), or compare [the best free file converters for Mac](https://yummyorange.com/blog/best-free-file-converter-for-mac).
 
 *Cover photo: [“Suitcase Overflowing When Packing”](https://commons.wikimedia.org/wiki/File:Suitcase_Overflowing_When_Packing.jpg) by Familydestinationsguide.com Images, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons; cropped.*
 

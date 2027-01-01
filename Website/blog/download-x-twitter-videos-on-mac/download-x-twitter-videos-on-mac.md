@@ -3,7 +3,7 @@ title: "How to Download Twitter (X) Videos on Mac Without Premium"
 description: "Download Twitter (X) videos on a Mac without Premium: a free drag-and-drop app, yt-dlp in Terminal or Shift-Command-5, plus the catch with each."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/download-x-twitter-videos-on-mac"
+canonical: "https://yummyorange.com/blog/download-x-twitter-videos-on-mac"
 slug: "download-x-twitter-videos-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-05"
 
 X's own **Download video** option is only for Premium subscribers, and only on posts where the creator allows it ([Engadget](https://www.engadget.com/x-blue-subscribers-can-now-download-videos-from-the-website-065336710.html)). Without Premium, you still have three free ways on a Mac: drag the post's link into a free app, run yt-dlp in Terminal, or screen-record with Shift-Command-5.
 
-Saving from YouTube or Threads as well? See [how to save videos from links on a Mac](https://yummyorange.com/download-videos-from-links-on-mac).
+Saving from YouTube or Threads as well? See [how to save videos from links on a Mac](https://yummyorange.com/blog/download-videos-from-links-on-mac).
 
 > **Key Takeaways**
 >
@@ -108,7 +108,7 @@ Every Mac can record its screen, so this works on any video you can play. It rec
 - **Sound:** Apple lists Include System Audio only for macOS 27 and later. Earlier versions document microphone audio only, so the clip may come out silent.
 - **Some apps block recording**, Apple notes.
 - **QuickTime Player:** on newer macOS, File > New Screen Recording opens this same toolbar.
-- **Tidy it up:** [crop out the player controls](https://yummyorange.com/crop-video-on-mac), [convert the .mov to MP4](https://yummyorange.com/mov-to-mp4-on-mac) or [make the recording smaller](https://yummyorange.com/reduce-screen-recording-size-on-mac).
+- **Tidy it up:** [crop out the player controls](https://yummyorange.com/blog/crop-video-on-mac), [convert the .mov to MP4](https://yummyorange.com/blog/mov-to-mp4-on-mac) or [make the recording smaller](https://yummyorange.com/blog/reduce-screen-recording-size-on-mac).
 
 ## Method 4: X's own Download video (Premium only)
 
@@ -154,7 +154,7 @@ Only if your account can already see it. The app asks every time before it uses 
 
 ### Why does an X GIF save as an MP4?
 
-Because it's really a video. TechCrunch reported in 2014 that Twitter turns uploaded GIFs into MP4 videos, so expect an MP4 file. Need a real GIF? [Convert the video to a GIF on your Mac](https://yummyorange.com/video-to-gif-on-mac).
+Because it's really a video. TechCrunch reported in 2014 that Twitter turns uploaded GIFs into MP4 videos, so expect an MP4 file. Need a real GIF? [Convert the video to a GIF on your Mac](https://yummyorange.com/blog/video-to-gif-on-mac).
 
 ### Can I save just the sound?
 
@@ -162,7 +162,7 @@ Yes. In the app, let go on MP3 instead of MP4. M4A and WAV are on the same wheel
 
 ![The link wheel open on a Mac desktop with the pointer on MP4, and MP3, M4A and WAV arranged around it.](app-still.webp)
 
-Already saved the video? [Convert it to MP3](https://yummyorange.com/video-to-mp3-on-mac).
+Already saved the video? [Convert it to MP3](https://yummyorange.com/blog/video-to-mp3-on-mac).
 
 ### Is it legal to download videos from X?
 
@@ -174,9 +174,9 @@ Copyright still applies to saved videos. The creator keeps the copyright. In the
 
 ## Next steps
 
-- [Trim the clip](https://yummyorange.com/trim-video-on-mac) down to the part you need.
-- Too big to send? [Compress it for email](https://yummyorange.com/compress-video-for-email-on-mac) or [compress it for Discord](https://yummyorange.com/compress-video-for-discord-on-mac).
-- [Save TikTok videos](https://yummyorange.com/download-tiktok-videos-on-mac), [Instagram videos](https://yummyorange.com/download-instagram-videos-on-mac) or [Threads videos](https://yummyorange.com/download-threads-videos-on-mac) on a Mac.
+- [Trim the clip](https://yummyorange.com/blog/trim-video-on-mac) down to the part you need.
+- Too big to send? [Compress it for email](https://yummyorange.com/blog/compress-video-for-email-on-mac) or [compress it for Discord](https://yummyorange.com/blog/compress-video-for-discord-on-mac).
+- [Save TikTok videos](https://yummyorange.com/blog/download-tiktok-videos-on-mac), [Instagram videos](https://yummyorange.com/blog/download-instagram-videos-on-mac) or [Threads videos](https://yummyorange.com/blog/download-threads-videos-on-mac) on a Mac.
 
 ---
 

@@ -3,7 +3,7 @@ title: "Convert Any File on a Mac: Free File Converter Cheat Sheet"
 description: "Convert images, documents, video and audio on a Mac with free Apple tools: exact menu paths, what each can't do, and offline fixes for the gaps."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/convert-files-on-mac"
+canonical: "https://yummyorange.com/blog/convert-files-on-mac"
 slug: "convert-files-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-05"
 
 Your Mac already has a file converter. It's split across six free Apple apps, from Finder to Music, and each one has gaps. For example, QuickTime Player can't export MP4, and Music can't convert older protected songs.
 
-Every path below follows Apple's user guides for macOS 27 Golden Gate. Comparing third-party apps instead? See [the best free file converters for Mac](https://yummyorange.com/best-free-file-converter-for-mac).
+Every path below follows Apple's user guides for macOS 27 Golden Gate. Comparing third-party apps instead? See [the best free file converters for Mac](https://yummyorange.com/blog/best-free-file-converter-for-mac).
 
 > **Key Takeaways**
 >
@@ -52,7 +52,7 @@ Finder makes JPEG, PNG or HEIF copies in a few clicks. Preview handles more form
 5. Confirm the conversion.
 
 - Needs macOS Monterey or later ([MacRumors](https://www.macrumors.com/how-to/convert-images-macos-finder/)).
-- **Preserve Metadata** keeps hidden details, and photos can carry GPS location ([Intego](https://www.intego.com/mac-security-blog/are-file-converter-sites-safe-how-to-convert-files-safely-on-your-mac/)). Posting publicly? [Strip location data first](https://yummyorange.com/remove-metadata-on-mac).
+- **Preserve Metadata** keeps hidden details, and photos can carry GPS location ([Intego](https://www.intego.com/mac-security-blog/are-file-converter-sites-safe-how-to-convert-files-safely-on-your-mac/)). Posting publicly? [Strip location data first](https://yummyorange.com/blog/remove-metadata-on-mac).
 
 ### Preview: more formats and a quality slider
 
@@ -66,7 +66,7 @@ Preview's **File > Export** saves images as HEIC, JPEG, JPEG-2000, OpenEXR, PDF,
 
 - Many images: open them together, select them all in the sidebar, then export.
 - Photos in your library: in Photos, choose **File > Export**, then **Export 5 Photos** (the number matches your selection). Pick JPEG, HEIC, TIFF or PNG under Photo Kind ([Apple](https://support.apple.com/en-am/guide/photos/pht6e157c5f/mac)).
-- iPhone HEIC photos: see the [HEIC to JPG guide](https://yummyorange.com/heic-to-jpg-on-mac).
+- iPhone HEIC photos: see the [HEIC to JPG guide](https://yummyorange.com/blog/heic-to-jpg-on-mac).
 
 ## Convert documents to PDF, Word and more
 
@@ -87,8 +87,8 @@ In Pages, choose **File > Export To**, then PDF, Word, EPUB, Plain Text, RTF, Im
 
 - Plain text drops images, tables and charts.
 - Page-layout documents can't export to plain text or RTF.
-- Step by step: [Pages to Word on a Mac](https://yummyorange.com/pages-to-word-on-mac).
-- Going the other way? [Convert a PDF to Word](https://yummyorange.com/pdf-to-word-on-mac).
+- Step by step: [Pages to Word on a Mac](https://yummyorange.com/blog/pages-to-word-on-mac).
+- Going the other way? [Convert a PDF to Word](https://yummyorange.com/blog/pdf-to-word-on-mac).
 
 ## Convert video with QuickTime Player
 
@@ -101,9 +101,9 @@ QuickTime Player can shrink a video or make it play on more devices. It can't ma
 5. Save.
 
 - Sending it to other people or devices? Greater Compatibility is the safer choice.
-- Audio Only saves an AAC audio file, not an MP3. For MP3, see [video to MP3 on a Mac](https://yummyorange.com/video-to-mp3-on-mac).
+- Audio Only saves an AAC audio file, not an MP3. For MP3, see [video to MP3 on a Mac](https://yummyorange.com/blog/video-to-mp3-on-mac).
 - Need MP4, MKV or WebM? [HandBrake](https://handbrake.fr/) is free, open source and runs on macOS ([HandBrake docs](https://github.com/HandBrake/handbrake-docs/blob/master/source/docs/en/1.8.0/technical/containers.markdown)).
-- iPhone MOV file? Follow [MOV to MP4 on a Mac](https://yummyorange.com/mov-to-mp4-on-mac).
+- iPhone MOV file? Follow [MOV to MP4 on a Mac](https://yummyorange.com/blog/mov-to-mp4-on-mac).
 
 ![Meme of a hand covering a face in a facepalm, captioned 'Asks QuickTime for an MP4, gets 4K, 1080p, 720p, 480p and Audio Only'.](meme-quicktime-no-mp4.jpg)
 
@@ -120,7 +120,7 @@ Music converts songs in your library to MP3 and other formats. You set the forma
 
 - Older purchases in Protected AAC format can't be converted.
 - Lost quality stays lost. In Apple's words: "If you compress a song and it loses data, you can't uncompress it to retrieve the data."
-- Converting an M4A file? See [M4A to MP3 on a Mac](https://yummyorange.com/m4a-to-mp3-on-mac).
+- Converting an M4A file? See [M4A to MP3 on a Mac](https://yummyorange.com/blog/m4a-to-mp3-on-mac).
 
 ## Are online file converters safe?
 
@@ -170,7 +170,7 @@ On the iPhone, open **Settings > Camera > Formats** and tap **Most Compatible**.
 
 ## What to do next
 
-Keep your originals so you can redo any conversion at a different setting. Converted file still too big to email? Next, [compress files on a Mac](https://yummyorange.com/compress-files-on-mac).
+Keep your originals so you can redo any conversion at a different setting. Converted file still too big to email? Next, [compress files on a Mac](https://yummyorange.com/blog/compress-files-on-mac).
 
 *About this guide: written by the team that makes the drag-and-drop app above. Menu paths follow Apple's user guides for macOS 27 Golden Gate as of December 2026. Sources are linked inline.*
 

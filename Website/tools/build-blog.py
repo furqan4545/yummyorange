@@ -4,16 +4,17 @@
 
 Each guide's article lives in blog/<slug>/<slug>.md (written by claude-blog's researcher and writer agents), with its
 hero.<ext> and any images beside it. This renders it with claude-blog's own renderer (blog_render.py, its page design)
-and writes public/<slug>.html, the same address the guide always had. Run tools/make-guides.py first: it skips guides
-that have an article here but still writes the hub, sitemap and llms.txt.
+and writes public/blog/<slug>.html, served at /blog/<slug>. Run tools/make-guides.py first: it skips guides that have an
+article here but still writes the blog page, sitemap and llms.txt. Posts never go to the site root (Ali, 1 January 2027);
+the addresses they had there before are sent on by vercel.json.
 
 After rendering, the page is adjusted only where the site needs it:
-- Images move to /assets/blog/<slug>/, since every page sits at the site root (the renderer assumes <canonical>/hero.jpg).
+- Images move to /assets/blog/<slug>/, all in one place (the renderer assumes <canonical>/hero.jpg).
 - app-demo.gif becomes the app's real looping MP4 (/assets/guides/<slug>.mp4), app-demo-<other>.gif another guide's loop,
   app-still.webp the existing still.
 - An image that is an .mp4 becomes a player with sound; its poster is the .webp of the same name.
 - Body images get lazy loading and their pixel size, as claude-blog's reviewer asked.
-- A site bar (home, Guides, Get the app) goes above the article and a site footer (with the Compare links) below it.
+- A site bar (home, Blog, Get the app) goes above the article and a site footer (with the Compare links) below it.
 - The BlogPosting's author and publisher become the YummyOrange Team Organization, and a BreadcrumbList is added.
 - FAQPage markup is added for the article's FAQ section.
 Markdown fix before rendering: a list right after a bold line in a quote box (Key Takeaways) needs a blank quote line,
@@ -70,7 +71,7 @@ COMPARE = [("tangerine-vs-yummyorange", "Tangerine vs YummyOrange"),
 
 SITE_BAR = ('<header class="yo-bar"><div class="yo-bar-in">'
             '<a class="yo-brand" href="/"><img src="/assets/icon-256.webp" width="28" height="28" alt="">YummyOrange</a>'
-            '<a class="yo-nav" href="/guides">Guides</a>'
+            '<a class="yo-nav" href="/blog">Blog</a>'
             '<a class="yo-nav yo-get" href="/#download">Get the app</a></div></header>')
 
 
@@ -97,7 +98,7 @@ TEAM = {"@type": "Organization", "@id": f"{SITE}/#team", "name": "YummyOrange Te
 def schema(page, slug):
     """The renderer's BlogPosting names the byline "YummyOrange Team" as a Person and gives no publisher; make the
     YummyOrange Team Organization both author and publisher, and add a BreadcrumbList that matches the site bar
-    (YummyOrange > Guides > this guide)."""
+    (YummyOrange > Blog > this post)."""
     m = re.search(r'<script type="application/ld\+json">(\{[^<]*"@type": "BlogPosting".*?)</script>', page)
     if not m:
         sys.exit(f"{slug}: no BlogPosting JSON-LD; update build-blog.py")
@@ -107,19 +108,19 @@ def schema(page, slug):
     post["isPartOf"] = {"@id": f"{SITE}/#site"}
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "YummyOrange", "item": f"{SITE}/"},
-        {"@type": "ListItem", "position": 2, "name": "Guides", "item": f"{SITE}/guides"},
-        {"@type": "ListItem", "position": 3, "name": post["headline"], "item": f"{SITE}/{slug}"}]}
+        {"@type": "ListItem", "position": 2, "name": "Blog", "item": f"{SITE}/blog"},
+        {"@type": "ListItem", "position": 3, "name": post["headline"], "item": f"{SITE}/blog/{slug}"}]}
     ld = lambda d: '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>"
     return page.replace(m.group(0), ld(post) + "\n" + ld(crumbs), 1)
 
 
 def site_foot(slug):
     def link(href, text):
-        cur = ' aria-current="page"' if href.lstrip("/") == slug else ""
+        cur = ' aria-current="page"' if href == f"/blog/{slug}" else ""
         return f'<a href="{href}"{cur}>{text}</a>'
-    compare = "".join(link(f"/{s}", t) for s, t in COMPARE)
+    compare = "".join(link(f"/blog/{s}", t) for s, t in COMPARE)
     return ('<footer class="yo-foot"><div class="yo-foot-in">'
-            '<nav aria-label="Footer">' + link("/", "YummyOrange") + link("/guides", "Guides")
+            '<nav aria-label="Footer">' + link("/", "YummyOrange") + link("/blog", "Blog")
             + link("/release-notes", "Release notes") + link("/about", "About") + link("/privacy", "Privacy policy")
             + link("https://github.com/furqan4545/yummyorange", "GitHub") + '</nav>'
             '<nav aria-label="Compare"><span class="yo-foot-label">Compare</span>' + compare + '</nav>'
@@ -194,7 +195,7 @@ def build(slug):
     if assets.exists():
         shutil.rmtree(assets)
     assets.mkdir(parents=True)
-    page = page.replace(f"{SITE}/{slug}/", f"{SITE}/assets/blog/{slug}/")
+    page = page.replace(f"{SITE}/blog/{slug}/", f"{SITE}/assets/blog/{slug}/")
     for h in heroes:
         shutil.copy2(h, assets / h.name)
         page = page.replace(f'src="{h.name}"', f'src="/assets/blog/{slug}/{h.name}" fetchpriority="high"')
@@ -259,7 +260,8 @@ def build(slug):
     for name in local:
         if not re.fullmatch(r"app-demo(-[a-z0-9-]+)?\.gif|app-still\.webp", name) and f'src="{name}"' in page:
             sys.exit(f"{slug}: {name} was not moved")
-    (PUBLIC / f"{slug}.html").write_text(page, encoding="utf-8")
+    (PUBLIC / "blog").mkdir(exist_ok=True)
+    (PUBLIC / "blog" / f"{slug}.html").write_text(page, encoding="utf-8")
     words = len(re.sub(r"<[^>]+>", " ", re.search(r"<article.*</article>", page, re.S).group(0)).split())
     print(f"{slug}: {words} words, {len(local)} images" + (f"; renderer: {'; '.join(warnings)}" if warnings else ""))
 

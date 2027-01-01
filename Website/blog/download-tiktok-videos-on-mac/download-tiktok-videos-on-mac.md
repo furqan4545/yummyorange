@@ -3,7 +3,7 @@ title: "How to Download TikTok Videos on a Mac: 5 Free Ways"
 description: "Download TikTok videos on a Mac: drag the link into a free app, AirDrop from your iPhone, use tiktok.com, screen record with sound (macOS 27) or use yt-dlp."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/download-tiktok-videos-on-mac"
+canonical: "https://yummyorange.com/blog/download-tiktok-videos-on-mac"
 slug: "download-tiktok-videos-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-05"
 
 To download a TikTok video on a Mac, drag its address into a free Mac app and let go on MP4. With an iPhone, tap TikTok's **Save video** and AirDrop the file over. A screen recording, tiktok.com and Terminal work too.
 
-Saving from YouTube, X or Threads as well? See [how to save videos from links on a Mac](https://yummyorange.com/download-videos-from-links-on-mac).
+Saving from YouTube, X or Threads as well? See [how to save videos from links on a Mac](https://yummyorange.com/blog/download-videos-from-links-on-mac).
 
 > **Key Takeaways**
 >
@@ -49,7 +49,7 @@ YummyOrange is a free, open-source (MIT) Mac app that saves a TikTok from its li
 
 ![A TikTok link is dragged from a browser's address bar on a Mac, Shift opens a wheel of formats under the pointer, and the link is dropped on MP4.](app-demo.gif)
 
-- **Just the sound:** let go on MP3, M4A or WAV. Already have the video? [Convert video to MP3](https://yummyorange.com/video-to-mp3-on-mac).
+- **Just the sound:** let go on MP3, M4A or WAV. Already have the video? [Convert video to MP3](https://yummyorange.com/blog/video-to-mp3-on-mac).
 - **Short links work:** `tiktok.com/t/…`, `vm.tiktok.com` and `vt.tiktok.com`, plus full `tiktok.com/@name/video/…` links.
 - **First use:** the app asks, then fetches yt-dlp (about 37 MB, checksum-checked).
 - **No middleman:** nothing is uploaded and the app has no server. The video comes straight to your Mac.
@@ -97,7 +97,7 @@ A screen recording saves anything you can play. Since macOS 27 Golden Gate, the 
 - **Real time:** a 3-minute TikTok takes 3 minutes to record.
 - **A copy, not the original:** the video is re-encoded from your screen.
 - **Before macOS 27:** the Screenshot app recorded the microphone, not the Mac's own sound.
-- **Next:** [convert the MOV to MP4](https://yummyorange.com/mov-to-mp4-on-mac) or [trim the ends](https://yummyorange.com/trim-video-on-mac).
+- **Next:** [convert the MOV to MP4](https://yummyorange.com/blog/mov-to-mp4-on-mac) or [trim the ends](https://yummyorange.com/blog/trim-video-on-mac).
 
 ![Meme of a tortoise's face in close-up, captioned: Screen recording a 3-minute TikTok. Takes exactly 3 minutes.](meme-tortoise-tiktok.jpg)
 
@@ -168,9 +168,9 @@ Save only what the creator allows, and keep their credit if you share it.
 
 Related guides:
 
-- [Save Instagram videos on a Mac](https://yummyorange.com/download-instagram-videos-on-mac)
-- [Save X (Twitter) videos on a Mac](https://yummyorange.com/download-x-twitter-videos-on-mac)
-- [Turn a video into a GIF on a Mac](https://yummyorange.com/video-to-gif-on-mac)
+- [Save Instagram videos on a Mac](https://yummyorange.com/blog/download-instagram-videos-on-mac)
+- [Save X (Twitter) videos on a Mac](https://yummyorange.com/blog/download-x-twitter-videos-on-mac)
+- [Turn a video into a GIF on a Mac](https://yummyorange.com/blog/video-to-gif-on-mac)
 
 *Written by the YummyOrange team, which makes the app in Method 1. Last updated December 5, 2026.*
 

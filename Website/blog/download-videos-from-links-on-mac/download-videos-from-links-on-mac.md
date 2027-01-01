@@ -3,7 +3,7 @@ title: "How to Download Videos on a Mac: YouTube, X and Threads"
 description: "Download videos on a Mac from YouTube, X and Threads: a free drag-and-drop app, the built-in screen recorder, Premium buttons or yt-dlp. No converter sites."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/download-videos-from-links-on-mac"
+canonical: "https://yummyorange.com/blog/download-videos-from-links-on-mac"
 slug: "download-videos-from-links-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -16,7 +16,7 @@ To download videos on a Mac for free, drag the video's link onto a free app and 
 
 Rather not install anything? Press **Shift-Command-5** and record the video. On macOS 27 or later, the recording can include its sound.
 
-Only after one site? See the guides for [saving X videos](https://yummyorange.com/download-x-twitter-videos-on-mac) and [saving Threads videos](https://yummyorange.com/download-threads-videos-on-mac).
+Only after one site? See the guides for [saving X videos](https://yummyorange.com/blog/download-x-twitter-videos-on-mac) and [saving Threads videos](https://yummyorange.com/blog/download-threads-videos-on-mac).
 
 > **Key Takeaways**
 >
@@ -77,7 +77,7 @@ The Screenshot toolbar built into macOS records whatever plays on screen, includ
 - **Real time:** it records at screen resolution while the video plays, so a 10-minute clip takes 10 minutes.
 - **Some apps block recording.** Apple's example is its own Apple TV app.
 - **QuickTime Player** (File > New Screen Recording, or Control-Command-N) may open this same toolbar, with the same limits.
-- **It saves .mov.** Need MP4? [Convert MOV to MP4](https://yummyorange.com/mov-to-mp4-on-mac). Extra seconds at either end? [Trim the video](https://yummyorange.com/trim-video-on-mac).
+- **It saves .mov.** Need MP4? [Convert MOV to MP4](https://yummyorange.com/blog/mov-to-mp4-on-mac). Extra seconds at either end? [Trim the video](https://yummyorange.com/blog/trim-video-on-mac).
 
 ## Method 3: YouTube Premium's Download button
 
@@ -149,7 +149,7 @@ It depends on whose video it is and what the site allows. This isn't legal advic
 
 ### Can I save a YouTube video as MP3?
 
-Yes. With the app in Method 1, drag the video's address, press ⇧ Shift and let go on **MP3**. Already have the video file? [Convert it to MP3](https://yummyorange.com/video-to-mp3-on-mac).
+Yes. With the app in Method 1, drag the video's address, press ⇧ Shift and let go on **MP3**. Already have the video file? [Convert it to MP3](https://yummyorange.com/blog/video-to-mp3-on-mac).
 
 ### Where do downloaded videos go?
 
@@ -168,9 +168,9 @@ For a file you keep from YouTube, X or Threads, use Method 1 or 2. The Premium b
 
 More video guides:
 
-- [Save Instagram videos on a Mac](https://yummyorange.com/download-instagram-videos-on-mac)
-- [Save TikTok videos on a Mac](https://yummyorange.com/download-tiktok-videos-on-mac)
-- [Make a screen recording smaller](https://yummyorange.com/reduce-screen-recording-size-on-mac)
+- [Save Instagram videos on a Mac](https://yummyorange.com/blog/download-instagram-videos-on-mac)
+- [Save TikTok videos on a Mac](https://yummyorange.com/blog/download-tiktok-videos-on-mac)
+- [Make a screen recording smaller](https://yummyorange.com/blog/reduce-screen-recording-size-on-mac)
 
 ---
 

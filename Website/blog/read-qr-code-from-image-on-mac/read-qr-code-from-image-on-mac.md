@@ -3,7 +3,7 @@ title: "How to Read a QR Code From an Image on a Mac: 5 Ways"
 description: "Read a QR code from a screenshot or photo on a Mac: use your iPhone, Safari, Chrome Lens or a free offline app, then check the link before you open it."
 date: "2026-12-05"
 author: "YummyOrange Team"
-canonical: "https://yummyorange.com/read-qr-code-from-image-on-mac"
+canonical: "https://yummyorange.com/blog/read-qr-code-from-image-on-mac"
 slug: "read-qr-code-from-image-on-mac"
 site_name: "YummyOrange"
 lang: "en"
@@ -14,7 +14,7 @@ lastUpdated: "2026-12-05"
 
 To read a QR code from an image on a Mac, **point your iPhone camera at the screen**, or drag the image onto a free QR reader app that copies the link for you. If the code is on a web page, Control-click it in Safari or use Google Lens in Chrome. Apple's guides don't say Preview or Photos can read one.
 
-Need the words in an image rather than a code? See [how to copy text from a scanned PDF](https://yummyorange.com/copy-text-from-scanned-pdf-on-mac).
+Need the words in an image rather than a code? See [how to copy text from a scanned PDF](https://yummyorange.com/blog/copy-text-from-scanned-pdf-on-mac).
 
 > **Key Takeaways**
 >
@@ -117,8 +117,8 @@ Chrome can send any image on a web page to Google Lens ([Chrome Help](https://su
 Upload the image and the site decodes it, but your image ends up on someone else's server.
 
 - **Our advice:** don't upload tickets, boarding passes, or payment and login codes. Use Method 1 or 2 instead.
-- **Uploading a photo anyway?** [Remove its location data first](https://yummyorange.com/remove-metadata-on-mac).
-- **Site won't take an iPhone photo?** [Convert the HEIC to JPG](https://yummyorange.com/heic-to-jpg-on-mac) and try again.
+- **Uploading a photo anyway?** [Remove its location data first](https://yummyorange.com/blog/remove-metadata-on-mac).
+- **Site won't take an iPhone photo?** [Convert the HEIC to JPG](https://yummyorange.com/blog/heic-to-jpg-on-mac) and try again.
 
 ## Check the link before you open it
 
@@ -144,7 +144,7 @@ A QR code can point anywhere, so read the address before you visit it.
 
 ### How do I read a QR code inside a PDF?
 
-Turn the page into an image first. Screenshot the code with Shift-Command-4, or in the drag-and-drop app, drag the PDF, press ⇧ Shift and let go on PNG. Then read the PNG with Read QR Code, since the app can't read a PDF directly. To save every page as an image, see [how to convert a PDF to JPG on a Mac](https://yummyorange.com/pdf-to-jpg-on-mac).
+Turn the page into an image first. Screenshot the code with Shift-Command-4, or in the drag-and-drop app, drag the PDF, press ⇧ Shift and let go on PNG. Then read the PNG with Read QR Code, since the app can't read a PDF directly. To save every page as an image, see [how to convert a PDF to JPG on a Mac](https://yummyorange.com/blog/pdf-to-jpg-on-mac).
 
 ### Does reading a QR code open the link?
 
@@ -156,7 +156,7 @@ DENSO WAVE announced the QR Code in 1994, in work led by Masahiro Hara. The comp
 
 ## Next steps
 
-[Convert any file on your Mac](https://yummyorange.com/convert-files-on-mac) without uploading it.
+[Convert any file on your Mac](https://yummyorange.com/blog/convert-files-on-mac) without uploading it.
 
 ---
 
