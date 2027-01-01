@@ -1979,7 +1979,7 @@ def tile(g):
     loop = (f'<video class="gt-video" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" '
             f'data-src="{a}.mp4" data-dark-src="{a}-dark.mp4" data-start="{PREVIEW_START.get(p, 0)}"></video>'
             if (PUBLIC / f"{a}.mp4").exists() else "")
-    return (f'<li><a class="guide-tile" href="{where(g)}"><span class="gt-media">'
+    return (f'<li><a class="guide-tile" href="{s}"><span class="gt-media">'
             f'<picture><source srcset="{a}-dark.webp" media="(prefers-color-scheme: dark)">'
             f'<img src="{a}.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></picture>'
             f'{loop}</span><span class="gt-title">{html.escape(g.get("tile") or TILE[s])}</span></a></li>')
@@ -2005,11 +2005,6 @@ def blog_meta(slug):
         return {}
     head = md.read_text(encoding="utf-8").split("\n---", 1)[0]
     return {k.strip(): v.strip().strip('"') for k, v in (l.split(":", 1) for l in head.splitlines()[1:] if ":" in l)}
-
-
-def where(g):
-    """The post's path on the site: "<slug>", or "blog/<slug>" when its article's canonical says so (new posts)."""
-    return f"blog/{g['slug']}" if blog_meta(g["slug"]).get("canonical", "").startswith(f"{SITE}/blog/") else g["slug"]
 
 
 def updated(g):
@@ -2186,7 +2181,7 @@ def hub_page():
     desc = "Step-by-step guides for everyday file jobs on a Mac with YummyOrange: edit PDF text, PDF to Word, HEIC to JPG, MOV to MP4, compress, trim, and save videos from Instagram, TikTok and YouTube."
     data = [crumbs_ld([("YummyOrange", f"{SITE}/"), ("Guides", f"{SITE}/guides")]),
             {"@context": "https://schema.org", "@type": "ItemList", "name": "YummyOrange guides",
-             "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/{where(g)}", "name": g["h1"]} for i, g in enumerate(hub_order())]}]
+             "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/{g['slug']}", "name": g["h1"]} for i, g in enumerate(hub_order())]}]
     out = [head(title, desc, "guides", "\n  ".join(ld(d) for d in data))]
     out.append('\n<main id="main" class="wrap doc-page guide">\n  <h1>Guides</h1>\n')
     for name in GROUPS:
@@ -2201,7 +2196,7 @@ def hub_page():
 
 
 def sitemap():
-    pages = ([("", "1.0", TODAY), ("guides", "0.8", TODAY)] + [(where(g), "0.8", updated(g)) for g in GUIDES]
+    pages = ([("", "1.0", TODAY), ("guides", "0.8", TODAY)] + [(g["slug"], "0.8", updated(g)) for g in GUIDES]
              + [("release-notes", "0.5", TODAY), ("about", "0.4", TODAY), ("privacy", "0.3", TODAY), ("licenses/ffmpeg", "0.2", TODAY)])
     rows = "".join(f"  <url><loc>{SITE}/{p}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>\n" for p, pr, d in pages)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n'
@@ -2256,7 +2251,7 @@ def llms_txt():
     ]
     for g in GUIDES:
         meta = blog_meta(g["slug"])
-        lines.append(f"- [{meta.get('title') or g['h1']}]({SITE}/{where(g)}): {meta.get('description') or text(g['desc'])}")
+        lines.append(f"- [{meta.get('title') or g['h1']}]({SITE}/{g['slug']}): {meta.get('description') or text(g['desc'])}")
     lines += [
         "",
         "## More",

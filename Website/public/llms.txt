@@ -75,7 +75,7 @@ Key facts:
 - [Detect a Real Object's Color on a Mac and Get Its Hex Code](https://yummyorange.com/detect-color-of-real-objects-on-mac): Hold a real object to your MacBook's screen to read its color and copy its hex code. Plus phone apps, color sensors and Digital Color Meter, compared.
 - [How to Make a Talking AI Avatar from One Photo, Free](https://yummyorange.com/talking-ai-avatar-from-photo): Turn one photo and your voice into a video of you talking, for $0. Exact steps for LongCat on Kaggle or your own Mac, real run times, and fixes for bad results.
 - [How to Edit a Talking Video with Claude (Free Skill)](https://yummyorange.com/edit-video-with-claude): Give Claude your raw talking video and get back a finished vertical reel. How to install the free skill, what to give Claude, and prompts to copy.
-- [30 Pattern Interrupt Shots for Reels (Free List)](https://yummyorange.com/blog/pattern-interrupt-shots): 30 places to put your phone so people stop scrolling. Each one has a picture, tells you how to film it and gives you a line to put on screen.
+- [30 Pattern Interrupt Shots for Reels (Free List)](https://yummyorange.com/pattern-interrupt-shots): 30 places to put your phone so people stop scrolling. Each one has a picture, tells you how to film it and gives you a line to put on screen.
 
 ## More
 

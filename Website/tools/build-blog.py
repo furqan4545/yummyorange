@@ -4,8 +4,7 @@
 
 Each guide's article lives in blog/<slug>/<slug>.md (written by claude-blog's researcher and writer agents), with its
 hero.<ext> and any images beside it. This renders it with claude-blog's own renderer (blog_render.py, its page design)
-and writes the page where the article's canonical says: public/<slug>.html for the posts from 2026, whose addresses Google
-knows and which must never move, public/blog/<slug>.html for new posts. Run tools/make-guides.py first: it skips guides
+and writes public/<slug>.html, the same address the guide always had. Run tools/make-guides.py first: it skips guides
 that have an article here but still writes the hub, sitemap and llms.txt.
 
 After rendering, the page is adjusted only where the site needs it:
@@ -109,17 +108,9 @@ def schema(page, slug):
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "YummyOrange", "item": f"{SITE}/"},
         {"@type": "ListItem", "position": 2, "name": "Guides", "item": f"{SITE}/guides"},
-        {"@type": "ListItem", "position": 3, "name": post["headline"], "item": f"{SITE}/{where(slug)}"}]}
+        {"@type": "ListItem", "position": 3, "name": post["headline"], "item": f"{SITE}/{slug}"}]}
     ld = lambda d: '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>"
     return page.replace(m.group(0), ld(post) + "\n" + ld(crumbs), 1)
-
-
-def where(slug):
-    """The page's path on the site, from the article's canonical: "<slug>", or "blog/<slug>" for new posts."""
-    m = re.search(r'^canonical: "' + re.escape(SITE) + r'/((?:blog/)?' + re.escape(slug) + r')"', (BLOG / slug / f"{slug}.md").read_text(encoding="utf-8"), re.M)
-    if not m:
-        sys.exit(f"{slug}: canonical must be {SITE}/{slug} or {SITE}/blog/{slug}")
-    return m.group(1)
 
 
 def site_foot(slug):
@@ -203,7 +194,7 @@ def build(slug):
     if assets.exists():
         shutil.rmtree(assets)
     assets.mkdir(parents=True)
-    page = page.replace(f"{SITE}/{where(slug)}/", f"{SITE}/assets/blog/{slug}/")
+    page = page.replace(f"{SITE}/{slug}/", f"{SITE}/assets/blog/{slug}/")
     for h in heroes:
         shutil.copy2(h, assets / h.name)
         page = page.replace(f'src="{h.name}"', f'src="/assets/blog/{slug}/{h.name}" fetchpriority="high"')
@@ -268,8 +259,7 @@ def build(slug):
     for name in local:
         if not re.fullmatch(r"app-demo(-[a-z0-9-]+)?\.gif|app-still\.webp", name) and f'src="{name}"' in page:
             sys.exit(f"{slug}: {name} was not moved")
-    (PUBLIC / "blog").mkdir(exist_ok=True)
-    (PUBLIC / f"{where(slug)}.html").write_text(page, encoding="utf-8")
+    (PUBLIC / f"{slug}.html").write_text(page, encoding="utf-8")
     words = len(re.sub(r"<[^>]+>", " ", re.search(r"<article.*</article>", page, re.S).group(0)).split())
     print(f"{slug}: {words} words, {len(local)} images" + (f"; renderer: {'; '.join(warnings)}" if warnings else ""))
 

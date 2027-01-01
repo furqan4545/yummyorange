@@ -22,12 +22,7 @@
       "permanent": false
     },
     {
-      "source": "/pattern-interrupt-shots",
-      "destination": "/blog/pattern-interrupt-shots",
-      "permanent": true
-    },
-    {
-      "source": "/blog/:post(best-free-file-converter-for-mac|best-free-photo-editor-for-mac|best-free-video-editor-for-mac|bleep-out-words-in-video-on-mac|blur-part-of-video-on-mac|compress-files-on-mac|compress-pdf-to-1mb-on-mac|compress-video-for-discord-on-mac|compress-video-for-email-on-mac|convert-files-on-mac|convert-video-to-mp4-on-mac|copy-text-from-scanned-pdf-on-mac|crop-image-on-mac|crop-video-on-mac|detect-color-of-real-objects-on-mac|download-instagram-videos-on-mac|download-threads-videos-on-mac|download-tiktok-videos-on-mac|download-videos-from-links-on-mac|download-x-twitter-videos-on-mac|edit-pdf-on-mac|edit-video-with-claude|epub-to-pdf-on-mac|heic-to-jpg-on-mac|image-to-text-on-mac|iphone-video-wont-play-on-windows|jpg-to-pdf-on-mac|m4a-to-mp3-on-mac|make-photo-collage-on-mac|merge-pdf-on-mac|merge-videos-on-mac|mov-to-mp4-on-mac|pages-to-word-on-mac|password-protect-pdf-on-mac|pdf-to-excel-on-mac|pdf-to-jpg-on-mac|pdf-to-word-on-mac|permute-alternative|read-qr-code-from-image-on-mac|reduce-screen-recording-size-on-mac|remove-audio-from-video-on-mac|remove-background-from-image-on-mac|remove-metadata-on-mac|resize-images-on-mac|sign-pdf-on-mac|speed-up-video-on-mac|split-pdf-on-mac|split-video-into-parts-on-mac|talking-ai-avatar-from-photo|tangerine-alternative|tangerine-vs-yummyorange|transfer-photos-from-iphone-to-mac|trim-audio-on-mac|trim-video-on-mac|video-to-gif-on-mac|video-to-mp3-on-mac|webp-to-jpg-on-mac|word-to-pdf-on-mac)",
+      "source": "/blog/:post",
       "destination": "/:post",
       "permanent": true
     }

@@ -44,7 +44,7 @@ does what the window does.
 | `Welcome*` | the tour |
 | `*Tests`, `*SelfTest` | self-tests, debug builds only |
 
-`Website/public` is yummyorange.com (Vercel, on push to `main`). `Website/tools/make-guides.py` writes its guides. The posts from 2026 keep their root addresses (`/<slug>`, Google knows them): never move them. New posts go to `/blog/<slug>`: set that as the article's canonical.
+`Website/public` is yummyorange.com (Vercel, on push to `main`). `Website/tools/make-guides.py` writes its guides. Every post lives at the root (`/<slug>`) and is listed on `/guides`. Google knows these addresses: never move one.
 
 ## Rules
 
